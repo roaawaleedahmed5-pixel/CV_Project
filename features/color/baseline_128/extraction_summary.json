@@ -1,0 +1,38 @@
+{
+  "bins": 16,
+  "resolution": [
+    128,
+    128
+  ],
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "opencv": "5.1.0",
+  "pillow": "13.0.0",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "smoke": false,
+  "train": {
+    "shape": [
+      2944,
+      88
+    ],
+    "dtype": "float32",
+    "all_finite": true,
+    "total_extraction_seconds": 38.774497699901985,
+    "mean_ms_per_image": 13.170685360021054,
+    "timing_boundary": "resize + descriptor; excludes image loading and file saving",
+    "matrix_bytes": 1036288
+  },
+  "val": {
+    "shape": [
+      736,
+      88
+    ],
+    "dtype": "float32",
+    "all_finite": true,
+    "total_extraction_seconds": 11.088621100003365,
+    "mean_ms_per_image": 15.066061277178486,
+    "timing_boundary": "resize + descriptor; excludes image loading and file saving",
+    "matrix_bytes": 259072
+  }
+}
