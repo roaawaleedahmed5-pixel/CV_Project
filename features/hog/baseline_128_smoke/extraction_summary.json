@@ -1,0 +1,77 @@
+{
+  "config": {
+    "status": "development baseline",
+    "size": [
+      128,
+      128
+    ],
+    "preprocessing": {
+      "input": "RGB uint8 from src.data_loader.load_rgb",
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "descriptor": {
+      "cell_size": 8,
+      "bins": 9,
+      "block_size": 2,
+      "block_stride": 1,
+      "epsilon": 1e-06,
+      "grayscale": "0.299 R + 0.587 G + 0.114 B; retain input numeric scale",
+      "derivative": "central difference / 2 inside; one-sided difference at edges",
+      "orientations": "unsigned [0,180) degrees; magnitude votes linearly between circular bin centres",
+      "spatial_voting": "one cell per pixel, no spatial interpolation",
+      "block_normalisation": "v / sqrt(sum(v^2) + epsilon^2)",
+      "flatten_order": "block row, block column, cell row, cell column, orientation bin",
+      "pooling": "mean corresponding entries of normalised blocks over all block rows and columns"
+    },
+    "smoke": true,
+    "split_source": "committed data/manifests; row order preserved"
+  },
+  "python": "3.14.0",
+  "numpy": "2.4.6",
+  "pillow": "12.2.0",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "cpu_count": 8,
+  "machine": "AMD64",
+  "timing_boundary": "image loading excluded; separately time bicubic resize and shared descriptor pair; file saving excluded",
+  "timing_note": "Both packages share one run. Their reported pair time is the same and must not be added together.",
+  "splits": {
+    "train": {
+      "shape": [
+        10,
+        8100
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U14",
+      "matrix_bytes": 324000,
+      "total_resize_plus_shared_descriptor_seconds": 0.089724000019487,
+      "mean_resize_plus_shared_descriptor_ms_per_image": 8.9724000019487,
+      "total_resize_seconds": 0.02861720000510104,
+      "total_shared_descriptor_seconds": 0.061106800014385954,
+      "all_finite": true,
+      "manifest_alignment_checked": true
+    },
+    "val": {
+      "shape": [
+        10,
+        8100
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U14",
+      "matrix_bytes": 324000,
+      "total_resize_plus_shared_descriptor_seconds": 0.0855522999772802,
+      "mean_resize_plus_shared_descriptor_ms_per_image": 8.55522999772802,
+      "total_resize_seconds": 0.0365230999304913,
+      "total_shared_descriptor_seconds": 0.0490292000467889,
+      "all_finite": true,
+      "manifest_alignment_checked": true
+    }
+  },
+  "method": "hog"
+}

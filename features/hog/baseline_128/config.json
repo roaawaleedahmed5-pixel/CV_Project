@@ -1,0 +1,33 @@
+{
+  "status": "development baseline",
+  "size": [
+    128,
+    128
+  ],
+  "preprocessing": {
+    "input": "RGB uint8 from src.data_loader.load_rgb",
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "filter": null,
+    "contrast": null,
+    "intensity_normalisation": null
+  },
+  "descriptor": {
+    "cell_size": 8,
+    "bins": 9,
+    "block_size": 2,
+    "block_stride": 1,
+    "epsilon": 1e-06,
+    "grayscale": "0.299 R + 0.587 G + 0.114 B; retain input numeric scale",
+    "derivative": "central difference / 2 inside; one-sided difference at edges",
+    "orientations": "unsigned [0,180) degrees; magnitude votes linearly between circular bin centres",
+    "spatial_voting": "one cell per pixel, no spatial interpolation",
+    "block_normalisation": "v / sqrt(sum(v^2) + epsilon^2)",
+    "flatten_order": "block row, block column, cell row, cell column, orientation bin",
+    "pooling": "mean corresponding entries of normalised blocks over all block rows and columns"
+  },
+  "smoke": false,
+  "split_source": "committed data/manifests; row order preserved",
+  "method": "hog",
+  "feature_count": 8100
+}
