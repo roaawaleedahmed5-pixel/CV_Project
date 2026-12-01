@@ -1,0 +1,12 @@
+{
+  "id": "C07",
+  "resolution": [
+    96,
+    96
+  ],
+  "interpolation": "bicubic",
+  "aspect_ratio_policy": "stretch",
+  "steps": [],
+  "selection_metric": "family-balanced 1-NN",
+  "val_accuracy": 0.18478260869565216
+}

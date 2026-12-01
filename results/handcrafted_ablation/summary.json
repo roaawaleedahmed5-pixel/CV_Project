@@ -1,0 +1,103 @@
+{
+  "config": "C00",
+  "mrmr": false,
+  "weights": [
+    {
+      "family": "color",
+      "active_columns": 88,
+      "weight": 0.10660035817780521
+    },
+    {
+      "family": "texture",
+      "active_columns": 90,
+      "weight": 0.10540925533894598
+    },
+    {
+      "family": "gradient",
+      "active_columns": 8136,
+      "weight": 0.011086501753962322
+    }
+  ],
+  "results": [
+    {
+      "experiment": "Colour only",
+      "features": 88,
+      "accuracy": 0.10869565217391304,
+      "correct": 80,
+      "val_count": 736,
+      "seconds": 0.5915726000093855
+    },
+    {
+      "experiment": "LBP only",
+      "features": 50,
+      "accuracy": 0.07880434782608696,
+      "correct": 58,
+      "val_count": 736,
+      "seconds": 0.3667237000190653
+    },
+    {
+      "experiment": "GLCM only",
+      "features": 40,
+      "accuracy": 0.07201086956521739,
+      "correct": 53,
+      "val_count": 736,
+      "seconds": 0.33124780002981424
+    },
+    {
+      "experiment": "HOG only",
+      "features": 8100,
+      "accuracy": 0.05570652173913043,
+      "correct": 41,
+      "val_count": 736,
+      "seconds": 105.8091852000216
+    },
+    {
+      "experiment": "Pooled HOG only",
+      "features": 36,
+      "accuracy": 0.06657608695652174,
+      "correct": 49,
+      "val_count": 736,
+      "seconds": 0.32857690000673756
+    },
+    {
+      "experiment": "Texture only",
+      "features": 90,
+      "accuracy": 0.09782608695652174,
+      "correct": 72,
+      "val_count": 736,
+      "seconds": 1.141570599982515
+    },
+    {
+      "experiment": "Colour + texture",
+      "features": 178,
+      "accuracy": 0.16576086956521738,
+      "correct": 122,
+      "val_count": 736,
+      "seconds": 2.165612500044517
+    },
+    {
+      "experiment": "Colour + texture + pooled HOG",
+      "features": 214,
+      "accuracy": 0.15625,
+      "correct": 115,
+      "val_count": 736,
+      "seconds": 2.7508465999853797
+    },
+    {
+      "experiment": "All features",
+      "features": 8314,
+      "accuracy": 0.07065217391304347,
+      "correct": 52,
+      "val_count": 736,
+      "seconds": 108.87237090000417
+    },
+    {
+      "experiment": "All features \u2014 family balanced",
+      "features": 8314,
+      "accuracy": 0.18070652173913043,
+      "correct": 133,
+      "val_count": 736,
+      "seconds": 107.69311880000168
+    }
+  ]
+}

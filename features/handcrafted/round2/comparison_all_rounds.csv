@@ -1,0 +1,19 @@
+config,operation,resolution,features,original_accuracy,original_correct,balanced_accuracy,balanced_correct,val_count,train_extraction_seconds,val_extraction_seconds,timing_boundary
+C00,none,128,8314,0.07065217391304347,52,0.18070652173913043,133,736,18.611044099612627,3.675154300115537,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C01,mean,128,8314,0.07336956521739131,54,0.16847826086956522,124,736,35.67578000033973,9.642454699089285,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C02,gaussian,128,8314,0.07608695652173914,56,0.16304347826086957,120,736,17.764393502264284,4.610001700464636,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C03,median,128,8314,0.07065217391304347,52,0.1671195652173913,123,736,62.587228698073886,18.378242400009185,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C04,histogram_equalisation,128,8314,0.0625,46,0.14945652173913043,110,736,58.64832310221391,14.750167800288182,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C05,contrast_stretching,128,8314,0.07065217391304347,52,0.17391304347826086,128,736,55.78393629740458,15.176615799951833,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C06,intensity_normalisation,128,8314,0.06929347826086957,51,0.15217391304347827,112,736,31.24157749884762,7.763080999488011,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C07,none,96,4570,0.07608695652173914,56,0.18478260869565216,136,736,16.724939201085363,2.5007345001213253,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C08,none,64,1978,0.10190217391304347,75,0.17255434782608695,127,736,7.096622999000829,1.7582867000601254,preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O
+C09,mean,96,4570,0.09918478260869565,73,0.16847826086956522,124,736,45.01982260099612,12.034285799774807,resize + all operations + all five descriptor blocks; excludes loading/saving
+C10,gaussian,96,4570,0.08423913043478261,62,0.17798913043478262,131,736,55.15983759844676,13.678163499513175,resize + all operations + all five descriptor blocks; excludes loading/saving
+C11,median,96,4570,0.10597826086956522,78,0.16168478260869565,119,736,72.4836636002874,18.15913579997141,resize + all operations + all five descriptor blocks; excludes loading/saving
+C12,contrast_stretching,96,4570,0.07608695652173914,56,0.17798913043478262,131,736,64.54361559910467,16.238818999845535,resize + all operations + all five descriptor blocks; excludes loading/saving
+C13,histogram_equalisation,96,4570,0.09375,69,0.15896739130434784,117,736,62.31936239806237,15.535650499979965,resize + all operations + all five descriptor blocks; excludes loading/saving
+C14,intensity_normalisation,96,4570,0.08152173913043478,60,0.15625,115,736,49.637817700975575,12.410144700668752,resize + all operations + all five descriptor blocks; excludes loading/saving
+C15,contrast_stretching,64,1978,0.09782608695652174,72,0.16304347826086957,120,736,35.72247340163449,8.913449098879937,resize + all operations + all five descriptor blocks; excludes loading/saving
+C16,gaussian,128,8314,0.07201086956521739,53,0.17119565217391305,126,736,68.31982489972143,17.19754279969493,resize + all operations + all five descriptor blocks; excludes loading/saving
+C17,gaussian,96,4570,0.09782608695652174,72,0.17119565217391305,126,736,50.47719490027521,13.85651810024865,resize + all operations + all five descriptor blocks; excludes loading/saving

@@ -1,0 +1,1938 @@
+[
+  {
+    "index": 0,
+    "name": "R_mean",
+    "method": "color",
+    "computation": "mean(x); x = R channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 1,
+    "name": "R_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = R channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 2,
+    "name": "R_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = R channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 3,
+    "name": "R_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = R channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 4,
+    "name": "G_mean",
+    "method": "color",
+    "computation": "mean(x); x = G channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 5,
+    "name": "G_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = G channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 6,
+    "name": "G_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = G channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 7,
+    "name": "G_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = G channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 8,
+    "name": "B_mean",
+    "method": "color",
+    "computation": "mean(x); x = B channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 9,
+    "name": "B_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = B channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 10,
+    "name": "B_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = B channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 11,
+    "name": "B_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = B channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 12,
+    "name": "H_mean",
+    "method": "color",
+    "computation": "mean(x); x = H channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 13,
+    "name": "H_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = H channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 14,
+    "name": "H_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = H channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 15,
+    "name": "H_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = H channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 16,
+    "name": "S_mean",
+    "method": "color",
+    "computation": "mean(x); x = S channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 17,
+    "name": "S_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = S channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 18,
+    "name": "S_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = S channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 19,
+    "name": "S_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = S channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 20,
+    "name": "V_mean",
+    "method": "color",
+    "computation": "mean(x); x = V channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 21,
+    "name": "V_std",
+    "method": "color",
+    "computation": "sqrt(mean((x-mean(x))^2)); x = V channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 22,
+    "name": "V_skewness",
+    "method": "color",
+    "computation": "mean(z^3); zero for constant channel; x = V channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 23,
+    "name": "V_kurtosis",
+    "method": "color",
+    "computation": "mean(z^4), Pearson; zero for constant channel; x = V channel in [0,1], z = (x-mean(x))/std",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 24,
+    "name": "R_hist_00",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.0, 0.0625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 25,
+    "name": "R_hist_01",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.0625, 0.125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 26,
+    "name": "R_hist_02",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.125, 0.1875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 27,
+    "name": "R_hist_03",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.1875, 0.25), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 28,
+    "name": "R_hist_04",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.25, 0.3125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 29,
+    "name": "R_hist_05",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.3125, 0.375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 30,
+    "name": "R_hist_06",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.375, 0.4375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 31,
+    "name": "R_hist_07",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.4375, 0.5), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 32,
+    "name": "R_hist_08",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.5, 0.5625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 33,
+    "name": "R_hist_09",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.5625, 0.625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 34,
+    "name": "R_hist_10",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.625, 0.6875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 35,
+    "name": "R_hist_11",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.6875, 0.75), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 36,
+    "name": "R_hist_12",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.75, 0.8125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 37,
+    "name": "R_hist_13",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.8125, 0.875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 38,
+    "name": "R_hist_14",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.875, 0.9375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 39,
+    "name": "R_hist_15",
+    "method": "color",
+    "computation": "Fraction of R pixels in [0.9375, 1.0], channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 40,
+    "name": "G_hist_00",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.0, 0.0625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 41,
+    "name": "G_hist_01",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.0625, 0.125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 42,
+    "name": "G_hist_02",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.125, 0.1875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 43,
+    "name": "G_hist_03",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.1875, 0.25), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 44,
+    "name": "G_hist_04",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.25, 0.3125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 45,
+    "name": "G_hist_05",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.3125, 0.375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 46,
+    "name": "G_hist_06",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.375, 0.4375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 47,
+    "name": "G_hist_07",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.4375, 0.5), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 48,
+    "name": "G_hist_08",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.5, 0.5625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 49,
+    "name": "G_hist_09",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.5625, 0.625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 50,
+    "name": "G_hist_10",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.625, 0.6875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 51,
+    "name": "G_hist_11",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.6875, 0.75), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 52,
+    "name": "G_hist_12",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.75, 0.8125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 53,
+    "name": "G_hist_13",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.8125, 0.875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 54,
+    "name": "G_hist_14",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.875, 0.9375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 55,
+    "name": "G_hist_15",
+    "method": "color",
+    "computation": "Fraction of G pixels in [0.9375, 1.0], channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 56,
+    "name": "B_hist_00",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.0, 0.0625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 57,
+    "name": "B_hist_01",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.0625, 0.125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 58,
+    "name": "B_hist_02",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.125, 0.1875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 59,
+    "name": "B_hist_03",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.1875, 0.25), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 60,
+    "name": "B_hist_04",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.25, 0.3125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 61,
+    "name": "B_hist_05",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.3125, 0.375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 62,
+    "name": "B_hist_06",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.375, 0.4375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 63,
+    "name": "B_hist_07",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.4375, 0.5), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 64,
+    "name": "B_hist_08",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.5, 0.5625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 65,
+    "name": "B_hist_09",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.5625, 0.625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 66,
+    "name": "B_hist_10",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.625, 0.6875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 67,
+    "name": "B_hist_11",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.6875, 0.75), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 68,
+    "name": "B_hist_12",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.75, 0.8125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 69,
+    "name": "B_hist_13",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.8125, 0.875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 70,
+    "name": "B_hist_14",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.875, 0.9375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 71,
+    "name": "B_hist_15",
+    "method": "color",
+    "computation": "Fraction of B pixels in [0.9375, 1.0], channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 72,
+    "name": "H_hist_00",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.0, 0.0625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 73,
+    "name": "H_hist_01",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.0625, 0.125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 74,
+    "name": "H_hist_02",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.125, 0.1875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 75,
+    "name": "H_hist_03",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.1875, 0.25), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 76,
+    "name": "H_hist_04",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.25, 0.3125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 77,
+    "name": "H_hist_05",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.3125, 0.375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 78,
+    "name": "H_hist_06",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.375, 0.4375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 79,
+    "name": "H_hist_07",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.4375, 0.5), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 80,
+    "name": "H_hist_08",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.5, 0.5625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 81,
+    "name": "H_hist_09",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.5625, 0.625), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 82,
+    "name": "H_hist_10",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.625, 0.6875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 83,
+    "name": "H_hist_11",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.6875, 0.75), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 84,
+    "name": "H_hist_12",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.75, 0.8125), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 85,
+    "name": "H_hist_13",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.8125, 0.875), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 86,
+    "name": "H_hist_14",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.875, 0.9375), channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 87,
+    "name": "H_hist_15",
+    "method": "color",
+    "computation": "Fraction of H pixels in [0.9375, 1.0], channel range [0,1]",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  }
+]
