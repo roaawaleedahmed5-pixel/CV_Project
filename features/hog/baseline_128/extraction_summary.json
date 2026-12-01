@@ -1,0 +1,85 @@
+{
+  "config": {
+    "status": "development baseline",
+    "size": [
+      128,
+      128
+    ],
+    "preprocessing": {
+      "input": "RGB uint8 from src.data_loader.load_rgb",
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "descriptor": {
+      "cell_size": 8,
+      "bins": 9,
+      "block_size": 2,
+      "block_stride": 1,
+      "epsilon": 1e-06,
+      "grayscale": "0.299 R + 0.587 G + 0.114 B; retain input numeric scale",
+      "derivative": "central difference / 2 inside; one-sided difference at edges",
+      "orientations": "unsigned [0,180) degrees; magnitude votes linearly between circular bin centres",
+      "spatial_voting": "one cell per pixel, no spatial interpolation",
+      "block_normalisation": "v / sqrt(sum(v^2) + epsilon^2)",
+      "flatten_order": "block row, block column, cell row, cell column, orientation bin",
+      "pooling": "mean corresponding entries of normalised blocks over all block rows and columns"
+    },
+    "smoke": false,
+    "split_source": "committed data/manifests; row order preserved"
+  },
+  "python": "3.14.0",
+  "numpy": "2.4.6",
+  "pillow": "12.2.0",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "cpu_count": 8,
+  "machine": "AMD64",
+  "timing_boundary": "image loading excluded; separately time bicubic resize, common gradients/histograms/blocks, and each vector; file saving excluded",
+  "timing_note": "Both packages share one run. Standalone method costs are estimates from common time plus that method's vector step; do not add them together.",
+  "splits": {
+    "train": {
+      "shape": [
+        2944,
+        8100
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U30",
+      "matrix_bytes": 95385600,
+      "total_resize_plus_shared_descriptor_seconds": 20.04583720015944,
+      "mean_resize_plus_shared_descriptor_ms_per_image": 6.80904796201068,
+      "total_resize_plus_method_estimate_seconds": 19.880657399393385,
+      "mean_resize_plus_method_estimate_ms_per_image": 6.752940692728731,
+      "total_resize_seconds": 6.489137699856656,
+      "total_shared_gradient_histogram_block_seconds": 13.282562600506935,
+      "total_hog_vector_seconds": 0.10895709902979434,
+      "total_pooled_vector_seconds": 0.16517980076605454,
+      "all_finite": true,
+      "manifest_alignment_checked": true
+    },
+    "val": {
+      "shape": [
+        736,
+        8100
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U30",
+      "matrix_bytes": 23846400,
+      "total_resize_plus_shared_descriptor_seconds": 5.146420700097224,
+      "mean_resize_plus_shared_descriptor_ms_per_image": 6.992419429479924,
+      "total_resize_plus_method_estimate_seconds": 5.105297700007213,
+      "mean_resize_plus_method_estimate_ms_per_image": 6.936545788053279,
+      "total_resize_seconds": 1.606515599793056,
+      "total_shared_gradient_histogram_block_seconds": 3.4694179001671728,
+      "total_hog_vector_seconds": 0.02936420004698448,
+      "total_pooled_vector_seconds": 0.041123000090010464,
+      "all_finite": true,
+      "manifest_alignment_checked": true
+    }
+  },
+  "method": "hog"
+}
