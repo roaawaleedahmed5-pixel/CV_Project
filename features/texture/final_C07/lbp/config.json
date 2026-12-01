@@ -1,0 +1,44 @@
+{
+  "method": "lbp",
+  "preprocessing": {
+    "id": "C07",
+    "resolution": [
+      96,
+      96
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "steps": [],
+    "selection_metric": "family-balanced 1-NN",
+    "val_accuracy": 0.18478260869565216
+  },
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "feature_count": 50,
+  "descriptor": {
+    "radius_pixels": 1,
+    "window": [
+      3,
+      3
+    ],
+    "neighbours": 8,
+    "uniform_bins": 10,
+    "grid": [
+      2,
+      2
+    ],
+    "border": "valid centres only"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "timing_boundary": "Image loading and file saving are excluded. Preprocessing time is shared across methods."
+}
