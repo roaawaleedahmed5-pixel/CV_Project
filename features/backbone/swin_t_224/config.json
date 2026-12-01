@@ -1,0 +1,59 @@
+{
+  "method": "frozen pretrained transformer embedding",
+  "model": "torchvision.models.swin_t",
+  "weights": "Swin_T_Weights.IMAGENET1K_V1",
+  "extraction_point": "After final normalisation, spatial average pooling and flatten; classification head replaced by Identity",
+  "output_dimension": 768,
+  "preprocessing": {
+    "source": "Swin_T_Weights.IMAGENET1K_V1.transforms()",
+    "input": "original RGB uint8 photograph",
+    "resize_shorter_side": [
+      232
+    ],
+    "resize_interpolation": "bicubic",
+    "antialias": true,
+    "center_crop": [
+      224
+    ],
+    "pixel_range_before_normalisation": [
+      0.0,
+      1.0
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "output_shape": [
+      3,
+      224,
+      224
+    ],
+    "output_dtype": "float32"
+  },
+  "frozen": true,
+  "evaluation_mode": true,
+  "inference_mode": true,
+  "device": "cpu",
+  "batch_size": 4,
+  "dtype": "float32",
+  "manifest_sources": [
+    "D:\\GitHub_Repos\\CV_Project\\data\\manifests\\train.csv",
+    "D:\\GitHub_Repos\\CV_Project\\data\\manifests\\val.csv",
+    "D:\\GitHub_Repos\\CV_Project\\data\\manifests\\test.csv"
+  ],
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "smoke": false,
+  "smoke_warning": null,
+  "feature_standardisation": null,
+  "test_time_augmentation": false
+}
