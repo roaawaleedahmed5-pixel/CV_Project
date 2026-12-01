@@ -1,0 +1,1052 @@
+[
+  {
+    "index": 0,
+    "name": "lbp_whole_code_0",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 0 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 1,
+    "name": "lbp_whole_code_1",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 1 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 2,
+    "name": "lbp_whole_code_2",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 2 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 3,
+    "name": "lbp_whole_code_3",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 3 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 4,
+    "name": "lbp_whole_code_4",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 4 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 5,
+    "name": "lbp_whole_code_5",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 5 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 6,
+    "name": "lbp_whole_code_6",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 6 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 7,
+    "name": "lbp_whole_code_7",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 7 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 8,
+    "name": "lbp_whole_code_8",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 8 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 9,
+    "name": "lbp_whole_code_9",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in whole with rotation-invariant uniform code 9 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 10,
+    "name": "lbp_cell_0_0_code_0",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 0 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 11,
+    "name": "lbp_cell_0_0_code_1",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 1 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 12,
+    "name": "lbp_cell_0_0_code_2",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 2 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 13,
+    "name": "lbp_cell_0_0_code_3",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 3 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 14,
+    "name": "lbp_cell_0_0_code_4",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 4 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 15,
+    "name": "lbp_cell_0_0_code_5",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 5 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 16,
+    "name": "lbp_cell_0_0_code_6",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 6 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 17,
+    "name": "lbp_cell_0_0_code_7",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 7 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 18,
+    "name": "lbp_cell_0_0_code_8",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 8 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 19,
+    "name": "lbp_cell_0_0_code_9",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_0 with rotation-invariant uniform code 9 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 20,
+    "name": "lbp_cell_0_1_code_0",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 0 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 21,
+    "name": "lbp_cell_0_1_code_1",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 1 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 22,
+    "name": "lbp_cell_0_1_code_2",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 2 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 23,
+    "name": "lbp_cell_0_1_code_3",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 3 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 24,
+    "name": "lbp_cell_0_1_code_4",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 4 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 25,
+    "name": "lbp_cell_0_1_code_5",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 5 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 26,
+    "name": "lbp_cell_0_1_code_6",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 6 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 27,
+    "name": "lbp_cell_0_1_code_7",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 7 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 28,
+    "name": "lbp_cell_0_1_code_8",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 8 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 29,
+    "name": "lbp_cell_0_1_code_9",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_0_1 with rotation-invariant uniform code 9 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 30,
+    "name": "lbp_cell_1_0_code_0",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 0 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 31,
+    "name": "lbp_cell_1_0_code_1",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 1 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 32,
+    "name": "lbp_cell_1_0_code_2",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 2 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 33,
+    "name": "lbp_cell_1_0_code_3",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 3 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 34,
+    "name": "lbp_cell_1_0_code_4",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 4 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 35,
+    "name": "lbp_cell_1_0_code_5",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 5 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 36,
+    "name": "lbp_cell_1_0_code_6",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 6 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 37,
+    "name": "lbp_cell_1_0_code_7",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 7 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 38,
+    "name": "lbp_cell_1_0_code_8",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 8 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 39,
+    "name": "lbp_cell_1_0_code_9",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_0 with rotation-invariant uniform code 9 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 40,
+    "name": "lbp_cell_1_1_code_0",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 0 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 41,
+    "name": "lbp_cell_1_1_code_1",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 1 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 42,
+    "name": "lbp_cell_1_1_code_2",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 2 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 43,
+    "name": "lbp_cell_1_1_code_3",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 3 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 44,
+    "name": "lbp_cell_1_1_code_4",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 4 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 45,
+    "name": "lbp_cell_1_1_code_5",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 5 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 46,
+    "name": "lbp_cell_1_1_code_6",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 6 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 47,
+    "name": "lbp_cell_1_1_code_7",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 7 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 48,
+    "name": "lbp_cell_1_1_code_8",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 8 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  },
+  {
+    "index": 49,
+    "name": "lbp_cell_1_1_code_9",
+    "method": "lbp",
+    "computation": "Fraction of valid centres in cell_1_1 with rotation-invariant uniform code 9 in the radius-one 3 × 3 window. Code 9 groups nonuniform patterns.",
+    "preprocessing": {
+      "resolution": [
+        128,
+        128
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "filter": null,
+      "contrast": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      128,
+      128
+    ]
+  }
+]
