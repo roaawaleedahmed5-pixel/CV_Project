@@ -1,6 +1,7 @@
 # Local dataset files. data/manifests/ is intentionally trackable.
 /data/raw/
 /data/downloads/
+/features/backbone/swin_t_224_smoke/
 
 # Local Python environment and caches
 .venv/
