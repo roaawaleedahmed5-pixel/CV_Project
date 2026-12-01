@@ -1,0 +1,80 @@
+{
+  "config": {
+    "id": "C07",
+    "size": 96,
+    "operation": "none",
+    "kernel_size": null,
+    "sigma": null,
+    "mode": null,
+    "resolution": [
+      96,
+      96
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "order": "resize then optional operation",
+    "intensity_normalisation": null
+  },
+  "smoke": false,
+  "block_names": [
+    "color",
+    "lbp",
+    "glcm",
+    "hog",
+    "pooled_hog"
+  ],
+  "block_widths": [
+    88,
+    50,
+    40,
+    4356,
+    36
+  ],
+  "classifier": "Member 5 train-standardised Euclidean 1-NN",
+  "mrmr": false,
+  "color_source": "verified cache",
+  "train": {
+    "shape": [
+      2944,
+      4570
+    ],
+    "matrix_bytes": 53816320,
+    "extraction_seconds": 16.724939201085363,
+    "timing_boundary": "preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O"
+  },
+  "val": {
+    "shape": [
+      736,
+      4570
+    ],
+    "matrix_bytes": 13454080,
+    "extraction_seconds": 2.5007345001213253,
+    "timing_boundary": "preparation + freshly computed descriptors; full runs exclude cached color calculation and image I/O"
+  },
+  "accuracy": 0.07608695652173914,
+  "correct": 56,
+  "evaluation_seconds": 27.599392400006764,
+  "balanced": {
+    "accuracy": 0.18478260869565216,
+    "correct": 136,
+    "weights": [
+      {
+        "family": "color",
+        "active_columns": 88,
+        "weight": 0.10660035817780521
+      },
+      {
+        "family": "texture",
+        "active_columns": 90,
+        "weight": 0.10540925533894598
+      },
+      {
+        "family": "gradient",
+        "active_columns": 4392,
+        "weight": 0.015089291007086421
+      }
+    ],
+    "seconds": 28.090150700008962,
+    "method": "TRAIN standardization then inverse sqrt active family width; constant TRAIN columns ignored"
+  }
+}

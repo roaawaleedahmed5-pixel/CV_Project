@@ -1,0 +1,17 @@
+{
+  "id": "C21",
+  "resolution": [
+    64,
+    64
+  ],
+  "interpolation": "bicubic",
+  "aspect_ratio_policy": "stretch",
+  "steps": [
+    {
+      "operation": "median",
+      "kernel_size": 3
+    }
+  ],
+  "selection_metric": "original Euclidean 1-NN",
+  "val_accuracy": 0.11684782608695653
+}

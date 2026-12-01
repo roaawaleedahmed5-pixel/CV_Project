@@ -1,0 +1,91 @@
+{
+  "config": {
+    "id": "C18",
+    "size": 96,
+    "resolution": [
+      96,
+      96
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "operation": "gaussian + contrast_stretching",
+    "steps": [
+      {
+        "operation": "gaussian",
+        "kernel_size": 3,
+        "sigma": 0.5,
+        "mode": null
+      },
+      {
+        "operation": "contrast_stretching",
+        "kernel_size": null,
+        "sigma": null,
+        "mode": "hsv_value"
+      }
+    ],
+    "order": "resize then listed operations",
+    "intensity_normalisation": null
+  },
+  "smoke": false,
+  "block_names": [
+    "color",
+    "lbp",
+    "glcm",
+    "hog",
+    "pooled_hog"
+  ],
+  "block_widths": [
+    88,
+    50,
+    40,
+    4356,
+    36
+  ],
+  "mrmr": false,
+  "color_source": "fresh",
+  "classifier": "Member 5 train-standardised Euclidean 1-NN",
+  "train": {
+    "shape": [
+      2944,
+      4570
+    ],
+    "matrix_bytes": 53816320,
+    "extraction_seconds": 42.57875939900987,
+    "timing_boundary": "resize + all operations + all five descriptor blocks; excludes loading/saving"
+  },
+  "val": {
+    "shape": [
+      736,
+      4570
+    ],
+    "matrix_bytes": 13454080,
+    "extraction_seconds": 18.942725399450865,
+    "timing_boundary": "resize + all operations + all five descriptor blocks; excludes loading/saving"
+  },
+  "accuracy": 0.08288043478260869,
+  "correct": 61,
+  "evaluation_seconds": 66.2056299999822,
+  "balanced": {
+    "accuracy": 0.16847826086956522,
+    "correct": 124,
+    "weights": [
+      {
+        "family": "color",
+        "active_columns": 88,
+        "weight": 0.10660035817780521
+      },
+      {
+        "family": "texture",
+        "active_columns": 90,
+        "weight": 0.10540925533894598
+      },
+      {
+        "family": "gradient",
+        "active_columns": 4392,
+        "weight": 0.015089291007086421
+      }
+    ],
+    "seconds": 65.17323650000617,
+    "method": "TRAIN standardization then inverse sqrt active family width; constant TRAIN columns ignored"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "id": "C21",
+    "resolution": [
+      64,
+      64
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "steps": [
+      {
+        "operation": "median",
+        "kernel_size": 3
+      }
+    ],
+    "selection_metric": "original Euclidean 1-NN",
+    "val_accuracy": 0.11684782608695653
+  },
+  "smoke": false,
+  "bins": 16,
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "opencv": "5.1.0",
+  "pillow": "13.0.0",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "splits": {
+    "train": {
+      "shape": [
+        2944,
+        88
+      ],
+      "dtype": "float32",
+      "matrix_bytes": 1036288,
+      "extraction_seconds": 14.54008970130235,
+      "mean_ms_per_image": 4.938889164844548,
+      "timing_boundary": "resize + selected operations + colour descriptor; excludes image loading and saving",
+      "manifest_sha256": "9e82b79ce15bf5ee13296965b57e3cc77c7703d2e2376b0446521142cc6e0b92"
+    },
+    "val": {
+      "shape": [
+        736,
+        88
+      ],
+      "dtype": "float32",
+      "matrix_bytes": 259072,
+      "extraction_seconds": 3.5546146007836796,
+      "mean_ms_per_image": 4.829639403238695,
+      "timing_boundary": "resize + selected operations + colour descriptor; excludes image loading and saving",
+      "manifest_sha256": "96701ac730d4746aae4db797617732e684699bf8524ae8b0bb410db874c1b382"
+    },
+    "test": {
+      "shape": [
+        3669,
+        88
+      ],
+      "dtype": "float32",
+      "matrix_bytes": 1291488,
+      "extraction_seconds": 18.036980798991863,
+      "mean_ms_per_image": 4.916048187242263,
+      "timing_boundary": "resize + selected operations + colour descriptor; excludes image loading and saving",
+      "manifest_sha256": "ceb2b7fa337eff31d1e695d7cc73084801ea7eabe0d9611a1a5adf79196e0aa9"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "config": {
+    "id": "C14",
+    "size": 96,
+    "resolution": [
+      96,
+      96
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "operation": "intensity_normalisation",
+    "steps": [
+      {
+        "operation": "intensity_normalisation",
+        "kernel_size": null,
+        "sigma": null,
+        "mode": null
+      }
+    ],
+    "order": "resize then listed operations",
+    "intensity_normalisation": "per-image global RGB z-score"
+  },
+  "smoke": false,
+  "block_names": [
+    "color",
+    "lbp",
+    "glcm",
+    "hog",
+    "pooled_hog"
+  ],
+  "block_widths": [
+    88,
+    50,
+    40,
+    4356,
+    36
+  ],
+  "mrmr": false,
+  "color_source": "fresh",
+  "classifier": "Member 5 train-standardised Euclidean 1-NN",
+  "train": {
+    "shape": [
+      2944,
+      4570
+    ],
+    "matrix_bytes": 53816320,
+    "extraction_seconds": 49.637817700975575,
+    "timing_boundary": "resize + all operations + all five descriptor blocks; excludes loading/saving"
+  },
+  "val": {
+    "shape": [
+      736,
+      4570
+    ],
+    "matrix_bytes": 13454080,
+    "extraction_seconds": 12.410144700668752,
+    "timing_boundary": "resize + all operations + all five descriptor blocks; excludes loading/saving"
+  },
+  "accuracy": 0.08152173913043478,
+  "correct": 60,
+  "evaluation_seconds": 66.4890564000234,
+  "balanced": {
+    "accuracy": 0.15625,
+    "correct": 115,
+    "weights": [
+      {
+        "family": "color",
+        "active_columns": 88,
+        "weight": 0.10660035817780521
+      },
+      {
+        "family": "texture",
+        "active_columns": 90,
+        "weight": 0.10540925533894598
+      },
+      {
+        "family": "gradient",
+        "active_columns": 4392,
+        "weight": 0.015089291007086421
+      }
+    ],
+    "seconds": 69.2287406999967,
+    "method": "TRAIN standardization then inverse sqrt active family width; constant TRAIN columns ignored"
+  }
+}
