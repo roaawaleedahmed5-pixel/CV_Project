@@ -1,0 +1,86 @@
+{
+  "method": "frozen pretrained transformer embedding",
+  "model": "torchvision.models.swin_t",
+  "weights": "Swin_T_Weights.IMAGENET1K_V1",
+  "smoke": true,
+  "splits": {
+    "train": {
+      "images": 4,
+      "feature_shape": [
+        4,
+        768
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U14",
+      "feature_array_bytes": 12288,
+      "manifest_alignment_checked": true,
+      "all_finite": true,
+      "unique_ids": true,
+      "measured_batch_count": 2,
+      "timing_totals_seconds": {
+        "preparation_seconds": 0.018981400004122406,
+        "input_transfer_seconds": 5.960004637017846e-05,
+        "inference_seconds": 0.48331129999132827,
+        "output_transfer_conversion_seconds": 6.170000415295362e-05,
+        "total_seconds": 0.5024140000459738
+      },
+      "timing_average_ms_per_image_from_batches": {
+        "preparation_seconds": 4.745350001030602,
+        "input_transfer_seconds": 0.014900011592544615,
+        "inference_seconds": 120.82782499783207,
+        "output_transfer_conversion_seconds": 0.015425001038238406,
+        "total_seconds": 125.60350001149345
+      }
+    }
+  },
+  "validation": {
+    "manifest_order_and_labels": true,
+    "no_duplicate_or_missing_ids": true,
+    "feature_shape_dtype_and_finiteness": true,
+    "dictionary_columns": 768,
+    "zero_trainable_parameters": true
+  },
+  "software": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpu_count": 8,
+    "device": "cpu",
+    "cuda_device_name": null
+  },
+  "parameter_counts": {
+    "original_classifier_model": 28288354,
+    "removed_classifier": 769000,
+    "head_removed_backbone": 27519354,
+    "trainable_after_freezing": 0
+  },
+  "backbone_parameter_bytes": 110077416,
+  "feature_array_total_bytes": 12288,
+  "cuda_peak_allocated_bytes": null,
+  "cpu_peak_memory_bytes": null,
+  "timing_boundary": "Batch timings begin after RGB image-file loading and end after output CPU NumPy conversion; preparation, input transfer, inference and output conversion are separate. Initial weight download, model construction, synthetic warm-up, file loading, validation and saving are excluded. Per-image averages divide measured batch totals by image count; individual image times were not measured.",
+  "overall": {
+    "images": 4,
+    "timing_totals_seconds": {
+      "preparation_seconds": 0.018981400004122406,
+      "input_transfer_seconds": 5.960004637017846e-05,
+      "inference_seconds": 0.48331129999132827,
+      "output_transfer_conversion_seconds": 6.170000415295362e-05,
+      "total_seconds": 0.5024140000459738
+    },
+    "timing_average_ms_per_image_from_batches": {
+      "preparation_seconds": 4.745350001030602,
+      "input_transfer_seconds": 0.014900011592544615,
+      "inference_seconds": 120.82782499783207,
+      "output_transfer_conversion_seconds": 0.015425001038238406,
+      "total_seconds": 125.60350001149345
+    }
+  }
+}
