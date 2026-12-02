@@ -24,3 +24,50 @@ closest neighbour among tied classes. Exact distance ties follow TRAIN
 manifest order. In cosine distance, two zero vectors have distance 0 and a
 zero/nonzero pair has distance 1. When validation scores tie, choose smaller
 K first, then Euclidean. TEST is excluded from scoring and selection.
+
+## Full Milestone 1 evaluation
+
+Install NumPy, `mrmr-selection==0.2.8`, and Matplotlib. From the repository
+root, run the validation command for the corresponding branch:
+
+```powershell
+python -m src.run_member5_final c21
+python -m src.run_member5_final baseline
+```
+
+The full run joins the handcrafted matrix with the frozen 768-column Swin-Tiny
+cache and Member 4's VAL-selected 100-word BoVW cache. `ALL` has 2,846 columns
+for C21 and 9,182 for the 128 × 128 baseline. The two learned feature blocks
+use their own preparation. They are shared by both recipes.
+
+Each run writes raw matrices and dictionaries under `features/member5/` and
+writes the validation grid, accuracy, macro-F1, confusion matrices, per-method
+extraction cost evidence, and classifier timings under `results/member5_final/`.
+Classifier timings include scaling and prediction and exclude I/O. Extraction
+timings and hardware come from the descriptor owners' recorded runs.
+
+The selector fits on TRAIN. It uses the library's F-statistic relevance and
+greedy quotient criterion, with a vectorised Pearson-correlation callback.
+The library takes the absolute correlation and averages redundancy over already
+selected columns. Constant TRAIN columns are excluded. Each requested size
+uses the same frozen K-NN setting selected for full ALL. Selection timings are
+per library call. The protocol JSON also records total selection wall time,
+including preparation. Selected column IDs are zero-based indices into the
+ALL dictionary. Subset-size ties favour the smaller subset.
+
+For C21, score the fixed choices on TEST after the validation command writes
+`val_choices.json`:
+
+```powershell
+python -m src.run_member5_final c21 --test
+```
+
+The 128 × 128 branch needs the matching baseline TEST blocks. To build them
+from the original photo tree, install Pillow and OpenCV in the same environment
+and run the commands below. The exporter checks the five extractors against
+ten cached VAL rows before it writes the local TEST blocks.
+
+```powershell
+python -m src.export_member5_baseline_test data/raw
+python -m src.run_member5_final baseline --test
+```
