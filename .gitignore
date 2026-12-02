@@ -3,6 +3,8 @@
 /data/downloads/
 /features/backbone/swin_t_224_smoke/
 /features/bovw/*_smoke/
+/features/hog/final_C21_smoke/
+/features/pooled_hog/final_C21_smoke/
 
 # Local Python environment and caches
 .venv/
