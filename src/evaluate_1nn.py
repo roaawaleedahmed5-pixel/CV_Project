@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 
-def evaluate_1nn(X_train, y_train, X_val, y_val):
-    """Return (accuracy as a fraction, predictions in VAL row order)."""
+def standardize_splits(X_train, y_train, X_val, y_val):
+    """Validate and standardise both matrices using TRAIN statistics."""
     train = np.asarray(X_train, dtype=np.float64)
     val = np.asarray(X_val, dtype=np.float64)
     train_labels = np.asarray(y_train)
@@ -29,6 +29,14 @@ def evaluate_1nn(X_train, y_train, X_val, y_val):
     scale[(scale == 0) | np.all(train == train[0], axis=0)] = 1
     train = (train - mean) / scale
     val = (val - mean) / scale
+    return train, train_labels, val, val_labels
+
+
+def evaluate_1nn(X_train, y_train, X_val, y_val):
+    """Return (accuracy as a fraction, predictions in VAL row order)."""
+    train, train_labels, val, val_labels = standardize_splits(
+        X_train, y_train, X_val, y_val
+    )
 
     predictions = np.empty(len(val), dtype=train_labels.dtype)
     for index, query in enumerate(val):
@@ -41,10 +49,14 @@ def evaluate_1nn(X_train, y_train, X_val, y_val):
     return float(np.mean(predictions == val_labels)), predictions
 
 
-def _load_split(feature_dir, manifest_dir, split):
+def load_feature_split(feature_dir, manifest_dir, split):
     features = np.load(feature_dir / f"{split}_features.npy", allow_pickle=False)
     labels = np.load(feature_dir / f"{split}_labels.npy", allow_pickle=False)
-    ids = (feature_dir / f"{split}_ids.txt").read_text(encoding="utf-8").splitlines()
+    ids_path = feature_dir / f"{split}_ids.npy"
+    if ids_path.is_file():
+        ids = np.load(ids_path, allow_pickle=False).tolist()
+    else:
+        ids = (feature_dir / f"{split}_ids.txt").read_text(encoding="utf-8").splitlines()
     with (manifest_dir / f"{split}.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
 
@@ -66,8 +78,8 @@ def main():
     parser.add_argument("--predictions", type=Path, help="Optional output CSV.")
     args = parser.parse_args()
 
-    X_train, y_train, _ = _load_split(args.feature_dir, args.manifests, "train")
-    X_val, y_val, ids = _load_split(args.feature_dir, args.manifests, "val")
+    X_train, y_train, _ = load_feature_split(args.feature_dir, args.manifests, "train")
+    X_val, y_val, ids = load_feature_split(args.feature_dir, args.manifests, "val")
     accuracy, predictions = evaluate_1nn(X_train, y_train, X_val, y_val)
     correct = np.count_nonzero(predictions == y_val)
     print(f"VAL accuracy: {accuracy:.4%} ({correct}/{len(y_val)} correct)")
