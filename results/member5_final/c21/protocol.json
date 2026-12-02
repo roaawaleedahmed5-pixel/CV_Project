@@ -1,0 +1,12 @@
+{
+  "mrmr_package": "mrmr-selection",
+  "mrmr_version": "0.2.8",
+  "relevance": "ANOVA F statistic",
+  "redundancy": "mean absolute Pearson correlation",
+  "formulation": "relevance divided by redundancy",
+  "selection_wall_seconds": 100.36775739997393,
+  "timing_boundary": "Classifier timings include scaling, distances, ranking and voting; exclude I/O.",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "numpy": "2.5.5"
+}
