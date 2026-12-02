@@ -10,6 +10,8 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
@@ -17,9 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 C21 = RESULTS / "member5_final" / "c21"
 OUT = ROOT / "report"
-NAVY = colors.HexColor("#142b41")
-TEAL = colors.HexColor("#126a68")
-MUTED = colors.HexColor("#425465")
+CHOCOLATE = colors.HexColor("#443025")
+ALOEWOOD = colors.HexColor("#7f5836")
+MILK_TEA = colors.HexColor("#aa7f66")
+SAKURA = colors.HexColor("#ec9c9d")
+MISTY_ROSE = colors.HexColor("#f2cfca")
+PAPER = colors.HexColor("#fbf6f0")
+CARD = colors.HexColor("#fffaf5")
+BORDER = colors.HexColor("#e6d4c7")
+MUTED = colors.HexColor("#755b4e")
+DISPLAY = "Times-Roman"
+georgia = Path("C:/Windows/Fonts/georgia.ttf")
+if georgia.is_file():
+    pdfmetrics.registerFont(TTFont("Georgia", str(georgia)))
+    DISPLAY = "Georgia"
 LABELS = {
     "colour": "Colour", "lbp": "LBP", "glcm": "GLCM", "hog": "HOG",
     "pooled_hog": "Pooled HOG", "all_handcrafted": "All handcrafted",
@@ -97,11 +110,11 @@ def consolidate_tables():
 
 
 STYLES = {
-    "kicker": ParagraphStyle("Kicker", fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=TEAL),
-    "title": ParagraphStyle("Title", fontName="Helvetica-Bold", fontSize=30, leading=34, textColor=NAVY, spaceAfter=13),
-    "heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=NAVY, spaceAfter=12),
-    "sub": ParagraphStyle("Sub", fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=NAVY, spaceBefore=9, spaceAfter=5),
-    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10, leading=14, alignment=TA_LEFT, textColor=NAVY, spaceAfter=9),
+    "kicker": ParagraphStyle("Kicker", fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=ALOEWOOD),
+    "title": ParagraphStyle("Title", fontName=DISPLAY, fontSize=33, leading=36, textColor=CHOCOLATE, spaceAfter=13),
+    "heading": ParagraphStyle("Heading", fontName=DISPLAY, fontSize=24, leading=29, textColor=CHOCOLATE, spaceAfter=12),
+    "sub": ParagraphStyle("Sub", fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=ALOEWOOD, spaceBefore=9, spaceAfter=5),
+    "body": ParagraphStyle("Body", fontName="Helvetica", fontSize=10, leading=14, alignment=TA_LEFT, textColor=CHOCOLATE, spaceAfter=9),
     "caption": ParagraphStyle("Caption", fontName="Helvetica", fontSize=9, leading=12, textColor=MUTED, spaceBefore=6, spaceAfter=12),
 }
 
@@ -109,11 +122,13 @@ STYLES = {
 def table(rows, widths, size=8.5):
     item = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
     item.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("BACKGROUND", (0, 0), (-1, 0), CHOCOLATE), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
         ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
+        ("TEXTCOLOR", (0, 1), (-1, -1), CHOCOLATE),
         ("FONTSIZE", (0, 0), (-1, -1), size), ("LEADING", (0, 0), (-1, -1), size + 2),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#eef4f6")]),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [CARD, colors.HexColor("#f6e5dc")]),
+        ("LINEBELOW", (0, 0), (-1, 0), 2, SAKURA),
         ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
@@ -121,7 +136,13 @@ def table(rows, widths, size=8.5):
 
 
 def footer(canvas, doc):
-    canvas.setStrokeColor(colors.HexColor("#c5d3da"))
+    canvas.setFillColor(PAPER)
+    canvas.rect(0, 0, *A4, stroke=0, fill=1)
+    canvas.setFillColor(CHOCOLATE)
+    canvas.rect(0, A4[1] - 8, A4[0], 8, stroke=0, fill=1)
+    canvas.setFillColor(SAKURA)
+    canvas.rect(47, A4[1] - 8, 64, 8, stroke=0, fill=1)
+    canvas.setStrokeColor(BORDER)
     canvas.line(47, 43, A4[0] - 47, 43)
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(MUTED)
@@ -149,6 +170,17 @@ def build():
         story.append(table(rows, widths, size))
         story.append(Spacer(1, 8))
 
+    def result_callout(value):
+        item = Table([[Paragraph(value, STYLES["body"])]], colWidths=[495], hAlign="LEFT")
+        item.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), MISTY_ROSE),
+            ("LINEBEFORE", (0, 0), (0, 0), 3, MILK_TEA),
+            ("LEFTPADDING", (0, 0), (-1, -1), 13),
+            ("TOPPADDING", (0, 0), (-1, -1), 10),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+        ]))
+        story.extend([item, Spacer(1, 11)])
+
     def figure(relative, caption, max_height=560, crop=None, hide=None):
         path = ROOT / relative
         with Bitmap.open(path) as img:
@@ -171,6 +203,7 @@ def build():
     story.append(Spacer(1, 18))
     text("Pet Breed Classification<br/>Milestone 1", "title")
     text("Ain Shams University / Faculty of Engineering / Mechatronics Engineering")
+    result_callout("<b>90.57% on official TEST</b><br/>Swin-Tiny features with cosine K-NN, K=5. The classifier predicted the correct breed for 3,323 of 3,669 photos.")
     text("Summary", "sub")
     text("We compared handcrafted descriptors, a frozen Swin-Tiny backbone and SIFT Bag of Visual Words on 37 Oxford-IIIT Pet breeds. We classified the cached feature vectors with NumPy nearest neighbours and selected settings on validation data. The official TEST split contained 3,669 images.")
     tab([["Feature set", "Columns", "VAL accuracy", "TEST accuracy"],
@@ -190,9 +223,11 @@ def build():
          ["TEST", "3,669", "Score the frozen settings"]], [75, 65, 355], 9)
     text("Feature files and dictionary", "sub")
     text("Each split has a float32 image-by-feature .npy matrix, IDs and integer labels. The ALL block order is colour, LBP, GLCM, HOG, pooled HOG, Swin and BoVW. The JSON dictionary contains one object per column with a zero-based index, name, method, computation, preprocessing and resolution. Combined dictionaries add source_block and shift indices to the global order.")
+    text("The loader checks saved IDs and labels against the manifest before concatenation. The C21 ALL matrices have shapes (2,944, 2,846), (736, 2,846), and (3,669, 2,846) for TRAIN, VAL, and TEST.")
     text("Training and evaluation", "sub")
     text("We used TRAIN column means and population standard deviations for every split. Constant columns use scale 1. Euclidean 1-NN predicts the closest TRAIN label. K-NN uses uniform votes and picks the nearest example from the tied classes. Exact distance ties follow TRAIN order. Cosine defines distance zero for two zero vectors and one for a zero/nonzero pair.")
     text("We searched K in {3, 5, 9, 15} with Euclidean or cosine distance. Accuracy ties on VAL favoured smaller K, then Euclidean. Macro-F1 weights all 37 breeds equally. The confusion matrices use true breed IDs on rows and predicted IDs on columns.")
+    text("The eight K-NN settings were evaluated for each of nine feature sets, giving 72 validation trials per recipe. A separate Euclidean 1-NN run provided a reference for each representation.")
     text("Runs used CPU hardware recorded in Table 1.5 and the extraction handoffs. Split and BoVW sampling seed was 42. The NumPy classifier and greedy mRMR are deterministic for the frozen arrays. Timing was measured per run and excludes disk I/O where stated.")
 
     page("Handcrafted feature methods")
@@ -217,6 +252,7 @@ def build():
            "Figure 1. Observed Swin-Tiny stages. Patch embedding and three patch merges reduce the spatial grid while expanding the channel count.", 175)
     text("SIFT Bag of Visual Words", "sub")
     text("We stretch RGB to 224 x 224, convert to greyscale and extract 128-value OpenCV SIFT vectors. A seed-42 sample uses up to 200 descriptors per TRAIN image, then retains 30,000 TRAIN descriptors for k-means. We compared 100, 200 and 500 words on VAL and selected 100 after it tied with 200 under 1-NN. Each local descriptor votes for its closest centre. The stored histogram is L1-normalised, with a zero vector for images without detections.")
+    text("OpenCV SIFT used three octave layers, contrast threshold 0.04, edge threshold 10 and sigma 1.6. Vocabulary fitting used k-means++ with two attempts and stopped at 20 iterations or epsilon 0.1. The 100- and 200-word candidates each reached 51/736 on VAL, while the 500-word candidate reached 42/736.")
     text("These two branches use their own transformations and reuse the same caches in the C21 and 128 x 128 comparisons.")
 
     page("Table 1.1  Preprocessing study", "RESULTS")
@@ -317,6 +353,7 @@ def build():
          ["4", "Frozen Swin-Tiny, SIFT BoVW, vocabulary study and model figures"],
          ["5", "Feature assembly, NumPy classifiers, tuning, mRMR, scoring and costs"]], [67, 428], 8.8)
     text("The demonstration notebook 07_member5_validation_demo.ipynb reproduces the eight-setting K-NN validation grid for the nine feature sets from the saved caches. Timing sources, split-level scores, confusion counts and column selections are recorded under results/ and features/.")
+    text("The companion GUI in milestone_gui/index.html provides a visual walkthrough of preparation, feature extraction, real TEST predictions, classifier settings and costs. Its prediction examples use the fixed classifier and saved feature vectors.")
     text("References and repository evidence", "sub")
     text("Parkhi et al., Cats and Dogs, CVPR 2012 (Oxford-IIIT Pet). Liu et al., Swin Transformer, ICCV 2021. Dalal and Triggs, Histograms of Oriented Gradients for Human Detection, CVPR 2005. Repository evidence includes the descriptor handoffs in docs/, the preprocessing study CSV, and results/member5_final/c21/.")
 

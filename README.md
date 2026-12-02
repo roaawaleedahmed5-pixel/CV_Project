@@ -5,6 +5,8 @@ This repository contains the team's Oxford-IIIT Pet breed classification project
 ## Milestone 1 submission
 
 - [Milestone 1 PDF report](report/CSE480_Milestone_1.pdf)
+- [Beginner’s guide](docs/CSE480_Milestone_1_Beginners_Guide.pdf)
+- [Offline visual walkthrough](milestone_gui/) and [TEST prediction examples](results/member5_final/c21/prediction_examples.png)
 - [Table 1.1 preprocessing study](results/preprocessing/final_study/table_1_1_preprocessing.csv)
 - [C21 results, Tables 1.2-1.5 and confusion matrices](results/member5_final/c21/)
 - [Validation demonstration notebook](notebooks/07_member5_validation_demo.ipynb)
@@ -14,6 +16,10 @@ The primary handcrafted pipeline uses C21. The supplementary 128 × 128
 comparison is recorded on `member5-without-c21` at commit `2c36d3e`.
 The individual contribution section uses the five roles defined in the team
 handoff.
+
+Open `milestone_gui/index.html` in a browser to explore the preprocessing,
+descriptors, predictions and results without installing dependencies. Keep
+the complete `milestone_gui/` folder together when sharing it.
 
 Run the demonstration notebook with NumPy from a checkout containing the
 tracked descriptor caches. Rebuild the PDF and consolidated Tables 1.1 and
