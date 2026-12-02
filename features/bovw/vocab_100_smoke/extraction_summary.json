@@ -1,0 +1,76 @@
+{
+  "method": "SIFT bag of visual words",
+  "vocabulary_size": 100,
+  "smoke": true,
+  "splits": {
+    "train": {
+      "images": 8,
+      "feature_shape": [
+        8,
+        100
+      ],
+      "feature_dtype": "float32",
+      "zero_histogram_images": 0,
+      "feature_array_bytes": 3200,
+      "manifest_alignment_checked": true,
+      "all_finite_nonnegative_and_l1_or_zero": true,
+      "descriptor_count": {
+        "min": 82,
+        "max": 545,
+        "mean": 263.875,
+        "total": 2111
+      }
+    },
+    "val": {
+      "images": 8,
+      "feature_shape": [
+        8,
+        100
+      ],
+      "feature_dtype": "float32",
+      "zero_histogram_images": 0,
+      "feature_array_bytes": 3200,
+      "manifest_alignment_checked": true,
+      "all_finite_nonnegative_and_l1_or_zero": true,
+      "descriptor_count": {
+        "min": 72,
+        "max": 434,
+        "mean": 214.5,
+        "total": 1716
+      }
+    }
+  },
+  "validation": {
+    "manifest_order_labels_and_ids": true,
+    "centres_shape_dtype_and_finite": true,
+    "feature_shape_dtype_nonnegative_finite_and_l1_or_zero": true,
+    "dictionary_complete": true
+  },
+  "fitting": {
+    "sampled_per_image_total": 1458,
+    "actual_sample_count": 1458,
+    "sample_pool_bytes": 746496,
+    "fitting_seconds": 0.037879600015003234,
+    "vocabulary_bytes": 51200
+  },
+  "timing_totals_seconds": {
+    "preparation_seconds": 0.07270540005993098,
+    "sift_seconds": 0.32721060002222657,
+    "assignment_seconds": 0.021690600144211203,
+    "total_algorithm_seconds": 0.42160660022636876
+  },
+  "timing_boundaries": "Preparation/SIFT start after image file loading; assignment ends after L1 histogram. TRAIN SIFT and preparation were performed during sampling then reused for encoding. Those shared costs appear in each package's timing.csv and must not be summed across vocabularies. K-means is separate. File loading, saving, validation and 1-NN evaluation excluded.",
+  "software_hardware": {
+    "python": "3.11.9",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpu_count": 8,
+    "physical_ram_bytes": 17054613504,
+    "process_rss_bytes_at_summary": 70205440,
+    "process_peak_rss_bytes": null
+  },
+  "val_1nn_accuracy": 1.0
+}

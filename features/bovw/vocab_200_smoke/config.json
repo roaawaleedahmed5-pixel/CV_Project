@@ -1,0 +1,51 @@
+{
+  "method": "SIFT bag of visual words",
+  "preprocessing": {
+    "input": "original RGB uint8 from src.data_loader.load_rgb",
+    "resize": [
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "grayscale": "cv2.COLOR_RGB2GRAY",
+    "filter": null,
+    "contrast_enhancement": null,
+    "intensity_normalisation": null
+  },
+  "sift_parameters": {
+    "nfeatures": 0,
+    "nOctaveLayers": 3,
+    "contrastThreshold": 0.04,
+    "edgeThreshold": 10,
+    "sigma": 1.6
+  },
+  "opencv_version": "5.1.0",
+  "vocabulary_size": 200,
+  "seed": 42,
+  "sampling": {
+    "per_train_image_limit": 200,
+    "global_pool_limit": 30000,
+    "per_image_sampled_count": 1458,
+    "actual_fitting_count": 1458,
+    "sampled_from": "TRAIN only; labels unused"
+  },
+  "kmeans": {
+    "implementation": "cv2.kmeans",
+    "initialisation": "KMEANS_PP_CENTERS",
+    "attempts": 2,
+    "max_iterations": 20,
+    "epsilon": 0.1,
+    "termination": "max iterations OR epsilon"
+  },
+  "assignment_distance": "squared Euclidean; first index on exact ties",
+  "histogram_normalisation": "L1 proportions using all detected descriptors",
+  "zero_descriptor_policy": "all-zero histogram",
+  "manifest_sources": {
+    "train": "D:\\GitHub_Repos\\CV_Project\\data\\manifests\\train.csv",
+    "val": "D:\\GitHub_Repos\\CV_Project\\data\\manifests\\val.csv"
+  },
+  "smoke": true,
+  "output_dtype": "float32",
+  "feature_standardisation": null
+}
