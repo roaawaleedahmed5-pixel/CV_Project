@@ -32,7 +32,6 @@ root, run the validation command for the corresponding branch:
 
 ```powershell
 python -m src.run_member5_final c21
-python -m src.run_member5_final baseline
 ```
 
 The full run joins the handcrafted matrix with the frozen 768-column Swin-Tiny
@@ -50,9 +49,10 @@ The selector fits on TRAIN. It uses the library's F-statistic relevance and
 greedy quotient criterion, with a vectorised Pearson-correlation callback.
 The library takes the absolute correlation and averages redundancy over already
 selected columns. Constant TRAIN columns are excluded. Each requested size
-uses the same frozen K-NN setting selected for full ALL. Selection timings are
-per library call. The protocol JSON also records total selection wall time,
-including preparation. Selected column IDs are zero-based indices into the
+uses the same frozen K-NN setting selected for full ALL. Each reported
+selection time includes the TRAIN F-statistic calculation. A run can compute
+it once and reuse the same scores for all three subset sizes. The protocol JSON
+also records total selection wall time, including preparation. Selected column IDs are zero-based indices into the
 ALL dictionary. Subset-size ties favour the smaller subset.
 
 For C21, score the fixed choices on TEST after the validation command writes
@@ -62,12 +62,14 @@ For C21, score the fixed choices on TEST after the validation command writes
 python -m src.run_member5_final c21 --test
 ```
 
-The 128 × 128 branch needs the matching baseline TEST blocks. To build them
-from the original photo tree, install Pillow and OpenCV in the same environment
-and run the commands below. The exporter checks the five extractors against
-ten cached VAL rows before it writes the local TEST blocks.
+For the 128 × 128 branch, regenerate all three splits from one original photo
+tree. A spot check of the published baseline found a HOG and pooled-HOG
+discrepancy on one VAL image. The exporter keeps the published caches and
+records how many rows differ from the regenerated TRAIN and VAL blocks.
+Install Pillow and OpenCV in the same environment, then run:
 
 ```powershell
-python -m src.export_member5_baseline_test data/raw
-python -m src.run_member5_final baseline --test
+python -m src.export_member5_baseline data/raw
+python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated
+python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated --test
 ```
