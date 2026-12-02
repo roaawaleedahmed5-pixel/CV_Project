@@ -1,6 +1,20 @@
 # Member 3 gradient feature handoff
 
-**Status:** HOG and pooled-HOG development baseline extracted for TRAIN and VAL. Member 1 still needs to choose final handcrafted preprocessing using VAL, and Member 5 owns classifier evaluation. These are not final feature caches.
+**Status:** The historical HOG and pooled-HOG development baseline remains available. The final primary C21 packages have now been extracted for TRAIN, VAL and TEST. Member 5 owns classifier evaluation.
+
+## Final primary C21 packages
+
+Member 1's frozen C21 recipe is applied **after loading the original RGB photograph and before HOG**: bicubic stretch to 64 × 64, then a per-channel 3 × 3 median filter with reflect padding. `src.preprocessing.final.prepare_c21` performs those operations once. `src.hog_descriptor.hog_and_pooled` then computes both vectors from that prepared image, sharing gradients and normalised blocks. The earlier `src.extract_gradient_features` script uses a different 128 × 128 baseline and does not create these final packages.
+
+Run `python -B -m src.export_final_gradient` from the repository root, with the project's dependencies installed. `--raw-root` overrides `PET_RAW_ROOT`, which overrides `data/raw/`; the root must contain `images/` and `annotations/`. `--smoke` creates separate ignored ten-image TRAIN/VAL packages. Existing destinations are never overwritten. The full run creates `features/hog/final_C21/` and `features/pooled_hog/final_C21/`, leaving the baseline folders unchanged. Each final folder has matching `train`, `val` and `test` feature, label and Unicode ID `.npy` arrays, plus `feature_dictionary.json`, `config.json`, `timing.csv` and `extraction_summary.json`.
+
+| Split | Images | Final HOG shape | Final pooled-HOG shape | Shared C21 + both descriptors (s) |
+| --- | ---: | ---: | ---: | ---: |
+| TRAIN | 2,944 | `(2944, 1764)` | `(2944, 36)` | 18.001 |
+| VAL | 736 | `(736, 1764)` | `(736, 36)` | 4.242 |
+| TEST | 3,669 | `(3669, 1764)` | `(3669, 36)` | 21.942 |
+
+The measured per-image algorithm cost starts after image-file loading and includes C21 preparation plus the shared HOG/pooled-HOG calculation. It excludes saving and validation. The totals must not be added across the two folders: both vectors came from the same run. No TEST classifier score was calculated. Reopened arrays were checked for exact manifest ID/label order, shapes, dtype and finite values. The baseline CLI and baseline matrices below are retained only for the earlier development comparison.
 
 ## Reused project files
 
@@ -86,5 +100,5 @@ The green HOG drawings are illustrations, not the saved feature vectors.
 
 ## Remaining handoffs
 
-- **Member 1:** Call `hog_descriptor` or `pooled_hog_descriptor` on prepared images for the controlled preprocessing study. When both are needed, use `hog_and_pooled`. Signed float32 normalised inputs are supported. Member 1 chooses and documents the final preprocessing on VAL, after which Member 3 can regenerate final feature caches.
-- **Member 5:** Use the separate, aligned TRAIN/VAL feature packages and dictionary entries. Classifier accuracy, macro-F1, confusion matrices and TEST evaluation require Member 5's evaluator and frozen choices; none are claimed here.
+- **Member 1:** The earlier controlled preprocessing study used these callable descriptors, and its VAL-selected C21 recipe is now frozen.
+- **Member 5:** Use the separate, aligned `final_C21` TRAIN/VAL/TEST feature packages and dictionary entries for the primary handcrafted pipeline. Fit downstream scaling and classifiers on TRAIN, choose settings on VAL, and report TEST only after freezing them. The older `baseline_128` packages remain development evidence.
