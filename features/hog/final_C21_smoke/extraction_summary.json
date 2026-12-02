@@ -1,0 +1,94 @@
+{
+  "config": {
+    "status": "final C21 handcrafted gradient",
+    "method": "hog",
+    "preprocessing": {
+      "id": "C21",
+      "resolution": [
+        64,
+        64
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [
+        {
+          "operation": "median",
+          "kernel_size": 3
+        }
+      ],
+      "selection_metric": "original Euclidean 1-NN",
+      "val_accuracy": 0.11684782608695653,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize, then per-channel median filter",
+      "median_padding": "NumPy reflect",
+      "intensity_normalisation": null
+    },
+    "descriptor": {
+      "cell_size": 8,
+      "bins": 9,
+      "block_size": 2,
+      "block_stride": 1,
+      "epsilon": 1e-06
+    },
+    "feature_count": 1764,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "smoke": true,
+    "timing_boundary": "Starts after original image file loading; C21 preprocessing and shared HOG+pooled-HOG calculation; excludes file saving and validation. The two packages share one calculation; do not add their timings."
+  },
+  "splits": {
+    "train": {
+      "images": 10,
+      "shape": [
+        10,
+        1764
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U14",
+      "feature_array_bytes": 70560,
+      "all_finite": true,
+      "manifest_ids_and_labels_checked": true,
+      "timing_totals_seconds_shared_run": {
+        "preprocessing_seconds": 0.05302940006367862,
+        "hog_and_pooled_seconds": 0.010883299924898893,
+        "combined_seconds": 0.06391269998857751
+      },
+      "mean_combined_ms_per_image": 6.3912699988577515
+    },
+    "val": {
+      "images": 10,
+      "shape": [
+        10,
+        1764
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U14",
+      "feature_array_bytes": 70560,
+      "all_finite": true,
+      "manifest_ids_and_labels_checked": true,
+      "timing_totals_seconds_shared_run": {
+        "preprocessing_seconds": 0.06851940002525225,
+        "hog_and_pooled_seconds": 0.01383850013371557,
+        "combined_seconds": 0.08235790015896782
+      },
+      "mean_combined_ms_per_image": 8.235790015896782
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpu_count": 8
+  },
+  "validation": {
+    "saved_feature_ids_labels_and_manifest_order": true,
+    "finite_shape_dtype_and_dictionary": true,
+    "split_ids_disjoint": true
+  }
+}

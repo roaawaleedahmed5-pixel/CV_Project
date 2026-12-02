@@ -1,0 +1,39 @@
+{
+  "status": "final C21 handcrafted gradient",
+  "method": "pooled_hog",
+  "preprocessing": {
+    "id": "C21",
+    "resolution": [
+      64,
+      64
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "steps": [
+      {
+        "operation": "median",
+        "kernel_size": 3
+      }
+    ],
+    "selection_metric": "original Euclidean 1-NN",
+    "val_accuracy": 0.11684782608695653,
+    "input": "original RGB uint8 from src.data_loader.load_rgb",
+    "operation_order": "bicubic stretch resize, then per-channel median filter",
+    "median_padding": "NumPy reflect",
+    "intensity_normalisation": null
+  },
+  "descriptor": {
+    "cell_size": 8,
+    "bins": 9,
+    "block_size": 2,
+    "block_stride": 1,
+    "epsilon": 1e-06
+  },
+  "feature_count": 36,
+  "splits": [
+    "train",
+    "val"
+  ],
+  "smoke": true,
+  "timing_boundary": "Starts after original image file loading; C21 preprocessing and shared HOG+pooled-HOG calculation; excludes file saving and validation. The two packages share one calculation; do not add their timings."
+}
