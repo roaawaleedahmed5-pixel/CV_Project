@@ -21,9 +21,14 @@ Open `milestone_gui/index.html` in a browser to explore the preprocessing,
 descriptors, predictions and results without installing dependencies. Keep
 the complete `milestone_gui/` folder together when sharing it.
 
-Run the demonstration notebook with NumPy from a checkout containing the
-tracked descriptor caches. Rebuild the PDF and consolidated Tables 1.1 and
-1.5 from the repository root with Pillow and ReportLab installed:
+Run the demonstration notebook with NumPy and pandas. It checks the feature
+files, evaluates all 72 validation trials, scores the nine frozen settings on
+TEST and exports Table 1.3 as a CSV. To use Google Colab, upload the notebook
+and choose **Runtime → Run all**. Its setup cell can fetch the tagged
+submission with the feature caches.
+
+Rebuild the PDF and consolidated Tables 1.1 and 1.5 from the repository root
+with Pillow and ReportLab installed:
 
 ```powershell
 python report/build_m1.py
