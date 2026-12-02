@@ -1,0 +1,109 @@
+{
+  "config": {
+    "status": "final C07 handcrafted gradient",
+    "method": "pooled_hog",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "descriptor": {
+      "cell_size": 8,
+      "bins": 9,
+      "block_size": 2,
+      "block_stride": 1,
+      "epsilon": 1e-06
+    },
+    "feature_count": 36,
+    "splits": [
+      "train",
+      "val",
+      "test"
+    ],
+    "smoke": false,
+    "timing_boundary": "Starts after original image file loading; C07 preprocessing and shared HOG+pooled-HOG calculation; excludes file saving and validation. The two packages share one calculation; do not add their timings."
+  },
+  "splits": {
+    "train": {
+      "images": 2944,
+      "shape": [
+        2944,
+        36
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U30",
+      "feature_array_bytes": 423936,
+      "all_finite": true,
+      "manifest_ids_and_labels_checked": true,
+      "timing_totals_seconds_shared_run": {
+        "preprocessing_seconds": 13.390370399865787,
+        "hog_and_pooled_seconds": 18.36595150141511,
+        "combined_seconds": 31.7563219012809
+      },
+      "mean_combined_ms_per_image": 10.786794124076392
+    },
+    "val": {
+      "images": 736,
+      "shape": [
+        736,
+        36
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U30",
+      "feature_array_bytes": 105984,
+      "all_finite": true,
+      "manifest_ids_and_labels_checked": true,
+      "timing_totals_seconds_shared_run": {
+        "preprocessing_seconds": 3.0703217994305305,
+        "hog_and_pooled_seconds": 4.454482601198833,
+        "combined_seconds": 7.524804400629364
+      },
+      "mean_combined_ms_per_image": 10.223919022594245
+    },
+    "test": {
+      "images": 3669,
+      "shape": [
+        3669,
+        36
+      ],
+      "feature_dtype": "float32",
+      "labels_dtype": "int64",
+      "ids_dtype": "<U30",
+      "feature_array_bytes": 528336,
+      "all_finite": true,
+      "manifest_ids_and_labels_checked": true,
+      "timing_totals_seconds_shared_run": {
+        "preprocessing_seconds": 13.360508699144702,
+        "hog_and_pooled_seconds": 18.315866800723597,
+        "combined_seconds": 31.6763754998683
+      },
+      "mean_combined_ms_per_image": 8.633517443409184
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpu_count": 8
+  },
+  "validation": {
+    "saved_feature_ids_labels_and_manifest_order": true,
+    "finite_shape_dtype_and_dictionary": true,
+    "split_ids_disjoint": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "final C07 handcrafted gradient",
+  "method": "pooled_hog",
+  "preprocessing": {
+    "id": "C07",
+    "resolution": [
+      96,
+      96
+    ],
+    "interpolation": "bicubic",
+    "aspect_ratio_policy": "stretch",
+    "steps": [],
+    "selection_metric": "family-balanced 1-NN",
+    "val_accuracy": 0.18478260869565216,
+    "input": "original RGB uint8 from src.data_loader.load_rgb",
+    "operation_order": "bicubic stretch resize only",
+    "median_padding": null,
+    "intensity_normalisation": null
+  },
+  "descriptor": {
+    "cell_size": 8,
+    "bins": 9,
+    "block_size": 2,
+    "block_stride": 1,
+    "epsilon": 1e-06
+  },
+  "feature_count": 36,
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "smoke": false,
+  "timing_boundary": "Starts after original image file loading; C07 preprocessing and shared HOG+pooled-HOG calculation; excludes file saving and validation. The two packages share one calculation; do not add their timings."
+}

@@ -1,6 +1,6 @@
 # Member 3 gradient feature handoff
 
-**Status:** The historical HOG and pooled-HOG development baseline remains available. The final primary C21 packages have now been extracted for TRAIN, VAL and TEST. Member 5 owns classifier evaluation.
+**Status:** The historical HOG and pooled-HOG development baseline remains available. The final primary C21 and extended C07 packages have both been extracted for TRAIN, VAL and TEST. Member 5 owns classifier evaluation.
 
 ## Final primary C21 packages
 
@@ -15,6 +15,18 @@ Run `python -B -m src.export_final_gradient` from the repository root, with the 
 | TEST | 3,669 | `(3669, 1764)` | `(3669, 36)` | 21.942 |
 
 The measured per-image algorithm cost starts after image-file loading and includes C21 preparation plus the shared HOG/pooled-HOG calculation. It excludes saving and validation. The totals must not be added across the two folders: both vectors came from the same run. No TEST classifier score was calculated. Reopened arrays were checked for exact manifest ID/label order, shapes, dtype and finite values. The baseline CLI and baseline matrices below are retained only for the earlier development comparison.
+
+## Final extended C07 packages
+
+The same exporter also accepts `--config C07`. It uses `src.preprocessing.final.prepare_c07` **before HOG**: bicubic stretch to 96 × 96, with no median filter or other image operation. Run `python -B -m src.export_final_gradient --config C07` from the repository root. `--config C07 --smoke` produces separate, ignored ten-image TRAIN/VAL checks. The full run creates `features/hog/final_C07/` and `features/pooled_hog/final_C07/`; it does not overwrite C21 or the baseline. The package files and validation rules match the C21 section above.
+
+| Split | Images | Final C07 HOG shape | Final C07 pooled-HOG shape | Shared C07 + both descriptors (s) |
+| --- | ---: | ---: | ---: | ---: |
+| TRAIN | 2,944 | `(2944, 4356)` | `(2944, 36)` | 31.756 |
+| VAL | 736 | `(736, 4356)` | `(736, 36)` | 7.525 |
+| TEST | 3,669 | `(3669, 4356)` | `(3669, 36)` | 31.676 |
+
+These timings use the same boundary as C21 and are shared between the HOG and pooled-HOG packages. The full C07 export reopened and validated all six feature arrays against their manifest IDs and labels. No C07 TEST classifier score was calculated.
 
 ## Reused project files
 
@@ -101,4 +113,4 @@ The green HOG drawings are illustrations, not the saved feature vectors.
 ## Remaining handoffs
 
 - **Member 1:** The earlier controlled preprocessing study used these callable descriptors, and its VAL-selected C21 recipe is now frozen.
-- **Member 5:** Use the separate, aligned `final_C21` TRAIN/VAL/TEST feature packages and dictionary entries for the primary handcrafted pipeline. Fit downstream scaling and classifiers on TRAIN, choose settings on VAL, and report TEST only after freezing them. The older `baseline_128` packages remain development evidence.
+- **Member 5:** Use the separate, aligned `final_C21` packages for the primary handcrafted pipeline and `final_C07` packages for the extended pipeline. Fit downstream scaling and classifiers on TRAIN, choose settings on VAL, and report TEST only after freezing them. The older `baseline_128` packages remain development evidence.
