@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from hashlib import file_digest
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -27,32 +28,30 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def methods(recipe, cache, include_test):
+def methods(recipe, cache, include_test, baseline_cache=None):
     root = Path("features")
+    handcrafted_root = baseline_cache if baseline_cache is not None else root
     folder = {"c21": "final_C21", "baseline": "baseline_128"}[recipe]
     paths = {
-        "colour": root / "color" / folder,
-        "lbp": root / "texture" / folder / "lbp",
-        "glcm": root / "texture" / folder / "glcm",
-        "hog": root / "hog" / folder,
-        "pooled_hog": root / "pooled_hog" / folder,
+        "colour": handcrafted_root / "color" / folder,
+        "lbp": handcrafted_root / "texture" / folder / "lbp",
+        "glcm": handcrafted_root / "texture" / folder / "glcm",
+        "hog": handcrafted_root / "hog" / folder,
+        "pooled_hog": handcrafted_root / "pooled_hog" / folder,
         "all_handcrafted": cache / "handcrafted",
         "backbone": root / "backbone" / "swin_t_224",
         "bovw": root / "bovw" / "vocab_100",
     }
-    test_paths = paths.copy()
-    baseline_test = None
-    if recipe == "baseline" and include_test:
-        baseline_test = {name: cache / "test_blocks" / name for name in
-                         ("colour", "lbp", "glcm", "hog", "pooled_hog")}
-        test_paths.update(baseline_test)
-    handcrafted = assemble(recipe, root, Path("data/manifests"), cache / "handcrafted", baseline_test)
+    handcrafted = assemble(
+        recipe, handcrafted_root, Path("data/manifests"), cache / "handcrafted",
+        include_baseline_test=include_test and recipe == "baseline",
+    )
     for name in ("backbone", "bovw"):
         handcrafted[name] = {
             split: load_feature_split(paths[name], Path("data/manifests"), split)[:2]
             for split in ("train", "val")
         }
-    return handcrafted, paths, test_paths
+    return handcrafted, paths
 
 
 def combine_all(feature_sets, paths, cache, include_test):
@@ -119,7 +118,10 @@ def extraction_costs(paths, feature_sets):
         val = meta.get("splits", meta).get("val", {})
         hardware = meta.get("hardware", meta.get("environment", meta.get("software_hardware", meta)))
         source = summary
-        if name in ("lbp", "glcm", "bovw"):
+        if meta.get("regenerated"):
+            milliseconds = val["mean_ms_per_image"]
+            boundary = meta["timing_boundary"]
+        elif name in ("lbp", "glcm", "bovw"):
             source = folder / "timing.csv"
             with source.open(encoding="utf-8", newline="") as stream:
                 rows = [row for row in csv.DictReader(stream) if row["split"] == "val"]
@@ -198,6 +200,7 @@ def confusion_figure(results, split, scores):
 def select_mrmr(train, labels, dictionary):
     import pandas as pd
     from mrmr import mrmr_classif
+    from mrmr.pandas import f_classif
 
     # Reject constant TRAIN columns. Correlations use centred unit-length
     # columns so a matrix-vector product gives Pearson correlations.
@@ -207,6 +210,10 @@ def select_mrmr(train, labels, dictionary):
     centered -= centered.mean(axis=0)
     centered /= np.linalg.norm(centered, axis=0)
     positions = {int(column): index for index, column in enumerate(active)}
+    target = pd.Series(labels)
+    start = perf_counter()
+    relevance = f_classif(frame, target, n_jobs=1)
+    relevance_seconds = perf_counter() - start
 
     def pearson(target_column, features, **_):
         columns = [positions[column] for column in features]
@@ -217,10 +224,10 @@ def select_mrmr(train, labels, dictionary):
     for count in (20, 50, 100):
         start = perf_counter()
         indices = mrmr_classif(
-            frame, pd.Series(labels), K=count, relevance="f", redundancy=pearson,
+            frame, target, K=count, relevance=lambda **_: relevance, redundancy=pearson,
             denominator="mean", n_jobs=1, show_progress=False,
         )
-        elapsed = perf_counter() - start
+        elapsed = relevance_seconds + perf_counter() - start
         if len(indices) != count:
             raise ValueError(f"mRMR returned {len(indices)} columns for requested {count}.")
         indices = [int(index) for index in indices]
@@ -234,23 +241,38 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recipe", choices=("c21", "baseline"))
     parser.add_argument("--test", action="store_true", help="Score TEST using saved VAL choices.")
+    parser.add_argument("--baseline-cache", type=Path, help="Root of the regenerated baseline blocks.")
     args = parser.parse_args()
+    if args.recipe == "c21" and args.baseline_cache is not None:
+        parser.error("--baseline-cache applies only to the baseline recipe.")
+    if args.recipe == "baseline" and args.test and args.baseline_cache is None:
+        parser.error("Baseline TEST requires regenerated blocks for all splits. Pass --baseline-cache.")
     cache = Path("features/member5") / args.recipe
     results = Path("results/member5_final") / args.recipe
+    frozen = results / "val_choices.json"
+    baseline_cache = args.baseline_cache.as_posix() if args.baseline_cache is not None else None
+    if args.test:
+        choices = json.loads(frozen.read_text(encoding="utf-8"))
+        if choices.get("baseline_cache") != baseline_cache:
+            parser.error("TEST must use the same feature source as the saved VAL run.")
     (results / "confusion").mkdir(parents=True, exist_ok=True)
     all_path = cache / "all"
     all_path.mkdir(parents=True, exist_ok=True)
-    feature_sets, paths, test_paths = methods(args.recipe, cache, args.test)
+    feature_sets, paths = methods(args.recipe, cache, args.test, args.baseline_cache)
     feature_sets["all"], dictionary = combine_all(feature_sets, paths, all_path, args.test)
-    test_paths["all"] = all_path
-    frozen = results / "val_choices.json"
+    paths["all"] = all_path
+    feature_hashes = {}
+    for split in ("train", "val"):
+        with (all_path / f"{split}_features.npy").open("rb") as stream:
+            feature_hashes[split] = file_digest(stream, "sha256").hexdigest()
 
     if args.test:
-        choices = json.loads(frozen.read_text(encoding="utf-8"))
+        if choices.get("feature_hashes", feature_hashes) != feature_hashes:
+            raise ValueError("TRAIN/VAL features differ from the frozen validation run.")
         test_scores, subset_scores = [], []
         for name, splits in feature_sets.items():
             train, y_train = splits["train"]
-            test, labels, _ = load_feature_split(test_paths[name], Path("data/manifests"), "test")
+            test, labels, _ = load_feature_split(paths[name], Path("data/manifests"), "test")
             for distance, k in (("euclidean", 1), tuple(choices["knn"][name])):
                 _, predictions, ms = timed_prediction(train, y_train, test, labels, k, distance)
                 record = record_score(results, name, "test", distance, k, test, predictions, labels)
@@ -267,7 +289,8 @@ def main():
         confusion_figure(results, "test", test_scores)
         return
 
-    choices = {"knn": {}, "mrmr_columns": {}}
+    choices = {"knn": {}, "mrmr_columns": {}, "baseline_cache": baseline_cache,
+               "feature_hashes": feature_hashes}
     grid_rows, scores, costs = [], [], []
     for name, splits in feature_sets.items():
         train, y_train = splits["train"]

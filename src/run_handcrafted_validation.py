@@ -11,7 +11,7 @@ from src.evaluate_1nn import load_feature_split
 from src.evaluate_knn import validation_grid
 
 
-def assemble(recipe, features, manifests, output, test_sources=None):
+def assemble(recipe, features, manifests, output, include_baseline_test=False):
     folder = {"c21": "final_C21", "baseline": "baseline_128"}[recipe]
     folders = {
         "colour": features / "color" / folder,
@@ -20,7 +20,7 @@ def assemble(recipe, features, manifests, output, test_sources=None):
         "hog": features / "hog" / folder,
         "pooled_hog": features / "pooled_hog" / folder,
     }
-    splits = ("train", "val", "test") if recipe == "c21" or test_sources else ("train", "val")
+    splits = ("train", "val", "test") if recipe == "c21" or include_baseline_test else ("train", "val")
     combined = {}
     separate = {name: {} for name in folders}
     dictionary = []
@@ -28,8 +28,7 @@ def assemble(recipe, features, manifests, output, test_sources=None):
     for split in splits:
         matrices = []
         for name, path in folders.items():
-            source = test_sources[name] if split == "test" and test_sources else path
-            matrix, labels, ids = load_feature_split(source, manifests, split)
+            matrix, labels, ids = load_feature_split(path, manifests, split)
             if matrix.dtype != np.float32 or not np.isfinite(matrix).all():
                 raise ValueError(f"{path}/{split}: expected finite float32 features.")
             entries = json.loads((path / "feature_dictionary.json").read_text(encoding="utf-8"))
