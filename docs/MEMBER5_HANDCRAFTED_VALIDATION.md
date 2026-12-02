@@ -73,3 +73,8 @@ python -m src.export_member5_baseline data/raw
 python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated
 python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated --test
 ```
+
+After VAL and TEST, run `python -m src.member5_report_tables c21` or replace
+`c21` with `baseline`. This joins the saved split-level results into Tables
+1.2–1.4 in the same results folder. The extraction, classifier and mRMR timing
+CSVs provide the measurements for Table 1.5.
