@@ -1,0 +1,78 @@
+{
+  "method": "SIFT bag of visual words",
+  "vocabulary_size": 200,
+  "smoke": false,
+  "splits": {
+    "train": {
+      "images": 2944,
+      "feature_shape": [
+        2944,
+        200
+      ],
+      "feature_dtype": "float32",
+      "zero_histogram_images": 0,
+      "feature_array_bytes": 2355200,
+      "manifest_alignment_checked": true,
+      "all_finite_nonnegative_and_l1_or_zero": true,
+      "descriptor_count": {
+        "min": 27,
+        "max": 1555,
+        "mean": 324.84442934782606,
+        "total": 956342
+      }
+    },
+    "val": {
+      "images": 736,
+      "feature_shape": [
+        736,
+        200
+      ],
+      "feature_dtype": "float32",
+      "zero_histogram_images": 0,
+      "feature_array_bytes": 588800,
+      "manifest_alignment_checked": true,
+      "all_finite_nonnegative_and_l1_or_zero": true,
+      "descriptor_count": {
+        "min": 37,
+        "max": 1283,
+        "mean": 318.9741847826087,
+        "total": 234765
+      }
+    }
+  },
+  "validation": {
+    "manifest_order_labels_and_ids": true,
+    "centres_shape_dtype_and_finite": true,
+    "feature_shape_dtype_nonnegative_finite_and_l1_or_zero": true,
+    "dictionary_complete": true
+  },
+  "fitting": {
+    "sampled_per_image_total": 545355,
+    "actual_sample_count": 30000,
+    "sample_pool_bytes": 15360000,
+    "fitting_seconds": 3.6392132999608293,
+    "vocabulary_bytes": 102400,
+    "sampling_seconds_separate_replay": 0.5804108992451802,
+    "sampling_measurement": "Separate replay on the same TRAIN photographs, fixed manifests, OpenCV SIFT settings, seed and limits; measured sampling operations only; not part of the original fitting run."
+  },
+  "timing_totals_seconds": {
+    "preparation_seconds": 9.770771000476088,
+    "sift_seconds": 95.84016449947376,
+    "assignment_seconds": 6.102367599145509,
+    "total_algorithm_seconds": 111.71330309909536
+  },
+  "timing_boundaries": "Preparation/SIFT start after image file loading; assignment ends after L1 histogram. TRAIN SIFT and preparation were performed during sampling then reused for encoding. Those shared costs appear in each package's timing.csv and must not be summed across vocabularies. K-means is separate. File loading, saving, validation and 1-NN evaluation excluded.",
+  "software_hardware": {
+    "python": "3.11.9",
+    "opencv": "5.1.0",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "logical_cpu_count": 8,
+    "physical_ram_bytes": 17054613504,
+    "process_rss_bytes_at_summary": 400453632,
+    "process_peak_rss_bytes": null
+  },
+  "val_1nn_accuracy": 0.06929347826086957
+}

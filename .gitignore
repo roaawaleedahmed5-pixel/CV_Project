@@ -2,6 +2,7 @@
 /data/raw/
 /data/downloads/
 /features/backbone/swin_t_224_smoke/
+/features/bovw/*_smoke/
 
 # Local Python environment and caches
 .venv/
