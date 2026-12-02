@@ -1,6 +1,27 @@
 # CV Project
 
-This repository contains the dataset handover for the team's Oxford-IIIT Pet breed classification project. It provides fixed dataset splits, a shared RGB loader, and checks for reproducing the handover.
+This repository contains the team's Oxford-IIIT Pet breed classification project. Milestone 1 compares handcrafted descriptors, frozen Swin-Tiny, and SIFT Bag of Visual Words with nearest-neighbour classifiers.
+
+## Milestone 1 submission
+
+- [Milestone 1 PDF report](report/CSE480_Milestone_1.pdf)
+- [Table 1.1 preprocessing study](results/preprocessing/final_study/table_1_1_preprocessing.csv)
+- [C21 results, Tables 1.2-1.5 and confusion matrices](results/member5_final/c21/)
+- [Validation demonstration notebook](notebooks/07_member5_validation_demo.ipynb)
+- [C21 combined matrices and global dictionaries](features/member5/c21/)
+
+The primary handcrafted pipeline uses C21. The supplementary 128 × 128
+comparison is recorded on `member5-without-c21` at commit `2c36d3e`.
+The individual contribution section uses the five roles defined in the team
+handoff.
+
+Run the demonstration notebook with NumPy from a checkout containing the
+tracked descriptor caches. Rebuild the PDF and consolidated Tables 1.1 and
+1.5 from the repository root with Pillow and ReportLab installed:
+
+```powershell
+python report/build_m1.py
+```
 
 ## Dataset splits
 
