@@ -6,6 +6,8 @@
 /features/bovw/*_smoke/
 /features/hog/final_C21_smoke/
 /features/pooled_hog/final_C21_smoke/
+/features/hog/final_C07_smoke/
+/features/pooled_hog/final_C07_smoke/
 
 # Local Python environment and caches
 .venv/

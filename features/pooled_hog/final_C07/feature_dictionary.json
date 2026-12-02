@@ -1,0 +1,938 @@
+[
+  {
+    "index": 0,
+    "name": "all_blocks_mean_cell_0_0_bin_00",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 0 centred at 0 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 1,
+    "name": "all_blocks_mean_cell_0_0_bin_01",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 1 centred at 20 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 2,
+    "name": "all_blocks_mean_cell_0_0_bin_02",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 2 centred at 40 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 3,
+    "name": "all_blocks_mean_cell_0_0_bin_03",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 3 centred at 60 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 4,
+    "name": "all_blocks_mean_cell_0_0_bin_04",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 4 centred at 80 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 5,
+    "name": "all_blocks_mean_cell_0_0_bin_05",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 5 centred at 100 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 6,
+    "name": "all_blocks_mean_cell_0_0_bin_06",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 6 centred at 120 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 7,
+    "name": "all_blocks_mean_cell_0_0_bin_07",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 7 centred at 140 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 8,
+    "name": "all_blocks_mean_cell_0_0_bin_08",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,0), unsigned orientation bin 8 centred at 160 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 9,
+    "name": "all_blocks_mean_cell_0_1_bin_00",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 0 centred at 0 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 10,
+    "name": "all_blocks_mean_cell_0_1_bin_01",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 1 centred at 20 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 11,
+    "name": "all_blocks_mean_cell_0_1_bin_02",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 2 centred at 40 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 12,
+    "name": "all_blocks_mean_cell_0_1_bin_03",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 3 centred at 60 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 13,
+    "name": "all_blocks_mean_cell_0_1_bin_04",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 4 centred at 80 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 14,
+    "name": "all_blocks_mean_cell_0_1_bin_05",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 5 centred at 100 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 15,
+    "name": "all_blocks_mean_cell_0_1_bin_06",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 6 centred at 120 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 16,
+    "name": "all_blocks_mean_cell_0_1_bin_07",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 7 centred at 140 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 17,
+    "name": "all_blocks_mean_cell_0_1_bin_08",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (0,1), unsigned orientation bin 8 centred at 160 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 18,
+    "name": "all_blocks_mean_cell_1_0_bin_00",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 0 centred at 0 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 19,
+    "name": "all_blocks_mean_cell_1_0_bin_01",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 1 centred at 20 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 20,
+    "name": "all_blocks_mean_cell_1_0_bin_02",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 2 centred at 40 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 21,
+    "name": "all_blocks_mean_cell_1_0_bin_03",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 3 centred at 60 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 22,
+    "name": "all_blocks_mean_cell_1_0_bin_04",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 4 centred at 80 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 23,
+    "name": "all_blocks_mean_cell_1_0_bin_05",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 5 centred at 100 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 24,
+    "name": "all_blocks_mean_cell_1_0_bin_06",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 6 centred at 120 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 25,
+    "name": "all_blocks_mean_cell_1_0_bin_07",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 7 centred at 140 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 26,
+    "name": "all_blocks_mean_cell_1_0_bin_08",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,0), unsigned orientation bin 8 centred at 160 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 27,
+    "name": "all_blocks_mean_cell_1_1_bin_00",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 0 centred at 0 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 28,
+    "name": "all_blocks_mean_cell_1_1_bin_01",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 1 centred at 20 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 29,
+    "name": "all_blocks_mean_cell_1_1_bin_02",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 2 centred at 40 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 30,
+    "name": "all_blocks_mean_cell_1_1_bin_03",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 3 centred at 60 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 31,
+    "name": "all_blocks_mean_cell_1_1_bin_04",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 4 centred at 80 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 32,
+    "name": "all_blocks_mean_cell_1_1_bin_05",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 5 centred at 100 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 33,
+    "name": "all_blocks_mean_cell_1_1_bin_06",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 6 centred at 120 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 34,
+    "name": "all_blocks_mean_cell_1_1_bin_07",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 7 centred at 140 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  },
+  {
+    "index": 35,
+    "name": "all_blocks_mean_cell_1_1_bin_08",
+    "method": "pooled_hog",
+    "computation": "L2-normalised block entry, within-block cell (1,1), unsigned orientation bin 8 centred at 160 degrees; arithmetic mean of this entry across every spatial block location",
+    "preprocessing": {
+      "id": "C07",
+      "resolution": [
+        96,
+        96
+      ],
+      "interpolation": "bicubic",
+      "aspect_ratio_policy": "stretch",
+      "steps": [],
+      "selection_metric": "family-balanced 1-NN",
+      "val_accuracy": 0.18478260869565216,
+      "input": "original RGB uint8 from src.data_loader.load_rgb",
+      "operation_order": "bicubic stretch resize only",
+      "median_padding": null,
+      "intensity_normalisation": null
+    },
+    "resolution": [
+      96,
+      96
+    ]
+  }
+]
