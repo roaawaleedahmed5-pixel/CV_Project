@@ -1,6 +1,7 @@
 # Local dataset files. data/manifests/ is intentionally trackable.
 /data/raw/
 /data/downloads/
+/features/member5/
 /features/backbone/swin_t_224_smoke/
 /features/bovw/*_smoke/
 /features/hog/final_C21_smoke/
