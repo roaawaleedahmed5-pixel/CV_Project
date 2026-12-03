@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from src.evaluate_1nn import standardize_splits
+from src.classifiers.evaluate_1nn import standardize_splits
 
 NEIGHBOUR_COUNTS = (3, 5, 9, 15)
 DISTANCES = ("euclidean", "cosine")

@@ -4,7 +4,7 @@ import argparse
 import csv
 from pathlib import Path
 
-from src.run_member5_final import write_csv
+from src.classifiers.run_member5_final import write_csv
 
 
 def read_rows(path):

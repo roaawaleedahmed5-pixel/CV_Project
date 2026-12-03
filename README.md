@@ -9,7 +9,7 @@ This repository contains the team's Oxford-IIIT Pet breed classification project
 - [Offline visual walkthrough](milestone_gui/) and [TEST prediction examples](results/member5_final/c21/prediction_examples.png)
 - [Table 1.1 preprocessing study](results/preprocessing/final_study/table_1_1_preprocessing.csv)
 - [C21 results, Tables 1.2-1.5 and confusion matrices](results/member5_final/c21/)
-- [Validation demonstration notebook](notebooks/07_member5_validation_demo.ipynb)
+- [Validation demonstration notebook](notebooks/07_validation_demo.ipynb)
 - [C21 combined matrices and global dictionaries](features/member5/c21/)
 
 The primary handcrafted pipeline uses C21. The supplementary 128 × 128

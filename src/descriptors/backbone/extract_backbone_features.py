@@ -15,11 +15,11 @@ import PIL
 import torch
 import torchvision
 
-from src.backbone_descriptor import SwinBackbone
+from src.descriptors.backbone.backbone_descriptor import SwinBackbone
 from src.data_loader import load_rgb
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SPLIT_COUNTS = {"train": 2944, "val": 736, "test": 3669}
 TIMING_FIELDS = ["split", "batch_index", "first_image_id", "last_image_id", "batch_size",
                  "preparation_seconds", "input_transfer_seconds", "inference_seconds",

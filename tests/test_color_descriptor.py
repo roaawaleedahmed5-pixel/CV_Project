@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from src.color_descriptor import color_descriptor, channel_statistics, normalized_histogram
+from src.descriptors.color.color_descriptor import color_descriptor, channel_statistics, normalized_histogram
 
 
 class TestColorDescriptor(unittest.TestCase):

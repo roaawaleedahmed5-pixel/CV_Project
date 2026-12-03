@@ -1,6 +1,6 @@
 """Extract separate HOG and pooled-HOG baseline packages from saved manifests.
 
-Run from the repository root: python -m src.extract_gradient_features [--smoke]
+Run from the repository root: python -m src.descriptors.hog.extract_gradient_features [--smoke]
 """
 
 import argparse
@@ -15,11 +15,11 @@ import numpy as np
 import PIL
 
 from src.data_loader import load_rgb
-from src.hog_descriptor import cell_histograms, gradient_components, normalized_blocks
+from src.descriptors.hog.hog_descriptor import cell_histograms, gradient_components, normalized_blocks
 from src.preprocessing.baseline import baseline_preprocessing
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SETTINGS = {"cell_size": 8, "bins": 9, "block_size": 2, "block_stride": 1, "epsilon": 1e-6}
 
 

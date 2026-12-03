@@ -12,9 +12,9 @@ from time import perf_counter
 
 import numpy as np
 
-from src.evaluate_1nn import load_feature_split
-from src.evaluate_knn import DISTANCES, NEIGHBOUR_COUNTS, evaluate_knn, validation_grid
-from src.run_handcrafted_validation import assemble
+from src.classifiers.evaluate_1nn import load_feature_split
+from src.classifiers.evaluate_knn import DISTANCES, NEIGHBOUR_COUNTS, evaluate_knn, validation_grid
+from src.classifiers.run_handcrafted_validation import assemble
 
 
 def write_csv(path, rows):

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from src.data_loader import load_rgb
-from src.run_color_experiments import ROOT, rows_for
+from src.experiments.run_color_experiments import ROOT, rows_for
 from src.preprocessing.experiment_configs import CONFIGS, prepare
 from src.preprocessing.final import prepare_c21, prepare_c07
 

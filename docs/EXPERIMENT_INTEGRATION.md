@@ -1,12 +1,12 @@
 # Handcrafted experiment integration
 
-Run `python -m src.experiment_integration` from the repository root to verify the eight existing colour configurations. No extraction is repeated, and no existing feature files are changed.
+Run `python -m src.experiments.experiment_integration` from the repository root to verify the eight existing colour configurations. No extraction is repeated, and no existing feature files are changed.
 
 Member 2 and 3: provide an adapter `descriptor(prepared_rgb)` accepting already preprocessed RGB uint8, returning a fixed-length finite 1D float32 NumPy vector. If the descriptor uses a config parameter, bind its fixed settings in a wrapper. Do not resize again. Ensure dimensions are constant across images and splits within each configuration; different resolutions may require separate feature dimensions, especially for HOG. Return a feature dictionary for each configuration. Do not fit any learned transformation on VAL or TEST.
 
 `extract_descriptor_matrix(split, raw_root, config, descriptor, limit=None)` is a reusable extraction adapter returning `(X, y, ids)` in manifest order. Use `limit=10` for initial tests. Full saving and dictionary generation for teammates' descriptors will be integrated after their interfaces and feature definitions are available.
 
-Member 5: expose `evaluate_1nn(X_train, y_train, X_val, y_val)` returning a scalar accuracy fraction in [0,1]. Fit feature standardisation and classifier on TRAIN only, separately for each configuration; use the same distance, tie-breaking and settings across configurations. No feature selection or tuning within the comparison. Example invocation once the actual module exists: `python -m src.experiment_integration --evaluator src.classifier:evaluate_1nn`. This writes a new `results/color_descriptor/val_accuracy.json` and refuses to overwrite an existing result.
+Member 5: expose `evaluate_1nn(X_train, y_train, X_val, y_val)` returning a scalar accuracy fraction in [0,1]. Fit feature standardisation and classifier on TRAIN only, separately for each configuration; use the same distance, tie-breaking and settings across configurations. No feature selection or tuning within the comparison. Example invocation once the actual module exists: `python -m src.experiments.experiment_integration --evaluator src.classifiers.evaluate_1nn:evaluate_1nn`. This writes a new `results/color_descriptor/val_accuracy.json` and refuses to overwrite an existing result.
 
 ## C06 decision pending
 

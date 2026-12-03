@@ -4,7 +4,7 @@ import importlib
 import json
 from pathlib import Path
 import numpy as np
-from src.run_color_experiments import ROOT, rows_for, validate_saved, dictionary, verify_baseline
+from src.experiments.run_color_experiments import ROOT, rows_for, validate_saved, dictionary, verify_baseline
 from src.preprocessing.experiment_configs import CONFIGS, prepare
 from src.data_loader import load_rgb
 
@@ -77,7 +77,7 @@ def evaluate_color(evaluator):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--evaluator', help='Member 5 callable, e.g. src.classifier:evaluate_1nn')
+    p.add_argument('--evaluator', help='Member 5 callable, e.g. src.classifiers.evaluate_1nn:evaluate_1nn')
     a = p.parse_args()
     if not a.evaluator: verify_color(); return
     module, name = a.evaluator.split(':',1)

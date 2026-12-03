@@ -7,10 +7,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from src.bovw_descriptor import (encode_histogram, extract_sift, fit_vocabulary,
+from src.descriptors.bovw.bovw_descriptor import (encode_histogram, extract_sift, fit_vocabulary,
                                  nearest_words, prepare_image, sample_descriptors)
 from src.data_loader import load_rgb
-from src.extract_bovw_features import feature_dictionary, manifest_rows, validate_package
+from src.descriptors.bovw.extract_bovw_features import feature_dictionary, manifest_rows, validate_package
 
 
 def vectors(values):

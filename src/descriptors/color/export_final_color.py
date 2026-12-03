@@ -12,9 +12,9 @@ import cv2
 import PIL
 from src.preprocessing.final import ROOT, SELECTION, RECIPES, prepare_selected
 from src.data_loader import load_rgb
-from src.color_descriptor import color_descriptor
-from src.extract_color_features import feature_dictionary
-from src.run_color_experiments import rows_for, validate_saved
+from src.descriptors.color.color_descriptor import color_descriptor
+from src.descriptors.color.extract_color_features import feature_dictionary
+from src.experiments.run_color_experiments import rows_for, validate_saved
 
 COUNTS = {'train':2944,'val':736,'test':3669}
 

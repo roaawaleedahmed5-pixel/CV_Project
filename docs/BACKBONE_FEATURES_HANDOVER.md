@@ -4,7 +4,7 @@
 
 This is Member 4's transformer feature block for Milestone 1. It uses `src.data_loader.load_rgb` to decode the original photographs from `data/raw/`, the committed `data/manifests/{train,val,test}.csv` and matching ID lists for row order, and `data/manifests/label_mapping.json` for the 37 zero-based breed labels. It does not use the handcrafted preprocessing recipes or their cached feature arrays. TRAIN contains 2,944 images, VAL 736, and the untouched official TEST membership 3,669. TEST features are extracted after the backbone and preparation were fixed; no TEST accuracy or model selection is performed here.
 
-The authored implementation is `src/backbone_descriptor.py` (one pretrained frozen extractor), `src/extract_backbone_features.py` (manifest traversal, timing and export), `tests/test_backbone_descriptor.py`, and `notebooks/05_backbone_descriptor.ipynb`. The notebook generates exactly two figures in `results/backbone_descriptor/` and does not launch full extraction.
+The authored implementation is `src/descriptors/backbone/backbone_descriptor.py` (one pretrained frozen extractor), `src/descriptors/backbone/extract_backbone_features.py` (manifest traversal, timing and export), `tests/test_backbone_descriptor.py`, and `notebooks/05_backbone_descriptor.ipynb`. The notebook generates exactly two figures in `results/backbone_descriptor/` and does not launch full extraction.
 
 ## Exact model and numerical input
 
@@ -73,8 +73,8 @@ py -3.11 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest tests.test_backbone_descriptor -v
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -B -m src.extract_backbone_features --smoke --batch-size 2
-.\.venv\Scripts\python.exe -B -m src.extract_backbone_features --batch-size 4
+.\.venv\Scripts\python.exe -B -m src.descriptors.backbone.extract_backbone_features --smoke --batch-size 2
+.\.venv\Scripts\python.exe -B -m src.descriptors.backbone.extract_backbone_features --batch-size 4
 ```
 
 The extraction CLI resolves the raw root in this order: `--raw-root`, `PET_RAW_ROOT`, then `data/raw/`. Existing packages are intentionally not overwritten; rerun to a fresh destination or remove only an identified, unwanted package first. The first model load downloads the official weight file into Torch's user cache. Do not commit the checkpoint or raw Oxford-IIIT Pet archives.

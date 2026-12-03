@@ -1,6 +1,6 @@
 """Export final C21 or C07 HOG and pooled-HOG packages from original photos.
 
-Run from the repository root: python -m src.export_final_gradient --config C07
+Run from the repository root: python -m src.descriptors.hog.export_final_gradient --config C07
 """
 
 import argparse
@@ -16,12 +16,12 @@ import numpy as np
 import PIL
 
 from src.data_loader import load_rgb
-from src.extract_gradient_features import SETTINGS, feature_dictionary, feature_length, manifest_rows
-from src.hog_descriptor import hog_and_pooled
+from src.descriptors.hog.extract_gradient_features import SETTINGS, feature_dictionary, feature_length, manifest_rows
+from src.descriptors.hog.hog_descriptor import hog_and_pooled
 from src.preprocessing.final import RECIPES, prepare_c07, prepare_c21
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 COUNTS = {"train": 2944, "val": 736, "test": 3669}
 METHODS = ("hog", "pooled_hog")
 TIMING_FIELDS = ("split", "image_id", "preprocessing_seconds", "hog_and_pooled_seconds", "combined_seconds")

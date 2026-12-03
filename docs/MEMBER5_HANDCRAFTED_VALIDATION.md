@@ -3,13 +3,13 @@
 Run from the repository root with NumPy installed. On `member5-c21`, use:
 
 ```powershell
-python -m src.run_handcrafted_validation c21
+python -m src.classifiers.run_handcrafted_validation c21
 ```
 
 On `member5-without-c21`, use:
 
 ```powershell
-python -m src.run_handcrafted_validation baseline
+python -m src.classifiers.run_handcrafted_validation baseline
 ```
 
 The runner checks each cache against the split manifests and concatenates
@@ -31,7 +31,7 @@ Install NumPy, `mrmr-selection==0.2.8`, and Matplotlib. From the repository
 root, run the validation command for the corresponding branch:
 
 ```powershell
-python -m src.run_member5_final c21
+python -m src.classifiers.run_member5_final c21
 ```
 
 The full run joins the handcrafted matrix with the frozen 768-column Swin-Tiny
@@ -59,7 +59,7 @@ For C21, score the fixed choices on TEST after the validation command writes
 `val_choices.json`:
 
 ```powershell
-python -m src.run_member5_final c21 --test
+python -m src.classifiers.run_member5_final c21 --test
 ```
 
 For the 128 × 128 branch, regenerate all three splits from one original photo
@@ -69,12 +69,12 @@ records how many rows differ from the regenerated TRAIN and VAL blocks.
 Install Pillow and OpenCV in the same environment, then run:
 
 ```powershell
-python -m src.export_member5_baseline data/raw
-python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated
-python -m src.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated --test
+python -m src.classifiers.export_member5_baseline data/raw
+python -m src.classifiers.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated
+python -m src.classifiers.run_member5_final baseline --baseline-cache features/member5/baseline/regenerated --test
 ```
 
-After VAL and TEST, run `python -m src.member5_report_tables c21` or replace
+After VAL and TEST, run `python -m src.classifiers.member5_report_tables c21` or replace
 `c21` with `baseline`. This joins the saved split-level results into Tables
 1.2–1.4 in the same results folder. The extraction, classifier and mRMR timing
 CSVs provide the measurements for Table 1.5.

@@ -8,9 +8,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from src.data_loader import load_rgb
-from src.extract_texture_features import DEFAULT_RAW_ROOT, MANIFEST_DIR, ROOT, read_manifest
+from src.descriptors.texture.extract_texture_features import DEFAULT_RAW_ROOT, MANIFEST_DIR, ROOT, read_manifest
 from src.preprocessing.baseline import baseline_preprocessing
-from src.texture_descriptor import (GLCM_DIRECTIONS, GLCM_DISTANCES, GLCM_LEVELS, GLCM_STATS,
+from src.descriptors.texture.texture_descriptor import (GLCM_DIRECTIONS, GLCM_DISTANCES, GLCM_LEVELS, GLCM_STATS,
                                     LBP_BINS, extract_glcm, extract_lbp, lbp_code_image)
 
 

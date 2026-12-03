@@ -2,7 +2,7 @@
 
 ## Scope and shared inputs
 
-This is Member 4's BoVW feature block for Milestone 1. It reuses `src.data_loader.load_rgb`, `src.preprocessing.resize.resize_rgb`, the fixed `data/manifests/{train,val,test}.csv` and `*_ids.txt` lists, `label_mapping.json`, and Member 5's `src.evaluate_1nn.evaluate_1nn`. The original Oxford-IIIT Pet photographs stay under `data/raw/images/`; no raw image or split is changed. TRAIN has 2,944 photographs, VAL 736, and TEST 3,669. The first two splits are used for vocabulary development, and TEST is encoded only after choosing a vocabulary on VAL.
+This is Member 4's BoVW feature block for Milestone 1. It reuses `src.data_loader.load_rgb`, `src.preprocessing.resize.resize_rgb`, the fixed `data/manifests/{train,val,test}.csv` and `*_ids.txt` lists, `label_mapping.json`, and Member 5's `src.classifiers.evaluate_1nn.evaluate_1nn`. The original Oxford-IIIT Pet photographs stay under `data/raw/images/`; no raw image or split is changed. TRAIN has 2,944 photographs, VAL 736, and TEST 3,669. The first two splits are used for vocabulary development, and TEST is encoded only after choosing a vocabulary on VAL.
 
 ## From one photograph to one vector
 
@@ -53,8 +53,8 @@ From the repository root, use the local `.venv` with NumPy, Pillow, OpenCV, Matp
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest tests.test_bovw_descriptor -v
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests
-.\.venv\Scripts\python.exe -B -m src.extract_bovw_features --smoke
-.\.venv\Scripts\python.exe -B -m src.extract_bovw_features
+.\.venv\Scripts\python.exe -B -m src.descriptors.bovw.extract_bovw_features --smoke
+.\.venv\Scripts\python.exe -B -m src.descriptors.bovw.extract_bovw_features
 ```
 
 Smoke writes separate ignored `*_smoke/` packages, uses only eight TRAIN and eight VAL images, and is not a meaningful accuracy result. The full CLI refuses to overwrite existing packages. To run it again, use a fresh checkout or remove only the explicitly identified BoVW packages and selection CSV. If a full run finished selection but was interrupted during TEST export, `--encode-test features/bovw/vocab_100` encodes TEST from that saved centre matrix, provided no TEST arrays already exist.

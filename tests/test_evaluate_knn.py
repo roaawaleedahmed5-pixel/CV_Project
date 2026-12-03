@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from src.evaluate_knn import evaluate_knn, validation_grid
+from src.classifiers.evaluate_knn import evaluate_knn, validation_grid
 
 
 class EvaluateKNNTests(unittest.TestCase):

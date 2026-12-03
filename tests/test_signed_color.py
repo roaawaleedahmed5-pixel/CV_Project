@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from src.color_descriptor import color_descriptor, bounded_rgb, channel_statistics
+from src.descriptors.color.color_descriptor import color_descriptor, bounded_rgb, channel_statistics
 
 class SignedColorTests(unittest.TestCase):
     def test_fixed_mapping(self):

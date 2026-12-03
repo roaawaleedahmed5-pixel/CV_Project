@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from src.preprocessing.intensity_normalisation import normalise_intensity
-from src.texture_descriptor import extract_glcm, extract_lbp, lbp_code_image
+from src.descriptors.texture.texture_descriptor import extract_glcm, extract_lbp, lbp_code_image
 
 
 def rgb(grayscale):

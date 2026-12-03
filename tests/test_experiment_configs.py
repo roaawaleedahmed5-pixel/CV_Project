@@ -2,8 +2,8 @@ import unittest
 import numpy as np
 from src.preprocessing.baseline import baseline_preprocessing
 from src.preprocessing.experiment_configs import CONFIGS, BLOCKED, prepare
-from src.run_color_experiments import dictionary
-from src.color_descriptor import color_descriptor
+from src.experiments.run_color_experiments import dictionary
+from src.descriptors.color.color_descriptor import color_descriptor
 
 
 class ExperimentTests(unittest.TestCase):

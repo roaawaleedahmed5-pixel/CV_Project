@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from src.extract_texture_features import baseline_settings, export_texture_features
+from src.descriptors.texture.extract_texture_features import baseline_settings, export_texture_features
 from src.preprocessing.baseline import baseline_preprocessing
 
 

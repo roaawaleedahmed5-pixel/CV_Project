@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from src.evaluate_1nn import load_feature_split
-from src.evaluate_knn import validation_grid
+from src.classifiers.evaluate_1nn import load_feature_split
+from src.classifiers.evaluate_knn import validation_grid
 
 
 def assemble(recipe, features, manifests, output, include_baseline_test=False):

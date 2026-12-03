@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.data_loader import load_rgb
-from src.evaluate_1nn import load_feature_split, standardize_splits
-from src.evaluate_knn import evaluate_knn
+from src.classifiers.evaluate_1nn import load_feature_split, standardize_splits
+from src.classifiers.evaluate_knn import evaluate_knn
 from src.preprocessing.experiment_configs import CONFIGS, prepare
 from src.preprocessing.final import prepare_c21
 

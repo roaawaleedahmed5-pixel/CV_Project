@@ -10,7 +10,7 @@ against the split manifests before classification.
 Run from the repository root with NumPy installed:
 
 ```powershell
-python -m src.evaluate_1nn features/color/baseline_128 --predictions results/color_baseline_1nn_val_predictions.csv
+python -m src.classifiers.evaluate_1nn features/color/baseline_128 --predictions results/color_baseline_1nn_val_predictions.csv
 ```
 
 The CSV records the image ID, actual label and predicted label in VAL manifest
@@ -27,7 +27,7 @@ comparisons and take extraction timings from the candidate's metadata.
 For in-memory arrays that already match the manifests:
 
 ```python
-from src.evaluate_1nn import evaluate_1nn
+from src.classifiers.evaluate_1nn import evaluate_1nn
 
 accuracy, predictions = evaluate_1nn(X_train, y_train, X_val, y_val)
 ```

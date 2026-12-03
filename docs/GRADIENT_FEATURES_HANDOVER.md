@@ -4,9 +4,9 @@
 
 ## Final primary C21 packages
 
-Member 1's frozen C21 recipe is applied **after loading the original RGB photograph and before HOG**: bicubic stretch to 64 × 64, then a per-channel 3 × 3 median filter with reflect padding. `src.preprocessing.final.prepare_c21` performs those operations once. `src.hog_descriptor.hog_and_pooled` then computes both vectors from that prepared image, sharing gradients and normalised blocks. The earlier `src.extract_gradient_features` script uses a different 128 × 128 baseline and does not create these final packages.
+Member 1's frozen C21 recipe is applied **after loading the original RGB photograph and before HOG**: bicubic stretch to 64 × 64, then a per-channel 3 × 3 median filter with reflect padding. `src.preprocessing.final.prepare_c21` performs those operations once. `src.descriptors.hog.hog_descriptor.hog_and_pooled` then computes both vectors from that prepared image, sharing gradients and normalised blocks. The earlier `src.descriptors.hog.extract_gradient_features` script uses a different 128 × 128 baseline and does not create these final packages.
 
-Run `python -B -m src.export_final_gradient` from the repository root, with the project's dependencies installed. `--raw-root` overrides `PET_RAW_ROOT`, which overrides `data/raw/`; the root must contain `images/` and `annotations/`. `--smoke` creates separate ignored ten-image TRAIN/VAL packages. Existing destinations are never overwritten. The full run creates `features/hog/final_C21/` and `features/pooled_hog/final_C21/`, leaving the baseline folders unchanged. Each final folder has matching `train`, `val` and `test` feature, label and Unicode ID `.npy` arrays, plus `feature_dictionary.json`, `config.json`, `timing.csv` and `extraction_summary.json`.
+Run `python -B -m src.descriptors.hog.export_final_gradient` from the repository root, with the project's dependencies installed. `--raw-root` overrides `PET_RAW_ROOT`, which overrides `data/raw/`; the root must contain `images/` and `annotations/`. `--smoke` creates separate ignored ten-image TRAIN/VAL packages. Existing destinations are never overwritten. The full run creates `features/hog/final_C21/` and `features/pooled_hog/final_C21/`, leaving the baseline folders unchanged. Each final folder has matching `train`, `val` and `test` feature, label and Unicode ID `.npy` arrays, plus `feature_dictionary.json`, `config.json`, `timing.csv` and `extraction_summary.json`.
 
 | Split | Images | Final HOG shape | Final pooled-HOG shape | Shared C21 + both descriptors (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ The measured per-image algorithm cost starts after image-file loading and includ
 
 ## Final extended C07 packages
 
-The same exporter also accepts `--config C07`. It uses `src.preprocessing.final.prepare_c07` **before HOG**: bicubic stretch to 96 × 96, with no median filter or other image operation. Run `python -B -m src.export_final_gradient --config C07` from the repository root. `--config C07 --smoke` produces separate, ignored ten-image TRAIN/VAL checks. The full run creates `features/hog/final_C07/` and `features/pooled_hog/final_C07/`; it does not overwrite C21 or the baseline. The package files and validation rules match the C21 section above.
+The same exporter also accepts `--config C07`. It uses `src.preprocessing.final.prepare_c07` **before HOG**: bicubic stretch to 96 × 96, with no median filter or other image operation. Run `python -B -m src.descriptors.hog.export_final_gradient --config C07` from the repository root. `--config C07 --smoke` produces separate, ignored ten-image TRAIN/VAL checks. The full run creates `features/hog/final_C07/` and `features/pooled_hog/final_C07/`; it does not overwrite C21 or the baseline. The package files and validation rules match the C21 section above.
 
 | Split | Images | Final C07 HOG shape | Final C07 pooled-HOG shape | Shared C07 + both descriptors (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -37,7 +37,7 @@ These timings use the same boundary as C21 and are shared between the HOG and po
 
 ## Descriptor calculations
 
-`src.hog_descriptor.hog_descriptor(prepared_rgb)` and `pooled_hog_descriptor(prepared_rgb)` accept an **already prepared** RGB image. Neither function resizes, filters, clips, casts to uint8 or changes the input. To get both outputs from one gradient and histogram calculation, call `hog_and_pooled(prepared_rgb)`. `gradient_components`, `cell_histograms` and `normalized_blocks` also expose the intermediate stages for tests and teaching figures.
+`src.descriptors.hog.hog_descriptor.hog_descriptor(prepared_rgb)` and `pooled_hog_descriptor(prepared_rgb)` accept an **already prepared** RGB image. Neither function resizes, filters, clips, casts to uint8 or changes the input. To get both outputs from one gradient and histogram calculation, call `hog_and_pooled(prepared_rgb)`. `gradient_components`, `cell_histograms` and `normalized_blocks` also expose the intermediate stages for tests and teaching figures.
 
 The accepted input is a nonempty `(height, width, 3)` NumPy array of uint8 or finite floating-point values. Floating-point input retains its numeric scale, including negative values from `normalise_intensity`; it is not converted to a display image. Grayscale is `0.299 R + 0.587 G + 0.114 B` on that scale. Interior derivatives are `dx[y,x] = (gray[y,x+1] - gray[y,x-1])/2` and `dy[y,x] = (gray[y+1,x] - gray[y-1,x])/2`. The first and last row/column use one-sided differences; a single-pixel axis has zero derivative. Magnitude is `sqrt(dx^2 + dy^2)` and unsigned orientation is `atan2(dy,dx) mod 180` degrees. The gradient points toward increasing brightness; an edge line is perpendicular to it.
 
@@ -93,8 +93,8 @@ Run from the repository root with NumPy and Pillow available:
 
 ```powershell
 python -B -m unittest tests/test_hog_descriptor.py -v
-python -B -m src.extract_gradient_features --smoke
-python -B -m src.extract_gradient_features
+python -B -m src.descriptors.hog.extract_gradient_features --smoke
+python -B -m src.descriptors.hog.extract_gradient_features
 ```
 
 `--raw-root PATH` overrides `PET_RAW_ROOT`, which overrides `data/raw/`. The root must contain `images/` and `annotations/`. `--size 64` and `--size 96` create separate `baseline_64/` and `baseline_96/` folders; `--smoke` creates separate folders with `_smoke` suffix and only 10 images per split. Do not use smoke outputs for evaluation. No TEST images are loaded by this script.

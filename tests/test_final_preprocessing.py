@@ -3,7 +3,7 @@ import numpy as np
 from src.preprocessing.final import RECIPES, prepare_selected
 from src.preprocessing.baseline import baseline_preprocessing
 from src.preprocessing.median_filter import median_filter
-from src.color_descriptor import color_descriptor
+from src.descriptors.color.color_descriptor import color_descriptor
 
 class FinalPreprocessingTests(unittest.TestCase):
     def test_c07(self):

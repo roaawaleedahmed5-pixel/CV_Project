@@ -12,11 +12,11 @@ import numpy as np
 import cv2
 import PIL
 from src.data_loader import load_rgb
-from src.color_descriptor import color_descriptor
-from src.extract_color_features import feature_dictionary
+from src.descriptors.color.color_descriptor import color_descriptor
+from src.descriptors.color.extract_color_features import feature_dictionary
 from src.preprocessing.experiment_configs import CONFIGS, BLOCKED, prepare
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BINS = 16
 
 

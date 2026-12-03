@@ -14,10 +14,10 @@ from PIL import __version__ as pillow_version
 
 from src.data_loader import load_rgb
 from src.preprocessing.baseline import baseline_preprocessing
-from src.texture_descriptor import TEXTURE_SETTINGS, extract_glcm, extract_lbp, texture_feature_dictionaries
+from src.descriptors.texture.texture_descriptor import TEXTURE_SETTINGS, extract_glcm, extract_lbp, texture_feature_dictionaries
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 MANIFEST_DIR = ROOT / 'data' / 'manifests'
 DEFAULT_RAW_ROOT = ROOT / 'data' / 'raw'
 SPLITS = ('train', 'val', 'test')

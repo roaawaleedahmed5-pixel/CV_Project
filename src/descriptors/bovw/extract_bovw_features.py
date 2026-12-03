@@ -1,6 +1,6 @@
 """Fit TRAIN-only BoVW vocabularies and export manifest-aligned feature packages.
 
-Run from the repository root: python -m src.extract_bovw_features [--smoke]
+Run from the repository root: python -m src.descriptors.bovw.extract_bovw_features [--smoke]
 """
 
 from __future__ import annotations
@@ -19,13 +19,13 @@ import numpy as np
 import PIL
 import psutil
 
-from src.bovw_descriptor import (PREPARATION, SIFT_PARAMETERS, encode_histogram,
+from src.descriptors.bovw.bovw_descriptor import (PREPARATION, SIFT_PARAMETERS, encode_histogram,
                                  extract_sift, fit_vocabulary, prepare_image, sample_descriptors)
 from src.data_loader import load_rgb
-from src.evaluate_1nn import evaluate_1nn
+from src.classifiers.evaluate_1nn import evaluate_1nn
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 COUNTS = {"train": 2944, "val": 736, "test": 3669}
 VOCABULARIES = (100, 200, 500)
 SEED = 42

@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from src.hog_descriptor import (
+from src.descriptors.hog.hog_descriptor import (
     cell_histograms, gradient_components, hog_and_pooled, hog_descriptor,
     normalized_blocks, pooled_hog_descriptor,
 )

@@ -110,8 +110,8 @@ With the shared dataset available and the project Python environment activated, 
 
 ```powershell
 python -m unittest discover -s tests -p "test_color_descriptor.py" -v
-python -m src.extract_color_features --smoke
-python -m src.extract_color_features
+python -m src.descriptors.color.extract_color_features --smoke
+python -m src.descriptors.color.extract_color_features
 ```
 
 Dependencies include NumPy, Pillow and OpenCV (`opencv-python`). The smoke output is separate from the full output. See `docs/DATA_HANDOVER.md` for dataset setup and `docs/PREPROCESSING_HANDOVER.md` for the shared baseline.

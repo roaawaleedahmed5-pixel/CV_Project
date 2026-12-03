@@ -12,9 +12,9 @@ import cv2
 import PIL
 from src.data_loader import load_rgb
 from src.preprocessing.baseline import baseline_preprocessing
-from src.color_descriptor import color_descriptor
+from src.descriptors.color.color_descriptor import color_descriptor
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 BINS = 16
 SIZE = 128
 

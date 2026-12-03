@@ -10,11 +10,11 @@ from time import perf_counter
 
 import numpy as np
 
-from src.color_descriptor import color_descriptor
+from src.descriptors.color.color_descriptor import color_descriptor
 from src.data_loader import load_rgb
-from src.hog_descriptor import hog_and_pooled
+from src.descriptors.hog.hog_descriptor import hog_and_pooled
 from src.preprocessing.baseline import baseline_preprocessing
-from src.texture_descriptor import extract_glcm, extract_lbp
+from src.descriptors.texture.texture_descriptor import extract_glcm, extract_lbp
 
 BLOCKS = {
     "colour": "color/baseline_128", "lbp": "texture/baseline_128/lbp",

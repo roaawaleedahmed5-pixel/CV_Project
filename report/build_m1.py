@@ -352,7 +352,7 @@ def build():
          ["3", "HOG and pooled HOG implementations, C21 extraction and gradient figures"],
          ["4", "Frozen Swin-Tiny, SIFT BoVW, vocabulary study and model figures"],
          ["5", "Feature assembly, NumPy classifiers, tuning, mRMR, scoring and costs"]], [67, 428], 8.8)
-    text("The demonstration notebook 07_member5_validation_demo.ipynb reproduces the eight-setting K-NN validation grid for the nine feature sets from the saved caches. Timing sources, split-level scores, confusion counts and column selections are recorded under results/ and features/.")
+    text("The demonstration notebook 07_validation_demo.ipynb reproduces the eight-setting K-NN validation grid for the nine feature sets from the saved caches. Timing sources, split-level scores, confusion counts and column selections are recorded under results/ and features/.")
     text("The companion GUI in milestone_gui/index.html provides a visual walkthrough of preparation, feature extraction, real TEST predictions, classifier settings and costs. Its prediction examples use the fixed classifier and saved feature vectors.")
     text("References and repository evidence", "sub")
     text("Parkhi et al., Cats and Dogs, CVPR 2012 (Oxford-IIIT Pet). Liu et al., Swin Transformer, ICCV 2021. Dalal and Triggs, Histograms of Oriented Gradients for Human Detection, CVPR 2005. Repository evidence includes the descriptor handoffs in docs/, the preprocessing study CSV, and results/member5_final/c21/.")

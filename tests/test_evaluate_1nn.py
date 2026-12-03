@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from src.evaluate_1nn import evaluate_1nn
+from src.classifiers.evaluate_1nn import evaluate_1nn
 
 
 class Evaluate1NNTests(unittest.TestCase):

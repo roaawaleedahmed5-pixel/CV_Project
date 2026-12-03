@@ -1,4 +1,4 @@
-"""Targeted second-round preprocessing study. TRAIN/VAL only, no mRMR."""
+"""Final targeted third-round preprocessing study. TRAIN/VAL only, no mRMR."""
 import argparse
 import csv
 import json
@@ -17,13 +17,13 @@ from src.preprocessing.median_filter import median_filter
 from src.preprocessing.contrast_stretching import contrast_stretch
 from src.preprocessing.histogram_equalisation import histogram_equalise
 from src.preprocessing.intensity_normalisation import normalise_intensity
-from src.run_handcrafted_experiments import widths, score_balanced
-from src.run_color_experiments import ROOT, rows_for
+from src.experiments.run_handcrafted_experiments import widths, score_balanced
+from src.experiments.run_color_experiments import ROOT, rows_for
 from src.data_loader import load_rgb
-from src.color_descriptor import color_descriptor
-from src.texture_descriptor import extract_lbp, extract_glcm
-from src.hog_descriptor import hog_and_pooled
-from src.evaluate_1nn import evaluate_1nn
+from src.descriptors.color.color_descriptor import color_descriptor
+from src.descriptors.texture.texture_descriptor import extract_lbp, extract_glcm
+from src.descriptors.hog.hog_descriptor import hog_and_pooled
+from src.classifiers.evaluate_1nn import evaluate_1nn
 
 NAMES = ['color', 'lbp', 'glcm', 'hog', 'pooled_hog']
 
@@ -46,17 +46,14 @@ def step(op, **kwargs):
     return Config('step', operation=op, **kwargs)
 
 
+from src.experiments.run_handcrafted_round2 import RECIPES as ROUND2
+
 RECIPES = {r.id:r for r in (
-    Recipe('C09',96,(step('mean',kernel_size=3),)),
-    Recipe('C10',96,(step('gaussian',kernel_size=3,sigma=.5),)),
-    Recipe('C11',96,(step('median',kernel_size=3),)),
-    Recipe('C12',96,(step('contrast_stretching',mode='hsv_value'),)),
-    Recipe('C13',96,(step('histogram_equalisation',mode='hsv_value'),)),
-    Recipe('C14',96,(step('intensity_normalisation'),)),
-    Recipe('C15',64,(step('contrast_stretching',mode='hsv_value'),)),
-    Recipe('C16',128,(step('gaussian',kernel_size=3,sigma=.5),)),
-    # Completes the resolution-versus-Gaussian-strength comparison.
-    Recipe('C17',96,(step('gaussian',kernel_size=7,sigma=1.0),)),
+    Recipe('C18',96,(step('gaussian',kernel_size=3,sigma=.5),step('contrast_stretching',mode='hsv_value'))),
+    Recipe('C19',96,(step('median',kernel_size=3),step('contrast_stretching',mode='hsv_value'))),
+    Recipe('C20',96,(step('mean',kernel_size=3),step('contrast_stretching',mode='hsv_value'))),
+    Recipe('C21',64,(step('median',kernel_size=3),)),
+    Recipe('C22',64,(step('gaussian',kernel_size=3,sigma=.5),)),
 )}
 
 
@@ -122,7 +119,7 @@ def run(recipe,raw,base,smoke):
 def summarize(base,smoke):
     old=ROOT/'features'/'handcrafted'/('smoke' if smoke else 'experiments')
     reports=[]
-    for folder,configs in ((old,ROUND1),(base,RECIPES)):
+    for folder,configs in ((old,ROUND1),(ROOT/'features'/'handcrafted'/('round2_smoke' if smoke else 'round2'),ROUND2),(base,RECIPES)):
         for key,c in configs.items():
             path=folder/key/'summary.json'
             if not path.exists(): continue
@@ -135,9 +132,9 @@ def summarize(base,smoke):
     with (base/'comparison_all_rounds.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(reports[0]));w.writeheader();w.writerows(reports)
     import matplotlib.pyplot as plt
-    x=np.arange(len(reports)); fig,ax=plt.subplots(figsize=(13,5))
+    x=np.arange(len(reports)); fig,ax=plt.subplots(figsize=(15,5))
     ax.bar(x-.2,[100*r['original_accuracy'] for r in reports],.4,label='Original 1-NN');ax.bar(x+.2,[100*r['balanced_accuracy'] for r in reports],.4,label='Family balanced')
-    ax.set_xticks(x,[r['config'] for r in reports]);ax.set_ylabel('VAL accuracy (%)');ax.set_title('Shared preprocessing — both rounds'+(' (smoke only)' if smoke else ''));ax.legend();fig.tight_layout();fig.savefig(base/'comparison_all_rounds.png',dpi=150);plt.close(fig)
+    ax.set_xticks(x,[r['config'] for r in reports]);ax.set_ylabel('VAL accuracy (%)');ax.set_title('Shared preprocessing — all three rounds'+(' (smoke only)' if smoke else ''));ax.legend();fig.tight_layout();fig.savefig(base/'comparison_all_rounds.png',dpi=150);plt.close(fig)
     if not smoke:
         for metric in ('original_accuracy','balanced_accuracy'):
             best=max(reports,key=lambda r:r[metric]); print(f'Best observed {metric}: {best["config"]} {best[metric]:.4%} (provisional)',flush=True)
@@ -145,7 +142,7 @@ def summarize(base,smoke):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--configs',nargs='+',choices=list(RECIPES),default=list(RECIPES));p.add_argument('--smoke',action='store_true');p.add_argument('--summary-only',action='store_true');p.add_argument('--raw-root',type=Path,default=Path(os.environ.get('PET_RAW_ROOT',ROOT/'data'/'raw')));a=p.parse_args()
-    base=ROOT/'features'/'handcrafted'/('round2_smoke' if a.smoke else 'round2');base.mkdir(parents=True,exist_ok=True)
+    base=ROOT/'features'/'handcrafted'/('round3_smoke' if a.smoke else 'round3');base.mkdir(parents=True,exist_ok=True)
     if not a.summary_only:
         for key in dict.fromkeys(a.configs):
             r=RECIPES[key];dest=base/key

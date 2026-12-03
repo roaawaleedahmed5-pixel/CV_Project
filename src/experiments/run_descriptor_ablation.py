@@ -4,9 +4,9 @@ import json
 import time
 from pathlib import Path
 import numpy as np
-from src.evaluate_1nn import evaluate_1nn
+from src.classifiers.evaluate_1nn import evaluate_1nn
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 NAMES = ('color', 'lbp', 'glcm', 'hog', 'pooled_hog')
 WIDTHS = (88, 50, 40, 8100, 36)
 CASES = [('Colour only', (0,)), ('LBP only', (1,)), ('GLCM only', (2,)),

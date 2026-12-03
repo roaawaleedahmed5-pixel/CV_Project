@@ -9,14 +9,14 @@ from pathlib import Path
 
 import numpy as np
 from src.data_loader import load_rgb
-from src.color_descriptor import color_descriptor
-from src.texture_descriptor import extract_lbp, extract_glcm
-from src.hog_descriptor import hog_and_pooled
-from src.evaluate_1nn import evaluate_1nn
-from src.run_descriptor_ablation import balanced_1nn
+from src.descriptors.color.color_descriptor import color_descriptor
+from src.descriptors.texture.texture_descriptor import extract_lbp, extract_glcm
+from src.descriptors.hog.hog_descriptor import hog_and_pooled
+from src.classifiers.evaluate_1nn import evaluate_1nn
+from src.experiments.run_descriptor_ablation import balanced_1nn
 from src.preprocessing.experiment_configs import CONFIGS, BLOCKED, prepare
-from src.run_color_experiments import ROOT, rows_for, validate_saved, dictionary
-from src.extract_color_features import feature_dictionary
+from src.experiments.run_color_experiments import ROOT, rows_for, validate_saved, dictionary
+from src.descriptors.color.extract_color_features import feature_dictionary
 
 
 def widths(size):

@@ -1,0 +1,1 @@
+"""Texture descriptor scripts."""

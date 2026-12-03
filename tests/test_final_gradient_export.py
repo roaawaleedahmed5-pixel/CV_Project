@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 
 from src.data_loader import load_rgb
-from src.export_final_gradient import export_final_gradient, validate_saved
-from src.extract_gradient_features import manifest_rows
-from src.hog_descriptor import hog_and_pooled
+from src.descriptors.hog.export_final_gradient import export_final_gradient, validate_saved
+from src.descriptors.hog.extract_gradient_features import manifest_rows
+from src.descriptors.hog.hog_descriptor import hog_and_pooled
 from src.preprocessing.baseline import baseline_preprocessing
 from src.preprocessing.final import prepare_c07, prepare_c21
 

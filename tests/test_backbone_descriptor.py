@@ -10,8 +10,8 @@ import torch
 from PIL import Image
 from torchvision.models import Swin_T_Weights
 
-from src.backbone_descriptor import SwinBackbone
-from src.extract_backbone_features import export_features, feature_dictionary, validate_package
+from src.descriptors.backbone.backbone_descriptor import SwinBackbone
+from src.descriptors.backbone.extract_backbone_features import export_features, feature_dictionary, validate_package
 
 
 class FakeSwin(torch.nn.Module):
@@ -27,7 +27,7 @@ class FakeSwin(torch.nn.Module):
 
 class TestBackboneDescriptor(unittest.TestCase):
     def setUp(self):
-        self.patcher = patch("src.backbone_descriptor.swin_t", return_value=FakeSwin())
+        self.patcher = patch("src.descriptors.backbone.backbone_descriptor.swin_t", return_value=FakeSwin())
         self.model_factory = self.patcher.start()
         self.addCleanup(self.patcher.stop)
         self.extractor = SwinBackbone("cpu")
@@ -77,7 +77,7 @@ class TestBackboneDescriptor(unittest.TestCase):
                 Image.fromarray(np.full((30, 40, 3), 90, dtype=np.uint8)).save(raw / "images" / f"{image_id}.jpg")
             rows = [{"image_id": image_id, "image_relative_path": f"images/{image_id}.jpg"} for image_id in ids]
             output = root / "features" / "swin_t_224_smoke"
-            with patch("src.extract_backbone_features.manifest_rows", return_value=(rows, ids, labels)):
+            with patch("src.descriptors.backbone.extract_backbone_features.manifest_rows", return_value=(rows, ids, labels)):
                 report = export_features(raw, root, output, batch_size=2, smoke=True, extractor=self.extractor)
             self.assertEqual(report["splits"]["train"]["feature_shape"], [2, 768])
             self.assertEqual(validate_package(output, "train", ids, labels)["images"], 2)
