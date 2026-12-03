@@ -1,6 +1,38 @@
 # CV Project
 
-This repository contains the dataset handover for the team's Oxford-IIIT Pet breed classification project. It provides fixed dataset splits, a shared RGB loader, and checks for reproducing the handover.
+This repository contains the team's Oxford-IIIT Pet breed classification project. Milestone 1 compares handcrafted descriptors, frozen Swin-Tiny, and SIFT Bag of Visual Words with nearest-neighbour classifiers.
+
+## Milestone 1 submission
+
+- [Milestone 1 PDF report](report/CSE480_Milestone_1.pdf)
+- [Beginner’s guide](docs/CSE480_Milestone_1_Beginners_Guide.pdf)
+- [Offline visual walkthrough](milestone_gui/) and [TEST prediction examples](results/member5_final/c21/prediction_examples.png)
+- [Table 1.1 preprocessing study](results/preprocessing/final_study/table_1_1_preprocessing.csv)
+- [C21 results, Tables 1.2-1.5 and confusion matrices](results/member5_final/c21/)
+- [Validation demonstration notebook](notebooks/07_member5_validation_demo.ipynb)
+- [C21 combined matrices and global dictionaries](features/member5/c21/)
+
+The primary handcrafted pipeline uses C21. The supplementary 128 × 128
+comparison is recorded on `member5-without-c21` at commit `2c36d3e`.
+The individual contribution section uses the five roles defined in the team
+handoff.
+
+Open `milestone_gui/index.html` in a browser to explore the preprocessing,
+descriptors, predictions and results without installing dependencies. Keep
+the complete `milestone_gui/` folder together when sharing it.
+
+Run the demonstration notebook with NumPy and pandas. It checks the feature
+files, evaluates all 72 validation trials, scores the nine frozen settings on
+TEST and exports Table 1.3 as a CSV. To use Google Colab, upload the notebook
+and choose **Runtime → Run all**. Its setup cell can fetch the tagged
+submission with the feature caches.
+
+Rebuild the PDF and consolidated Tables 1.1 and 1.5 from the repository root
+with Pillow and ReportLab installed:
+
+```powershell
+python report/build_m1.py
+```
 
 ## Dataset splits
 

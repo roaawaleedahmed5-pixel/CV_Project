@@ -1,0 +1,8 @@
+feature_set,val_extraction_ms_per_image,train_feature_bytes,val_feature_bytes,processor,timing_boundary,source
+colour,4.829639403238695,1036288,259072,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",resize + selected operations + colour descriptor; excludes image loading and saving,features/color/final_C21/extraction_summary.json
+lbp,8.042780978148981,588800,147200,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",Preprocessing plus this descriptor. LBP and GLCM share preprocessing.,features/texture/final_C21/lbp/timing.csv
+glcm,8.396811005142176,471040,117760,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",Preprocessing plus this descriptor. LBP and GLCM share preprocessing.,features/texture/final_C21/glcm/timing.csv
+hog,5.764184782057545,20772864,5193216,"Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",Shared HOG and pooled HOG extraction. Count this timing once.,features/hog/final_C21/extraction_summary.json
+pooled_hog,5.764184782057545,423936,105984,"Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",Shared HOG and pooled HOG extraction. Count this timing once.,features/pooled_hog/final_C21/extraction_summary.json
+backbone,122.38015244601347,9043968,2260992,"Intel64 Family 6 Model 158 Stepping 9, GenuineIntel","Image preparation, model execution, input and output transfers.",features/backbone/swin_t_224/extraction_summary.json
+bovw,38.052349591136746,1177600,294400,"Intel64 Family 6 Model 158 Stepping 9, GenuineIntel","Image preparation, SIFT and histogram assignment.",features/bovw/vocab_100/timing.csv
