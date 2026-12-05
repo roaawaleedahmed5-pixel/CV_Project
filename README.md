@@ -1,76 +1,82 @@
-# CV Project
+# Oxford-IIIT Pet Breed Classification
 
-This repository contains the team's Oxford-IIIT Pet breed classification project. Milestone 1 compares handcrafted descriptors, frozen Swin-Tiny, and SIFT Bag of Visual Words with nearest-neighbour classifiers.
+**CSE482 Computer Vision**
 
-## Milestone 1 submission
+| Team member | Student ID |
+| --- | --- |
+| Ainour Hesham Elshamy | 23P0111 |
+| Mariam Mohamed Hashem | 23P0195 |
+| Nour Alaaeldin Radwan | 23P0229 |
+| Roaa Waleed Ahmed | 2300124 |
+| Zeina Hany Saber | 23P0076 |
 
-- [Milestone 1 PDF report](report/CSE480_Milestone_1.pdf)
-- [Beginner’s guide](docs/CSE480_Milestone_1_Beginners_Guide.pdf)
-- [Offline visual walkthrough](milestone_gui/) and [TEST prediction examples](results/member5_final/c21/prediction_examples.png)
-- [Table 1.1 preprocessing study](results/preprocessing/final_study/table_1_1_preprocessing.csv)
-- [C21 results, Tables 1.2-1.5 and confusion matrices](results/member5_final/c21/)
-- [Validation demonstration notebook](notebooks/07_validation_demo.ipynb)
-- [C21 combined matrices and global dictionaries](features/member5/c21/)
+This project studies classification of the 37 Oxford-IIIT Pet breeds. **Only Milestone 1 is implemented.** It compares three handcrafted descriptors (colour, texture and HOG), a frozen Swin-Tiny backbone, and SIFT Bag of Visual Words (BoVW). Classification experiments use 1-NN and tuned K-NN; the handcrafted feature study also uses mRMR feature selection. The [final report](report/CSE480_Milestone_1_Final_Report.pdf) contains the full methods and results.
 
-The primary handcrafted pipeline uses C21. The supplementary 128 × 128
-comparison is recorded on `member5-without-c21` at commit `2c36d3e`.
-The individual contribution section uses the five roles defined in the team
-handoff.
+## Project map
 
-Open `milestone_gui/index.html` in a browser to explore the preprocessing,
-descriptors, predictions and results without installing dependencies. Keep
-the complete `milestone_gui/` folder together when sharing it.
+| Location | Contents |
+| --- | --- |
+| `data/manifests/` | Saved TRAIN, VAL and TEST lists, IDs and breed mapping. |
+| `data/raw/` | Local extracted dataset (`images/` and `annotations/`); ignored by Git. |
+| `data/downloads/` | Optional local dataset archives; ignored by Git. |
+| `src/preprocessing/` | Image preparation and preprocessing comparisons. |
+| `src/descriptors/` | Separate `color/`, `texture/`, `hog/`, `backbone/` and `bovw/` extractors. |
+| `src/classifiers/` | Nearest-neighbour evaluation, feature selection and result exports. |
+| `src/experiments/` | Descriptor comparisons and integrated experiment scripts. |
+| `notebooks/` | Seven numbered notebooks, from preprocessing through the validation demo. |
+| `features/` and `results/` | Saved feature matrices and experiment outputs. Some large caches are ignored by Git. |
+| `milestone_gui/` | Offline visual walkthrough of the methods and results. |
+| `report/` | [Milestone 1 report](report/CSE480_Milestone_1_Final_Report.pdf) and editable Word version. |
+| `docs/` and `tests/` | Handover notes and automated checks. |
+| `requirements.txt` | Python packages needed for the scripts, notebooks, experiments and optional report builder. |
 
-Run the demonstration notebook with NumPy and pandas. It checks the feature
-files, evaluates all 72 validation trials, scores the nine frozen settings on
-TEST and exports Table 1.3 as a CSV. To use Google Colab, upload the notebook
-and choose **Runtime → Run all**. Its setup cell can fetch the tagged
-submission with the feature caches.
+## Open the GUI
 
-Rebuild the PDF and consolidated Tables 1.1 and 1.5 from the repository root
-with Pillow and ReportLab installed:
+Open [milestone_gui/index.html](milestone_gui/index.html) by double-clicking it in File Explorer. From PowerShell in the repository root, the equivalent is:
 
 ```powershell
-python report/build_m1.py
+Start-Process .\milestone_gui\index.html
 ```
 
-## Dataset splits
+The GUI uses bundled images and results, so it opens offline without installing Python packages. Keep the entire `milestone_gui/` folder together.
 
-| Split | Images | Use |
-| --- | ---: | --- |
-| TRAIN | 2,944 | Fit models |
-| VAL | 736 | Compare methods and tune settings |
-| TEST | 3,669 | Final evaluation using the official test split |
+## Install Python requirements
 
-Use the saved CSVs in [data/manifests/](data/manifests/) in row order. Each split has a matching ID list. The working label is the official breed class ID minus one, giving labels 0–36. Keep the image IDs and labels in manifest order when saving feature matrices.
+Use Python 3.11. From the repository root in PowerShell, create a virtual environment and install [requirements.txt](requirements.txt):
 
-## Load an image
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-From the repository root, use Python 3.11 with NumPy and Pillow. Place the extracted `images/` and `annotations/` folders under `data/raw/`, or set `PET_RAW_ROOT` to the directory that contains them. Each teammate supplies their own dataset files.
+The requirements file installs image processing, data analysis, PyTorch, feature selection and Jupyter packages used across the project. The offline GUI does **not** need this installation. The first Swin-Tiny feature extraction may download pretrained weights, so that step needs an internet connection.
 
-~~~python
-import csv
-import os
-from pathlib import Path
+## Add the dataset
 
-from src.data_loader import load_rgb
+Download the official Oxford-IIIT Pet [`images.tar.gz` and `annotations.tar.gz`](https://www.robots.ox.ac.uk/~vgg/data/pets/). You can keep the archives in `data/downloads/`. Extract them so the folders look like this:
 
-raw_root = Path(os.environ.get("PET_RAW_ROOT", "data/raw"))
-with Path("data/manifests/train.csv").open(encoding="utf-8", newline="") as stream:
-    record = next(csv.DictReader(stream))
+```text
+data/raw/
+├── images/       # pet photographs
+└── annotations/  # official split lists and segmentation masks
+```
 
-image = load_rgb(raw_root / record["image_relative_path"])
-print(record["image_id"], image.shape, int(record["label"]))
-~~~
+The raw dataset and archives are ignored by Git. If you store the extracted folders elsewhere, set `PET_RAW_ROOT` to their parent directory. **Use the saved manifests** in `data/manifests/` for this project's TRAIN (2,944), VAL (736) and TEST (3,669) splits; preserve their image order when exporting feature matrices. See [the data handover](docs/DATA_HANDOVER.md) for the split details.
 
-The loader returns a writable `uint8` RGB array with shape `(height, width, 3)` and the original image dimensions. For RGBA inputs, it checks that every alpha value is fully opaque before dropping the alpha channel.
+## Explore the notebooks and results
 
-## Verify the handover
+Start JupyterLab from the repository root:
 
-Run the fixture tests from the repository root. They use temporary files and require no local dataset.
+```powershell
+.\.venv\Scripts\python.exe -m jupyterlab
+```
 
-~~~sh
-python -B -m unittest discover -s tests -v
-~~~
+Open the numbered notebooks in `notebooks/`: preprocessing, colour, texture, HOG, backbone, BoVW, then validation demo. The notebooks and extraction scripts use the local dataset; some evaluation steps also use saved matrices in `features/`. Measured tables, plots and predictions are under `results/`. Large feature caches may need to be generated locally because some are ignored by Git.
 
-See the [dataset handover guide](docs/DATA_HANDOVER.md) for the verification evidence, split algorithm, manifest hashes, and team workflow.
+## Run checks
+
+To run the repository checks from its root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```

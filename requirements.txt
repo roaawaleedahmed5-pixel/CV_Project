@@ -1,0 +1,26 @@
+# Core image and data processing
+numpy>=2.0
+Pillow>=10.0
+opencv-python>=4.8
+matplotlib>=3.8
+pandas>=2.0
+psutil>=5.9
+
+# Frozen Swin-Tiny backbone
+torch>=2.0
+torchvision>=0.15
+
+# Feature selection and nearest-neighbour experiments
+mrmr-selection==0.2.8
+scipy>=1.11
+scikit-learn>=1.3
+
+# Notebooks
+jupyterlab>=4.0
+ipykernel>=6.0
+ipython>=8.0
+nbformat>=5.0
+nbclient>=0.8
+
+# Optional report build script in report/drafts/
+reportlab>=4.0
