@@ -31,6 +31,9 @@ def loaders(config):
 
 
 class SharedTrainingTests(unittest.TestCase):
+    def test_default_patience_is_seven(self):
+        self.assertEqual(Protocol().patience, 7)
+
     def test_manifest_interface_is_train_val_only(self):
         with self.assertRaisesRegex(ValueError, "train and val"):
             PetClassificationDataset("test", "data/raw", "data/manifests", val_transform())

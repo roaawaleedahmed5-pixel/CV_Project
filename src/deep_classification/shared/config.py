@@ -9,7 +9,7 @@ class Protocol:
     num_classes: int = 37
     input_size: int = 224
     epochs: int = 30
-    patience: int = 5
+    patience: int = 7
     seed: int = 42
     optimizer: str = "AdamW"
     adamw_betas: tuple[float, float] = (0.9, 0.999)
