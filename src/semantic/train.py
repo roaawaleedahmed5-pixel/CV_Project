@@ -50,17 +50,17 @@ def sync():
         torch.cuda.synchronize()
 
 
-def build(pretrained):
-    return UNet(pretrained).to(device=DEVICE, memory_format=torch.channels_last)
+def build(pretrained, depth=18):
+    return UNet(pretrained, depth).to(device=DEVICE, memory_format=torch.channels_last)
 
 
-def restore(path):
-    model = build(False)
+def restore(path, depth=18):
+    model = build(False, depth)
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model.eval()
 
 
-def epoch(model, data, optimizer=None):
+def epoch(model, data, optimizer=None, *, class_weights=None, augment=None):
     training = optimizer is not None
     model.train(training)
     n = len(data)
@@ -80,6 +80,8 @@ def epoch(model, data, optimizer=None):
                 batch = data.index_select(0, order[i:i+BATCH])
                 flip = torch.rand(len(batch), 1, 1, 1, device=DEVICE) < .5
                 batch = torch.where(flip, batch.flip(2), batch)
+                if augment is not None:
+                    batch = augment(batch)
                 optimizer.zero_grad(set_to_none=True)
             else:
                 batch = data[i:i+BATCH]
@@ -95,7 +97,7 @@ def epoch(model, data, optimizer=None):
                 sync()
                 inference += time.perf_counter() - tick
             y = batch[..., 3].long()
-            loss = F.cross_entropy(logits.float(), y)
+            loss = F.cross_entropy(logits.float(), y, weight=class_weights)
             if training:
                 loss.backward()
                 optimizer.step()

@@ -53,9 +53,9 @@ def gallery(name, examples, headers):
     im.save(OUT / name)
 
 
-def diagram():
-    im, d = canvas(1480, 900, "U-Net   /   ResNet-18 encoder")
-    label(d, 40, 99, "256 × 256 RGB     •     12,511,715 trainable parameters     •     No frozen layers",
+def diagram(dest=OUT, depth=18, parameters=12511715):
+    im, d = canvas(1480, 900, f"U-Net   /   ResNet-{depth} encoder")
+    label(d, 40, 99, f"256 × 256 RGB     •     {parameters:,} trainable parameters     •     No frozen layers",
           25, GRAY, anchor="lm")
 
     def box(x, y, title, shape, fill):
@@ -92,7 +92,7 @@ def diagram():
           22, GRAY, anchor="lm")
     label(d, 40, 864, "Output order   /   Pet, background, border. The highest score assigns each pixel its class.",
           22, INK, True, "lm")
-    im.save(OUT / "architecture.png")
+    im.save(dest / "architecture.png")
 
 
 def curves(history, best):

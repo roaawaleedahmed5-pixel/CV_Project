@@ -1,0 +1,39 @@
+{
+  "scope": "VAL only",
+  "winner": "D",
+  "deltas_in_percentage_points": {
+    "mean_iou": 3.862454619101152,
+    "pet_iou": 3.548922450801173,
+    "background_iou": 1.8253992573618483,
+    "border_iou": 6.213042149140424,
+    "pixel_accuracy": 1.6564058220904787
+  },
+  "examples": [
+    0,
+    170,
+    410,
+    600
+  ],
+  "completed_epochs": 48,
+  "train_seconds": 915.56445539993,
+  "validation_seconds": 97.68524560000515,
+  "benchmark": {
+    "original": {
+      "ms_per_image": [
+        1.0818235052442027,
+        1.055603396510022,
+        1.084904483871904
+      ],
+      "median_ms_per_image": 1.0818235052442027
+    },
+    "candidate": {
+      "ms_per_image": [
+        1.4248995923243575,
+        1.416985054358678,
+        1.3523998641967014
+      ],
+      "median_ms_per_image": 1.416985054358678
+    }
+  },
+  "checkpoint_counts_reproduced": true
+}

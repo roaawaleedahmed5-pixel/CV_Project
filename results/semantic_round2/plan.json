@@ -1,0 +1,59 @@
+{
+  "trials": {
+    "A": {
+      "depth": 18,
+      "lr": 0.0001,
+      "weighted": false,
+      "augment": false
+    },
+    "B": {
+      "depth": 18,
+      "lr": 0.0003,
+      "weighted": true,
+      "augment": false
+    },
+    "C": {
+      "depth": 18,
+      "lr": 0.0003,
+      "weighted": true,
+      "augment": true
+    },
+    "D": {
+      "depth": 34,
+      "lr": 0.0001,
+      "weighted": true,
+      "augment": true
+    }
+  },
+  "epochs": 12,
+  "patience": 3,
+  "seed": 42,
+  "batch": 16,
+  "selection": "highest pooled VAL mean IoU, first occurrence wins ties",
+  "scheduler": "cosine per epoch, T_max=12, minimum 5% of initial rate",
+  "optimizer": "AdamW, weight decay 0.01",
+  "pretrained": "IMAGENET1K_V1, all trainable",
+  "base": "ImageNet normalization, paired horizontal flip p=0.5",
+  "extra": "60% random square crop retaining 82-100% of side, 70% gain and contrast 0.85-1.15",
+  "loss": "TRAIN pixel cross-entropy, optional inverse fourth-root weights. VAL unweighted.",
+  "train_counts": [
+    57552069,
+    113435841,
+    21950074
+  ],
+  "weights": [
+    1.1848744604454458,
+    1.0,
+    1.5077473596867128
+  ],
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "bfloat16": true,
+  "source_checks": {
+    "train": "334aaaefa7e1dd2d01d6f9fd9726bb036b3cda97daafbd512f0ffc004cc139b2",
+    "val": "9e03256040b53f55cbd7aaea97cecbc8d65956367be3c04e01c66f47d1f39dd1"
+  },
+  "baseline_sha256": "53f460ddd1a5894f7564d4cd0b7eeb9fb4b0ebca27d94e9e6a9655b434c69020",
+  "baseline_val": 0.7734529728029359
+}

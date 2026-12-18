@@ -37,3 +37,5 @@ __pycache__/
 /results/semantic/pet_masks/
 /results/semantic/trimaps/
 /results/semantic/*.zip
+
+/results/semantic_round2/*.pt

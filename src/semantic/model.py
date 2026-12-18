@@ -1,8 +1,8 @@
-"""A compact U-Net with ResNet-18 skip features and a three-logit head."""
+"""A compact U-Net with ResNet-18 or ResNet-34 skip features and a three-logit head."""
 import torch
 from torch import nn
 from torch.nn import functional as F
-from torchvision.models import ResNet18_Weights, resnet18
+from torchvision.models import ResNet18_Weights, ResNet34_Weights, resnet18, resnet34
 
 
 def block(inputs, outputs):
@@ -14,9 +14,13 @@ def block(inputs, outputs):
 
 
 class UNet(nn.Module):
-    def __init__(self, pretrained=True):
+    def __init__(self, pretrained=True, depth=18):
         super().__init__()
-        r = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1 if pretrained else None)
+        if depth not in (18, 34):
+            raise ValueError("Supported encoder depths are 18 and 34")
+        factory, weights = ((resnet18, ResNet18_Weights) if depth == 18
+                            else (resnet34, ResNet34_Weights))
+        r = factory(weights=weights.IMAGENET1K_V1 if pretrained else None)
         self.encoder = nn.ModuleList([
             nn.Sequential(r.conv1, r.bn1, r.relu),
             nn.Sequential(r.maxpool, r.layer1), r.layer2, r.layer3, r.layer4])
