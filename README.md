@@ -10,7 +10,7 @@
 | Roaa Waleed Ahmed | 2300124 |
 | Zeina Hany Saber | 23P0076 |
 
-This project studies classification of the 37 Oxford-IIIT Pet breeds. Milestone 1 compares three handcrafted descriptors (colour, texture and HOG), a frozen Swin-Tiny backbone, and SIFT Bag of Visual Words (BoVW). Classification experiments use 1-NN and tuned K-NN; the handcrafted feature study also uses mRMR feature selection. The [final report](report/CSE480_Milestone_1_Final_Report.pdf) contains the full methods and results. Milestone 2 classification training infrastructure and Swin-Tiny integration are now available; see the [training protocol](docs/MILESTONE2_TRAINING_PROTOCOL.md). Full Milestone 2 experiments and evaluation are pending.
+This project studies classification of the 37 Oxford-IIIT Pet breeds. Milestone 1 compares three handcrafted descriptors (colour, texture and HOG), a frozen Swin-Tiny backbone, and SIFT Bag of Visual Words (BoVW). Classification experiments use 1-NN and tuned K-NN; the handcrafted feature study also uses mRMR feature selection. The [final report](report/CSE480_Milestone_1_Final_Report.pdf) contains the full methods and results. Milestone 2 classification training infrastructure and Swin-Tiny integration are now available; see the [training protocol](docs/MILESTONE2_TRAINING_PROTOCOL.md). For semantic segmentation, see [Member 2 results and Table 2.2](docs/MEMBER2_SEMANTIC.md). For Mask R-CNN and the paired TEST comparison, start with the [Member 3 prompt](docs/MEMBER3_PROMPT.md). The semantic predictions are included in this branch.
 
 ## Project map
 

@@ -40,7 +40,7 @@ class PairedTests(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import patch
         from PIL import Image
-        from src.semantic import paired, report
+        from src.semantic import paired, report, bundle
         from src.semantic.data import save, digest, resize_mask
         from src.semantic.metrics import confusion, scores
 
@@ -57,7 +57,8 @@ class PairedTests(unittest.TestCase):
             mask.save(root/"source.png")
             y = resize_mask(mask)
             cm = confusion(y, y)
-            save(root/"test.json", dict(confusion=cm.tolist(), test_ids_sha256=digest(ids), **scores(cm)))
+            save(root/"test.json", dict(confusion=cm.tolist(), checkpoint_sha256="b"*64,
+                                         test_ids_sha256=digest(ids), **scores(cm)))
             Image.fromarray(y).save(root/"trimaps/fixture.png")
             Image.fromarray((y == 0).astype(np.uint8)*255).save(root/"pet_masks/fixture.png")
             batch = np.zeros((1, 256, 256, 4), np.uint8)
@@ -69,7 +70,9 @@ class PairedTests(unittest.TestCase):
                  mask_transform="identity"))
             np.savez(detector/"fixture.npz", masks=np.array([[[1., 0.], [1., 0.]]]),
                      labels=np.array([1]), scores=np.array([.95]), boxes=np.array([[0., 0., 1., 2.]]))
-            record = dict(image_id="fixture", trimap_relative_path="source.png")
+            record = dict(image_id="fixture", trimap_relative_path="source.png",
+                          image_relative_path="photo.png")
+            Image.new("RGB", (2, 2)).save(root/"photo.png")
             with patch.multiple(paired, OUT=root, RAW=root, MANIFEST=root, CACHE=root), \
                     patch.object(paired, "rows", return_value=[record]), \
                     patch.object(report, "OUT", root), contextlib.redirect_stdout(io.StringIO()):
@@ -78,6 +81,19 @@ class PairedTests(unittest.TestCase):
                 self.assertEqual(summary["semantic"]["pooled_iou"], 1)
                 self.assertEqual(summary["instance"]["pooled_iou"], 1/3)
                 self.assertTrue((root/"paired_examples.png").exists())
+                # Simulate a teammate with just the tracked bundle and raw dataset.
+                bundle.build(root, ["fixture"], "b"*64)
+                (root/"test.npy").unlink()
+                (root/"trimaps/fixture.png").unlink()
+                (root/"pet_masks/fixture.png").unlink()
+                paired.compare(detector, root/"comparison")
+                fresh = paired.read_json(root/"comparison/paired_summary.json")
+                self.assertEqual(fresh, summary)
+                self.assertTrue((root/"comparison/paired_examples.png").is_file())
+                with self.assertRaisesRegex(ValueError, "order or checkpoint"):
+                    bundle.read_predictions(root, ["wrong"], "b"*64)
+                with self.assertRaisesRegex(ValueError, "order or checkpoint"):
+                    bundle.read_predictions(root, ["fixture"], "c"*64)
                 (detector/"fixture.npz").unlink()
                 with self.assertRaisesRegex(ValueError, "one NPZ"):
                     paired.compare(detector)

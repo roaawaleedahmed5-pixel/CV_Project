@@ -1,4 +1,4 @@
-﻿# Member 2 · Oxford-IIIT Pet semantic segmentation
+# Member 2 · Oxford-IIIT Pet semantic segmentation
 
 **Result.** The chosen U-Net achieved 77.69% TEST mean IoU. All ten VAL settings and the single TEST evaluation are complete. Member 3's detections and confirmation of the paired settings are still needed. No Mask R-CNN score has been estimated.
 
@@ -32,7 +32,7 @@ python -m src.semantic.report
 python -m src.semantic.paired
 ~~~
 
-The last two commands rebuild figures and audit the saved predictions locally without new model inference. They need the local .cache/semantic arrays and prediction folders. The CSV, logs and PDF can be read without these. To train an independent reproduction, use a new output directory in a fresh shell. The cache is shared, so use the same verified dataset.
+The figure builder needs Member 2's local .cache/semantic arrays and prediction folders. The paired audit reads the tracked predictions directly and only needs the Oxford data. The CSV, logs and PDF can be read without these. To train an independent reproduction, use a new output directory in a fresh shell. The cache is shared, so use the same verified dataset.
 
 ~~~powershell
 Set-Location 'C:\Users\user\Documents\CV-Member2\semantic'
@@ -59,7 +59,11 @@ Use Python 3.11+ with NumPy, Pillow, PyTorch and torchvision. The measured run u
 
 ## Member 3 exchange
 
-Give Member 3 member2_pet_masks.zip. It includes all TEST IDs, binary pet_masks/<image_id>.png at 256×256 with 255 for pet and 0 elsewhere, settings template, selection and evaluation records. The matching three-class predictions are in trimaps/. Member 2 chose option 1 before scoring. Member 3 should confirm it and report their own training border rule, even if that rule differs.
+Start from the [Member 3 prompt](MEMBER3_PROMPT.md) on branch `milestone2/member2-semantic`. All semantic predictions are tracked in [test_predictions.npz](../results/semantic/test_predictions.npz). Run `python -m src.semantic.bundle` from the repository root with PET_SEG_OUT unset to verify the checksum, selected model and ID order. This needs NumPy and Pillow only. No external handoff, model download, local PNG folders or preprocessing cache is required. The comparison still needs the original Oxford trimaps and photos under PET_RAW_ROOT or data/raw.
+
+The file stores image_ids and uint8 labels shaped [3669,256,256] in manifest order. The binary semantic pet mask for row i is `labels[i] == 0`. The original ResNet-18 TEST predictions belong to Table 2.2. The [later validation results](MEMBER2_EFG.md) do not replace these masks.
+
+Member 2 chose option 1 before TEST. Member 3 should confirm it and report their own training border rule. Use the ignored folder `.cache/member3` for local detector outputs.
 
 1. Provide a directory with settings.json copied from member3_settings_template.json. Leave the nested protocol unchanged as a record of the pre-TEST rule. Fill in the checkpoint SHA-256, training target border convention, NMS IoU, detector score floor (at most 0.50), maximum detections, and image and mask coordinate transforms. Set confirmed to true only after agreement.
 2. Provide one <image_id>.npz per official TEST ID. Include post-NMS pet detection probabilities in masks of shape [N,H,W] at original photo size, scores [N] in [0,1], labels [N] with pet = 1, and boxes [N,4] in original pixel coordinates x1,y1,x2,y2. Remove padding and undo crops or resizing first. Store zero-length arrays with these same dimensions for no detections. No object arrays. Example for torchvision output already restored to original dimensions follows.
@@ -72,10 +76,10 @@ np.savez_compressed(folder / f"{image_id}.npz",
     boxes=output["boxes"].detach().cpu().numpy())
 ~~~
 
-3. Run the command below in the original worktree with PET_RAW_ROOT set and PET_SEG_OUT unset. All 3,669 files must be present. The evaluator keeps pet detections with score ≥ 0.50, thresholds probabilities at ≥ 0.50, takes the union, uses an empty mask if none qualify, and resizes with nearest neighbour to the common 256×256 grid. Ground truth is Oxford index 1 only. Border is negative for both models. Empty unions have undefined individual IoU and are excluded from the image mean.
+3. Run the command below from the repository root with PET_RAW_ROOT set and PET_SEG_OUT unset. All 3,669 files must be present. The evaluator keeps pet detections with score ≥ 0.50, thresholds probabilities at ≥ 0.50, takes the union, uses an empty mask if none qualify, and resizes with nearest neighbour to the common 256×256 grid. Ground truth is Oxford index 1 only. Border is negative for both models. Empty unions have undefined individual IoU and are excluded from the image mean.
 
 ~~~powershell
-python -m src.semantic.paired --member3 '..\member3'
+python -m src.semantic.paired --member3 .cache/member3 --output results/instance/paired
 ~~~
 
 The command writes paired_per_image.csv, paired_iou.csv, paired_summary.json and paired_examples.png. It uses the same ground truth for both predictions, in fixed manifest order. TEST positions 0, 800, 1850 and 2850 were set before evaluation. Until these files are available, the joint comparison is pending.

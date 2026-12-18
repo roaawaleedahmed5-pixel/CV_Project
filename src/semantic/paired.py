@@ -9,6 +9,8 @@ from PIL import Image
 
 from .data import CACHE, OUT, RAW, MANIFEST, rows, digest, resize_mask, save
 from .metrics import confusion, scores
+from .bundle import NAME, read_predictions
+from src.data_loader import load_rgb
 
 
 def read_json(path):
@@ -50,16 +52,21 @@ def overlap(y, pred, border):
     return hit, union, hit/union if union else None
 
 
-def compare(folder=None):
+def compare(folder=None, output=None):
+    dest = output or OUT
     rule = read_json(OUT / "before_test.json")["protocol"]
     test = read_json(OUT / "test.json")
     records = rows("test")
     ids = {r["image_id"] for r in records}
     if digest(MANIFEST / "test_ids.txt") != test["test_ids_sha256"]:
         raise ValueError("Changed TEST IDs")
-    for sub in ["pet_masks", "trimaps"]:
-        if {p.stem for p in (OUT / sub).glob("*.png")} != ids:
-            raise ValueError(f"Missing or extra {sub} IDs")
+    packed = None
+    if (OUT / NAME).exists():
+        packed = read_predictions(OUT, [r["image_id"] for r in records], test["checkpoint_sha256"])
+    else:
+        for sub in ["pet_masks", "trimaps"]:
+            if {p.stem for p in (OUT / sub).glob("*.png")} != ids:
+                raise ValueError(f"Missing or extra {sub} IDs")
     meta = None
     if folder:
         meta = read_json(folder / "settings.json")
@@ -76,20 +83,23 @@ def compare(folder=None):
             raise ValueError("Expected one NPZ per TEST ID, including zero detections")
     table, examples = [], []
     cm = np.zeros((3, 3), np.int64)
-    data = np.load(CACHE / "test.npy", mmap_mode="r")
+    data = np.load(CACHE / "test.npy", mmap_mode="r") if packed is None else None
     for i, record in enumerate(records):
         key = record["image_id"]
         with Image.open(RAW / record["trimap_relative_path"]) as mask:
             y = resize_mask(mask)
             size = mask.size
-        with Image.open(OUT / "trimaps" / (key + ".png")) as f:
-            labels = np.array(f)
-        with Image.open(OUT / "pet_masks" / (key + ".png")) as f:
-            pet = np.array(f)
-        if not np.array_equal(pet, (labels == 0)*255) or not np.array_equal(y, data[i, ..., 3]):
-            raise ValueError(f"Mask mismatch for {key}")
+        if packed is not None:
+            labels = packed[i]
+        else:
+            with Image.open(OUT / "trimaps" / (key + ".png")) as f:
+                labels = np.array(f)
+            with Image.open(OUT / "pet_masks" / (key + ".png")) as f:
+                pet = np.array(f)
+            if not np.array_equal(pet, (labels == 0)*255) or not np.array_equal(y, data[i, ..., 3]):
+                raise ValueError(f"Mask mismatch for {key}")
         cm += confusion(y, labels)
-        preds = {"semantic": pet == 255}
+        preds = {"semantic": labels == 0}
         row = dict(image_id=key)
         if folder:
             with np.load(folder / (key + ".npz"), allow_pickle=False) as arrays:
@@ -99,7 +109,14 @@ def compare(folder=None):
             row.update({name+"_intersection": hit, name+"_union": union, name+"_iou": iou})
         table.append(row)
         if folder and i in rule["example_indices_zero_based"]:
-            examples.append((key, [data[i, ..., :3]] + [np.repeat((m*255).astype("uint8")[..., None],
+            if packed is not None:
+                rgb = Image.fromarray(load_rgb(RAW / record["image_relative_path"]))
+                if rgb.size != size:
+                    raise ValueError(f"Image and mask dimensions differ for {key}")
+                photo = np.asarray(rgb.resize(tuple(rule["grid"]), Image.Resampling.BILINEAR))
+            else:
+                photo = data[i, ..., :3]
+            examples.append((key, [photo] + [np.repeat((m*255).astype("uint8")[..., None],
                             3, axis=2) for m in [y == 0, *preds.values()]]))
     if cm.tolist() != test["confusion"] or any(test[k] != v for k, v in scores(cm).items()):
         raise ValueError("Exported masks disagree with TEST metrics")
@@ -112,16 +129,19 @@ def compare(folder=None):
         summary[name] = dict(intersection=hits, union=unions, pooled_iou=hits/unions,
                              mean_image_iou=float(np.mean(values)), defined_images=len(values))
     stem = "paired" if folder else "semantic_pet"
-    write_csv(OUT / f"{stem}_per_image.csv", table)
-    save(OUT / f"{stem}_summary.json", summary)
+    dest.mkdir(parents=True, exist_ok=True)
+    write_csv(dest / f"{stem}_per_image.csv", table)
+    save(dest / f"{stem}_summary.json", summary)
     if folder:
         from .report import gallery
-        gallery("paired_examples.png", examples, ["Photo", "Ground truth", "U-Net", "Mask R-CNN"])
-        write_csv(OUT / "paired_iou.csv", [dict(model=k, **summary[k]) for k in preds])
+        gallery((dest / "paired_examples.png").resolve(), examples, ["Photo", "Ground truth", "U-Net", "Mask R-CNN"])
+        write_csv(dest / "paired_iou.csv", [dict(model=k, **summary[k]) for k in preds])
     print(summary)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--member3", type=Path)
-    compare(parser.parse_args().member3)
+    parser.add_argument("--output", type=Path, help="Directory for comparison results")
+    args = parser.parse_args()
+    compare(args.member3, args.output)

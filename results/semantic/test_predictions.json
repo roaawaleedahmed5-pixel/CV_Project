@@ -1,0 +1,16 @@
+{
+  "sha256": "eed312a4f5f9d49910ff77ed44234df21e92cdc72af017173ba11f5481414b89",
+  "count": 3669,
+  "split": "test",
+  "checkpoint_sha256": "53f460ddd1a5894f7564d4cd0b7eeb9fb4b0ebca27d94e9e6a9655b434c69020",
+  "classes": [
+    "pet",
+    "background",
+    "border"
+  ],
+  "shape": [
+    3669,
+    256,
+    256
+  ]
+}
