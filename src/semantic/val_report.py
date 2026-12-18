@@ -61,11 +61,11 @@ def compare_runs():
     return runs, best, winner
 
 
-def plot(runs, best):
+def plot(runs, best, dest=DEST, baseline_label="Original VAL score", subtitles=None):
     im, d = canvas(1510, 1060, "Validation study   /   Four U-Net training runs")
     label(d, 40, 103, "736 validation images per epoch. Circles mark the highest validation mean IoU in each run.",
           24, GRAY, anchor="lm")
-    for x, text, color in [(42, "Train", BLUE), (256, "Validation", TEAL), (498, "Original VAL score", "#AC6300")]:
+    for x, text, color in [(42, "Train", BLUE), (256, "Validation", TEAL), (498, baseline_label, "#AC6300")]:
         d.line((x, 155, x+44, 155), width=5, fill=color)
         label(d, x+58, 155, text, 21, color, True, "lm")
     vals = [r[s]["mean_iou"]*100 for run in runs for r in run["history"] for s in ["train","val"]]
@@ -78,6 +78,8 @@ def plot(runs, best):
         subtitle = "Weighted CE" if cfg["weighted"] else "Standard CE"
         if cfg["augment"]:
             subtitle += " with extra augmentation"
+        if subtitles:
+            subtitle = subtitles[run["trial"]]
         label(d, left, top-35, subtitle, 21, GRAY, anchor="lm")
 
         def y(v):
@@ -100,16 +102,16 @@ def plot(runs, best):
         d.ellipse((x-11, row-11, x+11, row+11), outline=INK, width=3)
         label(d, left+285, top+303, f'Epoch {run["best_epoch"]}    /    VAL mean IoU {best[k+1]["mean_iou"]:.2%}',
               22, TEAL, True)
-    im.save(DEST/"curves.png")
+    im.save(dest/"curves.png")
 
 
-def gallery(val, ref, new, trial):
+def gallery(val, ref, new, trial, dest=DEST, reference="Original"):
     im, d = canvas(1150, 1385, "Validation masks   /   Same four images for both models")
     for i, name in enumerate(["Pet", "Background", "Border"]):
         x = [39, 186, 410][i]
         d.rectangle((x, 87, x+23, 110), fill=tuple(COLORS[i]))
         label(d, x+34, 98, name, 21, anchor="lm")
-    for j, name in enumerate(["Photo", "Ground truth", "Original", "Trial "+trial]):
+    for j, name in enumerate(["Photo", "Ground truth", reference, "Trial "+trial]):
         label(d, 167+272*j, 151, name, 22, INK, True)
     records = rows("val")
     for j, i in enumerate(EXAMPLES):
@@ -117,12 +119,12 @@ def gallery(val, ref, new, trial):
         for k, a in enumerate([val[i,:,:,:3], COLORS[val[i,:,:,3]], COLORS[ref[i]], COLORS[new[i]]]):
             im.paste(Image.fromarray(a), (39+272*k,y))
         label(d, 39, y+274, records[i]["image_id"], 20, GRAY, anchor="lm")
-    im.save(DEST/"val_examples.png")
+    im.save(dest/"val_examples.png")
 
 
-def benchmark(path, depth, val, expected):
+def benchmark(path, depth, val, expected, full_res=False):
     """Warm up once and use the median of three complete VAL passes. No tuning."""
-    model = restore(path, depth)
+    model = restore(path, depth, full_res)
     times = []
     for repeat in range(4):
         stats, pred = epoch(model, val)

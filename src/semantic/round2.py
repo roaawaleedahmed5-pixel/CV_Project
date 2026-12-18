@@ -1,5 +1,6 @@
 """Exploratory TRAIN/VAL follow-up. Never opens the TEST cache or changes round one."""
 import json
+import math
 import os
 from pathlib import Path
 
@@ -28,23 +29,25 @@ def weights(counts):
     return (counts.max()/counts)**.25
 
 
-def warp(batch, theta):
+def warp(batch, theta, padding="border"):
     """Use exactly the same coordinates for the image and its categorical target."""
     x = batch.permute(0, 3, 1, 2).float()
     grid = F.affine_grid(theta, x.shape, align_corners=False)
-    rgb = F.grid_sample(x[:, :3], grid, mode="bilinear", padding_mode="border", align_corners=False)
-    mask = F.grid_sample(x[:, 3:], grid, mode="nearest", padding_mode="border", align_corners=False)
+    rgb = F.grid_sample(x[:, :3], grid, mode="bilinear", padding_mode=padding, align_corners=False)
+    mask = F.grid_sample(x[:, 3:], grid, mode="nearest", padding_mode=padding, align_corners=False)
     return rgb.permute(0, 2, 3, 1), mask.permute(0, 2, 3, 1)
 
 
-def jitter(batch, generator):
+def jitter(batch, generator, multiscale=False):
     # Isolate augmentation RNG so B and C have the same shuffle and flip stream.
     u = torch.rand((8, len(batch)), generator=generator, device=batch.device)
     scale = 1 - .18*u[1]*(u[0] < .6)
+    if multiscale:
+        scale = 1 + (.5*u[1] - .32)*(u[0] < .8)
     zero = torch.zeros_like(scale)
     theta = torch.stack([scale, zero, (1-scale)*(2*u[2]-1),
                          zero, scale, (1-scale)*(2*u[3]-1)], 1).view(-1, 2, 3)
-    rgb, mask = warp(batch, theta)
+    rgb, mask = warp(batch, theta, "reflection" if multiscale else "border")
     gain = (.85 + .30*u[4]).view(-1, 1, 1, 1)
     contrast = (.85 + .30*u[5]).view(-1, 1, 1, 1)
     changed = ((rgb-127.5)*contrast+127.5)*gain
@@ -56,41 +59,58 @@ def get(name):
     return json.loads((DEST / name).read_text(encoding="utf-8-sig"))
 
 
-def verify(path, depth, val, expected):
-    result, pred = epoch(restore(path, depth), val)
+def verify(path, depth, val, expected, full_res=False):
+    result, pred = epoch(restore(path, depth, full_res), val)
     if result["confusion"] != expected["confusion"]:
         raise ValueError("Reopened checkpoint disagrees with saved VAL confusion matrix")
     return pred
 
 
-def fit(key, cfg, train, val, class_weights):
-    path = DEST / f"{key}.pt"
-    log = DEST / f"{key}.json"
+def optimizer_for(model, cfg):
+    if "encoder_lr" in cfg:
+        encoder = list(model.encoder.parameters())
+        other = [p for name, p in model.named_parameters() if not name.startswith("encoder.")]
+        opt = torch.optim.AdamW([dict(params=encoder, lr=cfg["encoder_lr"]),
+                                 dict(params=other, lr=cfg["lr"])], weight_decay=.01)
+        # Keep the two rates in the same ratio down to their respective 5% floors.
+        sched = torch.optim.lr_scheduler.LambdaLR(
+            opt, lambda t: .05 + .475*(1 + math.cos(math.pi*t/LIMIT)))
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=.01)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=LIMIT, eta_min=cfg["lr"]*.05)
+    return opt, sched
+
+
+def fit(key, cfg, train, val, class_weights, dest=DEST):
+    path = dest / f"{key}.pt"
+    log = dest / f"{key}.json"
     if log.exists():
-        result = get(log.name)
+        result = json.loads(log.read_text())
         if result["complete"]:
             if digest(path) != result["sha256"]:
                 raise ValueError(f"Checkpoint hash mismatch for {key}")
             return result
         raise ValueError(f"Incomplete trial {key}. Archive its files before restarting it.")
     torch.manual_seed(SEED)
-    model = build(True, cfg["depth"])
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=.01)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=LIMIT, eta_min=cfg["lr"]*.05)
+    full_res = cfg.get("full_res", False)
+    model = build(True, cfg["depth"], full_res)
+    opt, sched = optimizer_for(model, cfg)
     rng = torch.Generator(device=DEVICE).manual_seed(SEED)
-    aug = (lambda batch: jitter(batch, rng)) if cfg["augment"] else None
+    aug = (lambda batch: jitter(batch, rng, cfg.get("multiscale", False))) if cfg["augment"] else None
     history = []
     result = dict(trial=key, config=cfg, started=now(), complete=False, history=history,
                   parameters=sum(p.numel() for p in model.parameters()))
     best = None
     total = 0.
     for e in range(1, LIMIT+1):
-        lr = opt.param_groups[0]["lr"]
+        lr = opt.param_groups[-1]["lr"]
         tr, _ = epoch(model, train, opt, class_weights=class_weights if cfg["weighted"] else None,
                       augment=aug)
         va, _ = epoch(model, val)
         total += tr["seconds"]
         row = dict(epoch=e, lr=lr, train=tr, val=va, train_s=total, ended=now())
+        if "encoder_lr" in cfg:
+            row["encoder_lr"] = opt.param_groups[0]["lr"]
         history.append(row)
         if best is None or va["mean_iou"] > best["val"]["mean_iou"]:
             best = row
@@ -105,7 +125,7 @@ def fit(key, cfg, train, val, class_weights):
             break
         sched.step()
     del opt, sched, model
-    verify(path, cfg["depth"], val, best["val"])
+    verify(path, cfg["depth"], val, best["val"], full_res)
     result.update(complete=True, stopped_early=e < LIMIT, verified=True,
                   checkpoint=path.name, sha256=digest(path), bytes=path.stat().st_size, ended=now())
     save(log, result)

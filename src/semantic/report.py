@@ -53,7 +53,7 @@ def gallery(name, examples, headers):
     im.save(OUT / name)
 
 
-def diagram(dest=OUT, depth=18, parameters=12511715):
+def diagram(dest=OUT, depth=18, parameters=12511715, full_res=False, filename="architecture.png"):
     im, d = canvas(1480, 900, f"U-Net   /   ResNet-{depth} encoder")
     label(d, 40, 99, f"256 × 256 RGB     •     {parameters:,} trainable parameters     •     No frozen layers",
           25, GRAY, anchor="lm")
@@ -75,6 +75,8 @@ def diagram(dest=OUT, depth=18, parameters=12511715):
     for i, (name, channels) in enumerate(zip(enc, [64, 64, 128, 256, 512])):
         y = 242 + 125*i
         s = 128 >> i
+        if depth == 50 and i > 0:
+            channels = f"{4*channels} to {channels} via 1×1"
         box(300, y, name, f"{s} × {s} × {channels}", BLUE)
         if i < 4:
             arrow(300, y+45, 300, y+79)
@@ -87,12 +89,18 @@ def diagram(dest=OUT, depth=18, parameters=12511715):
     arrow(1180, 677, 1180, 663)
     d.line((1410, 242, 1443, 242, 1443, 742), fill=INK, width=4)
     arrow(1443, 742, 1410, 742, INK)
-    box(1180, 742, "Head + bilinear upsampling", "256 × 256 × 3 logits", INK)
-    label(d, 40, 825, "Each decoder block doubles resolution, joins the matching skip, then applies two 3 × 3 convolutions with BN and ReLU.",
+    head = "RGB refinement + 1×1 head" if full_res else "Head + bilinear upsampling"
+    box(1180, 742, head, "256 × 256 × 3 logits", INK)
+    detail = "Each decoder block doubles resolution, joins the matching skip, then applies two 3 × 3 convolutions with BN and ReLU."
+    if depth == 50:
+        detail = "Four new 1×1 projections feed the decoder. The next encoder stage uses the original, wider features."
+    if full_res:
+        detail = "The last block upsamples to 256 × 256, joins RGB and applies two 3 × 3 convolutions with 16 channels before the head."
+    label(d, 40, 825, detail,
           22, GRAY, anchor="lm")
     label(d, 40, 864, "Output order   /   Pet, background, border. The highest score assigns each pixel its class.",
           22, INK, True, "lm")
-    im.save(dest / "architecture.png")
+    im.save(dest / filename)
 
 
 def curves(history, best):

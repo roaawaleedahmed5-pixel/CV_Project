@@ -50,12 +50,12 @@ def sync():
         torch.cuda.synchronize()
 
 
-def build(pretrained, depth=18):
-    return UNet(pretrained, depth).to(device=DEVICE, memory_format=torch.channels_last)
+def build(pretrained, depth=18, full_res=False):
+    return UNet(pretrained, depth, full_res).to(device=DEVICE, memory_format=torch.channels_last)
 
 
-def restore(path, depth=18):
-    model = build(False, depth)
+def restore(path, depth=18, full_res=False):
+    model = build(False, depth, full_res)
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model.eval()
 

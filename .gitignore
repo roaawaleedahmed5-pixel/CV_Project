@@ -39,3 +39,4 @@ __pycache__/
 /results/semantic/*.zip
 
 /results/semantic_round2/*.pt
+/results/semantic_round3/*.pt

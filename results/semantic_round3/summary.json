@@ -1,0 +1,50 @@
+{
+  "scope": "VAL only",
+  "winner": "F",
+  "best_new": "F",
+  "benchmark": {
+    "D": {
+      "ms_per_image": [
+        1.4241360058804275,
+        1.3329225546286856,
+        1.358608967759368
+      ],
+      "median_ms_per_image": 1.358608967759368
+    },
+    "E": {
+      "ms_per_image": [
+        2.1605665762130544,
+        2.230975136072906,
+        2.165176495311797
+      ],
+      "median_ms_per_image": 2.165176495311797
+    },
+    "F": {
+      "ms_per_image": [
+        1.944764402572258,
+        1.9491610053829271,
+        1.9453302990333885
+      ],
+      "median_ms_per_image": 1.9453302990333885
+    },
+    "G": {
+      "ms_per_image": [
+        1.3359930705084242,
+        1.371486956407392,
+        1.3315726904218774
+      ],
+      "median_ms_per_image": 1.3359930705084242
+    }
+  },
+  "deltas_pp": {
+    "mean_iou": 1.040436441341419,
+    "pet_iou": 0.6575267507253346,
+    "background_iou": 0.4406591748646771,
+    "border_iou": 2.023123398434201,
+    "pixel_accuracy": 0.47666093577509727
+  },
+  "resampling": "2000 paired image bootstrap draws, seed 42, descriptive conditional on selected checkpoints",
+  "completed_new_epochs": 36,
+  "train_seconds": 756.1650513003115,
+  "validation_seconds": 74.35808779980289
+}
