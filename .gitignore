@@ -33,3 +33,7 @@ __pycache__/
 !/results/dataset_verification/verification_*.json
 /results/dataset_inventory/*
 !/results/dataset_inventory/summary_*.json
+
+# ResNet-50 unofficial diagnostic runs
+/results/deep_classification/resnet50/initial_search_interrupted/
+/results/deep_classification/resnet50/smoke/
