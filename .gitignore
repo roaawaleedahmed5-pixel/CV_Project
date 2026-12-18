@@ -31,3 +31,9 @@ __pycache__/
 !/results/dataset_verification/verification_*.json
 /results/dataset_inventory/*
 !/results/dataset_inventory/summary_*.json
+
+# Local Member 2 weights and dense predictions
+/results/semantic/*.pt
+/results/semantic/pet_masks/
+/results/semantic/trimaps/
+/results/semantic/*.zip

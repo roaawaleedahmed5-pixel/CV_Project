@@ -4,3 +4,6 @@
 # Preserve offsets in the generated PDFs.
 /report/*.pdf binary
 /docs/*.pdf binary
+
+# Preserve the byte hashes in the semantic selection record.
+/results/semantic/*.json -text whitespace=cr-at-eol

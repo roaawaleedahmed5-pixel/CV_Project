@@ -1,0 +1,32 @@
+{
+  "model": "U-Net ResNet-18",
+  "weights": "IMAGENET1K_V1",
+  "seed": 42,
+  "trainable": "all",
+  "params": 12511715,
+  "modules": {
+    "encoder": 11176512,
+    "decoder": 1335104,
+    "head": 99
+  },
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "batch": 16,
+  "lrs": [
+    0.0003,
+    0.001
+  ],
+  "epochs": 5,
+  "selection": "highest pooled VAL mean IoU, earliest logged tie",
+  "loss": "unweighted pixel cross-entropy",
+  "amp_bfloat16": true,
+  "inputs": "256 square RGB bilinear, ImageNet normalization, paired TRAIN hflip p=.5",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "python": "3.14.8",
+  "system": "Windows-11-10.0.26300-SP0",
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "cuda": "12.6",
+  "cudnn": 91002,
+  "started": "2026-12-18T14:58:57.960339+00:00"
+}
