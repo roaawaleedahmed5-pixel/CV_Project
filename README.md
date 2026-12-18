@@ -10,7 +10,7 @@
 | Roaa Waleed Ahmed | 2300124 |
 | Zeina Hany Saber | 23P0076 |
 
-This project studies classification of the 37 Oxford-IIIT Pet breeds. **Only Milestone 1 is implemented.** It compares three handcrafted descriptors (colour, texture and HOG), a frozen Swin-Tiny backbone, and SIFT Bag of Visual Words (BoVW). Classification experiments use 1-NN and tuned K-NN; the handcrafted feature study also uses mRMR feature selection. The [final report](report/CSE480_Milestone_1_Final_Report.pdf) contains the full methods and results.
+This project studies classification of the 37 Oxford-IIIT Pet breeds. Milestone 1 compares three handcrafted descriptors (colour, texture and HOG), a frozen Swin-Tiny backbone, and SIFT Bag of Visual Words (BoVW). Classification experiments use 1-NN and tuned K-NN; the handcrafted feature study also uses mRMR feature selection. The [final report](report/CSE480_Milestone_1_Final_Report.pdf) contains the full methods and results. Milestone 2 classification training infrastructure and Swin-Tiny integration are now available; see the [training protocol](docs/MILESTONE2_TRAINING_PROTOCOL.md). Full Milestone 2 experiments and evaluation are pending.
 
 ## Project map
 
@@ -22,6 +22,7 @@ This project studies classification of the 37 Oxford-IIIT Pet breeds. **Only Mil
 | `src/preprocessing/` | Image preparation and preprocessing comparisons. |
 | `src/descriptors/` | Separate `color/`, `texture/`, `hog/`, `backbone/` and `bovw/` extractors. |
 | `src/classifiers/` | Nearest-neighbour evaluation, feature selection and result exports. |
+| `src/deep_classification/` | Shared Milestone 2 classifier trainer and Swin-Tiny model. |
 | `src/experiments/` | Descriptor comparisons and integrated experiment scripts. |
 | `notebooks/` | Seven numbered notebooks, from preprocessing through the validation demo. |
 | `features/` and `results/` | Saved feature matrices and experiment outputs. Some large caches are ignored by Git. |

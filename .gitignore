@@ -2,6 +2,8 @@
 /data/raw/
 /data/downloads/
 /features/member5/
+/results/deep_classification/**/best_model.pt
+/results/deep_classification/**/smoke/
 /features/backbone/swin_t_224_smoke/
 /features/bovw/*_smoke/
 /features/hog/final_C21_smoke/
