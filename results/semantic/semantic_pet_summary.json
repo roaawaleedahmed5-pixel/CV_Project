@@ -1,0 +1,38 @@
+{
+  "n": 3669,
+  "rule": {
+    "status": "Option 1 chosen by Member 2 before semantic TEST. Member 3 confirmation and predictions pending.",
+    "split": "test",
+    "grid": [
+      256,
+      256
+    ],
+    "alignment": "full image, no crop or padding, Pillow nearest after binarization",
+    "ground_truth": "Oxford 1 only",
+    "border": "nonpet",
+    "semantic": "argmax class 0 only",
+    "label": 1,
+    "min_score": 0.5,
+    "min_probability": 0.5,
+    "multiple": "union",
+    "none": "empty",
+    "thresholds": "inclusive",
+    "aggregation": "sum intersections / sum unions, also report individual IoUs",
+    "empty_union": "undefined per-image IoU, omit from macro mean",
+    "example_indices_zero_based": [
+      0,
+      800,
+      1850,
+      2850
+    ]
+  },
+  "instance_settings": null,
+  "status": "semantic verified, Member 3 pending",
+  "semantic": {
+    "intersection": 66428590,
+    "union": 78111938,
+    "pooled_iou": 0.8504281381419573,
+    "mean_image_iou": 0.8343780033027206,
+    "defined_images": 3669
+  }
+}
