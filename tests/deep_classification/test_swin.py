@@ -1,11 +1,14 @@
 import unittest
 
+from contextlib import redirect_stdout
+from io import StringIO
 from unittest.mock import patch
 
 import torch
 from torch import nn
 
-from src.deep_classification.models.swin_tiny import build_swin_tiny
+from src.deep_classification.models.swin_tiny import build_swin_tiny, main
+from src.deep_classification.shared.search import LAPTOP_GRID
 
 
 class FakeSwin(nn.Module):
@@ -31,6 +34,17 @@ class Scale(nn.Module):
 
 
 class SwinFreezeTests(unittest.TestCase):
+    def test_laptop_cli_uses_twelve_epochs_and_two_trials(self):
+        with patch("sys.argv", ["swin_tiny", "--laptop-grid"]), \
+             patch("src.deep_classification.models.swin_tiny.run_initial_search") as runner, \
+             redirect_stdout(StringIO()):
+            main()
+        config = runner.call_args.args[2]
+        self.assertEqual(config.protocol.epochs, 12)
+        self.assertEqual(config.protocol.patience, 7)
+        self.assertEqual(config.hyperparameters.batch_size, 32)
+        self.assertEqual(runner.call_args.kwargs["grid"], LAPTOP_GRID)
+
     def test_freeze_modes_and_frozen_eval(self):
         for mode in ("head_only", "last_stage", "full"):
             with self.subTest(mode=mode), patch("src.deep_classification.models.swin_tiny.swin_t",

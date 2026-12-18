@@ -25,6 +25,12 @@ This is Member 4's shared training framework and Swin-Tiny integration. It is re
 | 07 | 3e-5 | 1e-3 | last_stage |
 | 08 | 3e-5 | 1e-3 | full |
 
+### Laptop profile
+
+The local computer has an NVIDIA GeForce 930MX with 2 GB VRAM and a CPU-only PyTorch installation. Use `--laptop-grid` for a CPU run within a roughly five- to six-hour Swin budget. It uses **all 2,944 TRAIN and 736 VAL images**, 224 × 224 input, batch 32, the same augmentation/loss/AdamW/VAL rule and seed, but caps each trial at **12 epochs**. It runs two fresh `last_stage` trials: `(lr=1e-4, weight_decay=1e-2)` and `(lr=3e-5, weight_decay=1e-2)`. This is a real fine-tuning search, not a smoke run. It omits full-backbone tuning and holds weight decay fixed to spend the limited time comparing learning rates. The course allows at most eight initial trials per model, so two is within its limit.
+
+A local timing check with the real pretrained Swin, actual transforms, 128 TRAIN and 32 VAL images, batch 32 and one epoch took **30.2 seconds on CPU**. The full splits contain exactly 23 times as many images at the same 4:1 ratio, suggesting about **11.6 minutes per epoch** and **4.6 hours for two 12-epoch trials**. This is an estimate, not a completed experiment or a guaranteed wall time; image sizes, other laptop activity and checkpoint writes can change it. Keep the original eight-trial profile available if more compute becomes available. For a fair three-classifier comparison, all owners must agree to the same 12-epoch budget and seven-epoch stopping rule before their real runs. Do not compare a laptop-profile Swin result directly against another model trained for 30 epochs as if the budgets matched.
+
 ## Swin-Tiny and commands
 
 `models/swin_tiny.py` loads `Swin_T_Weights.IMAGENET1K_V1` and replaces the 1,000-class head with optional dropout followed by a new 768-to-37 linear layer. `head_only` trains the new head; `last_stage` trains the last patch merge, last transformer blocks, terminal normalization and head; `full` trains the entire model. The older frozen embedding extractor under `src/descriptors/backbone/` is untouched. These runs use original image pixels rather than cached features.
@@ -32,17 +38,21 @@ This is Member 4's shared training framework and Swin-Tiny integration. It is re
 From the repository root, with the project virtual environment and dataset installed:
 
 ```powershell
-# One real default trial, saved under results/deep_classification/swin_tiny/single_trial/
-.\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --single
-
-# Eight real initial trials, saved under .../swin_tiny/initial_search/trial_01/ etc.
-.\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --grid
+# Laptop CPU profile: two full-data, at-most-12-epoch trials.
+# Saves under .../swin_tiny/laptop_search/trial_01/ and trial_02/.
+.\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --laptop-grid
 
 # Wiring check only: four TRAIN and four VAL images, one epoch, batch 2.
 .\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --smoke
+
+# Original protocol, for a machine with more compute: eight initial trials.
+.\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --grid
+
+# One standalone default trial, if running it instead of a grid.
+.\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --single
 ```
 
-Options include `--raw-root`, `--manifest-dir`, `--output-root`, `--workers`, and `--batch-size` (32 or the agreed 16). Each output directory must be new; existing runs are never overwritten. The smoke directory is ignored by Git. Full checkpoints are ignored by Git; share their paths or transfer them separately. A CPU Swin run may take substantial time. The smoke check is **not** an experiment or an accuracy estimate.
+Choose one real search profile; do not run `--single` before a grid, since it duplicates a trial. Options include `--raw-root`, `--manifest-dir`, `--output-root`, `--workers`, and `--batch-size` (32 or the agreed 16). Each output directory must be new; existing runs are never overwritten. The smoke directory is ignored by Git. Full checkpoints are ignored by Git; share their paths or transfer them separately. A CPU Swin run may take substantial time. The smoke check is **not** an experiment or an accuracy estimate.
 
 ## Teammate integration
 
