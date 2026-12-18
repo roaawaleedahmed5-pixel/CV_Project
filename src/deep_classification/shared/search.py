@@ -18,20 +18,29 @@ INITIAL_GRID = (
     (3e-5, 1e-3, "last_stage"),
     (3e-5, 1e-3, "full"),
 )
+# Full-data, last-stage fine-tuning that fits a roughly five-hour CPU budget.
+# Keep weight decay fixed so the two trials compare learning rates.
+LAPTOP_GRID = (
+    (1e-4, 1e-2, "last_stage"),
+    (3e-5, 1e-2, "last_stage"),
+)
 RESULT_COLUMNS = ["trial_id", "lr", "weight_decay", "freeze_mode", "batch_size",
                   "best_epoch", "best_val_accuracy", "training_duration_seconds",
                   "completion_status", "checkpoint_path"]
 
 
-def run_initial_search(model_factory, loader_factory, base_config: TrainingConfig) -> dict:
+def run_initial_search(model_factory, loader_factory, base_config: TrainingConfig,
+                       grid=INITIAL_GRID) -> dict:
     """Each factory accepts a TrainingConfig; loaders must contain TRAIN and VAL only."""
+    if not 1 <= len(grid) <= 8:
+        raise ValueError("Initial search must contain between one and eight trials")
     root = Path(base_config.output_dir)
     if root.exists():
         raise FileExistsError(f"Search output already exists: {root}")
     root.mkdir(parents=True)
     rows = []
     winner = None
-    for index, (lr, weight_decay, freeze_mode) in enumerate(INITIAL_GRID, 1):
+    for index, (lr, weight_decay, freeze_mode) in enumerate(grid, 1):
         trial_id = f"trial_{index:02d}"
         config = replace(base_config, trial_id=trial_id, output_dir=root / trial_id,
                          hyperparameters=replace(base_config.hyperparameters, lr=lr,

@@ -13,6 +13,8 @@
 
 # Local Python environment and caches
 .venv/
+.venv_gpu/
+.gpu_tmp/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
