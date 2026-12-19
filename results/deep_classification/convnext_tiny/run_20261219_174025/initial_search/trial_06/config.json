@@ -1,0 +1,33 @@
+{
+  "model_name": "convnext_tiny",
+  "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\run_20261219_174025\\initial_search\\trial_06",
+  "trial_id": "trial_06",
+  "protocol": {
+    "num_classes": 37,
+    "input_size": 224,
+    "epochs": 12,
+    "patience": 7,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "adamw_betas": [
+      0.9,
+      0.999
+    ],
+    "adamw_eps": 1e-08,
+    "scheduler": "CosineAnnealingLR",
+    "eta_min": 1e-06,
+    "loss": "CrossEntropyLoss",
+    "precision": "cuda_amp"
+  },
+  "hyperparameters": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "batch_size": 32,
+    "dropout": 0.0,
+    "label_smoothing": 0.0,
+    "augmentation_strength": 1.0,
+    "freeze_mode": "full"
+  },
+  "resolved_device": "cuda",
+  "precision_used": "cuda_amp"
+}

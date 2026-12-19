@@ -1,0 +1,14 @@
+{
+  "split": "val",
+  "device": "cpu",
+  "precision": "float32",
+  "samples": 736,
+  "correct": 712,
+  "accuracy": 0.967391304347826,
+  "macro_f1": 0.9674043181571892,
+  "training_run_val_accuracy": 0.967391304347826,
+  "checkpoint_sha256": "93155a16397a604069474264d4209ca279484ce247a5aa5762a6a4769f12858e",
+  "checkpoint_bytes": 111465595,
+  "parameters": 27848581,
+  "torch": "2.7.1+cpu"
+}

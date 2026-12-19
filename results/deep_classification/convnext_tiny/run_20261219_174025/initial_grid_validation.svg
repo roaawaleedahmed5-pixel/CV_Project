@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 440" role="img" aria-labelledby="title">
+<title id="title">ConvNeXt-Tiny peak validation accuracy by trial</title>
+<rect width="100%" height="100%" fill="#faf6f2"/>
+<g font-family="Arial, sans-serif" fill="#443025">
+<text x="80" y="38" font-size="21" font-weight="bold">Best VAL accuracy by trial</text>
+<path d="M80 355.0h510" stroke="#d9cbc1"/>
+<text x="68" y="360.0" text-anchor="end" font-size="14">94%</text>
+<path d="M80 285.0h510" stroke="#d9cbc1"/>
+<text x="68" y="290.0" text-anchor="end" font-size="14">95%</text>
+<path d="M80 215.0h510" stroke="#d9cbc1"/>
+<text x="68" y="220.0" text-anchor="end" font-size="14">96%</text>
+<path d="M80 145.0h510" stroke="#d9cbc1"/>
+<text x="68" y="150.0" text-anchor="end" font-size="14">97%</text>
+<path d="M80 75.0h510" stroke="#d9cbc1"/>
+<text x="68" y="80.0" text-anchor="end" font-size="14">98%</text>
+<text x="80.0" y="378" text-anchor="middle" font-size="14">01</text>
+<text x="152.85714285714286" y="378" text-anchor="middle" font-size="14">02</text>
+<text x="225.71428571428572" y="378" text-anchor="middle" font-size="14">03</text>
+<text x="298.57142857142856" y="378" text-anchor="middle" font-size="14">04</text>
+<text x="371.42857142857144" y="378" text-anchor="middle" font-size="14">05</text>
+<text x="444.2857142857143" y="378" text-anchor="middle" font-size="14">06</text>
+<text x="517.1428571428571" y="378" text-anchor="middle" font-size="14">07</text>
+<text x="590.0" y="378" text-anchor="middle" font-size="14">08</text>
+<path d="M152.85714285714286 75v280" stroke="#806654" stroke-dasharray="4 4"/>
+<polyline points="80.00,191.79 152.86,163.26 225.71,191.79 298.57,163.26 371.43,258.37 444.29,201.30 517.14,258.37 590.00,201.30" fill="none" stroke="#9B3F62" stroke-width="2.5"/>
+<circle cx="80.00" cy="191.79" r="3" fill="#9B3F62"/>
+<circle cx="152.86" cy="163.26" r="3" fill="#9B3F62"/>
+<circle cx="225.71" cy="191.79" r="3" fill="#9B3F62"/>
+<circle cx="298.57" cy="163.26" r="3" fill="#9B3F62"/>
+<circle cx="371.43" cy="258.37" r="3" fill="#9B3F62"/>
+<circle cx="444.29" cy="201.30" r="3" fill="#9B3F62"/>
+<circle cx="517.14" cy="258.37" r="3" fill="#9B3F62"/>
+<circle cx="590.00" cy="201.30" r="3" fill="#9B3F62"/>
+<text x="80" y="414" font-size="15" fill="#9B3F62">Peak VAL score</text>
+</g></svg>

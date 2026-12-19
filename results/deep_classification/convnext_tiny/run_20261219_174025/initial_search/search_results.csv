@@ -1,0 +1,9 @@
+trial_id,lr,weight_decay,freeze_mode,batch_size,best_epoch,best_val_accuracy,training_duration_seconds,completion_status,checkpoint_path
+trial_01,0.0001,0.01,last_stage,32,7,0.9633152173913043,415.78160409998964,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_01\best_model.pt
+trial_02,0.0001,0.01,full,32,10,0.967391304347826,462.7128897999937,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_02\best_model.pt
+trial_03,0.0001,0.001,last_stage,32,7,0.9633152173913043,400.3924404999998,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_03\best_model.pt
+trial_04,0.0001,0.001,full,32,10,0.967391304347826,446.82313790000626,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_04\best_model.pt
+trial_05,3e-05,0.01,last_stage,32,8,0.9538043478260869,394.3847737000033,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_05\best_model.pt
+trial_06,3e-05,0.01,full,32,12,0.9619565217391305,509.54752399999416,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_06\best_model.pt
+trial_07,3e-05,0.001,last_stage,32,8,0.9538043478260869,495.4486138000211,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_07\best_model.pt
+trial_08,3e-05,0.001,full,32,12,0.9619565217391305,459.17008140002145,completed,C:\Computer Vision\CV_Project\results\deep_classification\convnext_tiny\run_20261219_174025\initial_search\trial_08\best_model.pt
