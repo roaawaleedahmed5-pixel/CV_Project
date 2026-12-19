@@ -42,6 +42,13 @@ From the repository root, with the project virtual environment and dataset insta
 # Saves under .../swin_tiny/laptop_search/trial_01/ and trial_02/.
 .\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --laptop-grid
 
+# After those two trials, run the six missing original-grid settings at the same
+# 12-epoch budget. The existing laptop_search outputs are not rerun or overwritten.
+foreach ($trial in 2,3,4,6,7,8) {
+    .\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --laptop-trial $trial
+    if ($LASTEXITCODE -ne 0) { throw "Swin trial $trial failed; stop and inspect its output." }
+}
+
 # Wiring check only: four TRAIN and four VAL images, one epoch, batch 2.
 .\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --smoke
 
@@ -52,7 +59,9 @@ From the repository root, with the project virtual environment and dataset insta
 .\.venv\Scripts\python.exe -m src.deep_classification.models.swin_tiny --single
 ```
 
-Choose one real search profile; do not run `--single` before a grid, since it duplicates a trial. Options include `--raw-root`, `--manifest-dir`, `--output-root`, `--workers`, and `--batch-size` (32 or the agreed 16). Each output directory must be new; existing runs are never overwritten. The smoke directory is ignored by Git. Full checkpoints are ignored by Git; share their paths or transfer them separately. A CPU Swin run may take substantial time. The smoke check is **not** an experiment or an accuracy estimate.
+Use either the original `--grid` or the laptop profile with its six-trial continuation; do not run `--single` before a grid, since it duplicates a trial. Options include `--raw-root`, `--manifest-dir`, `--output-root`, `--workers`, and `--batch-size` (32 or the agreed 16). Each output directory must be new; existing runs are never overwritten. The smoke directory is ignored by Git. Full checkpoints are ignored by Git; share their paths or transfer them separately. A CPU Swin run may take substantial time. The smoke check is **not** an experiment or an accuracy estimate.
+
+For the laptop continuation, the original eight-grid trial 01 is `laptop_search/trial_01`, and original trial 05 is `laptop_search/trial_02`. The six new runs use their original grid numbers under `laptop_remaining_search/trial_02`, `03`, `04`, `06`, `07`, and `08`. All eight use 12 epochs, but each starts from fresh pretrained weights. The continuation calls the same shared `train_model`; only learning rate, weight decay, and freeze mode follow the original grid. If a run stops, rerun only unfinished trial numbers. Existing trial directories are protected against overwrite; an interrupted trial with a directory must be inspected before rerunning it. Compare all eight `summary.json` files by best VAL accuracy, breaking a tie by original grid trial number.
 
 ## Teammate integration
 

@@ -8,7 +8,7 @@ import torch
 from torch import nn
 
 from src.deep_classification.models.swin_tiny import build_swin_tiny, main
-from src.deep_classification.shared.search import LAPTOP_GRID
+from src.deep_classification.shared.search import INITIAL_GRID, LAPTOP_GRID
 
 
 class FakeSwin(nn.Module):
@@ -44,6 +44,24 @@ class SwinFreezeTests(unittest.TestCase):
         self.assertEqual(config.protocol.patience, 7)
         self.assertEqual(config.hyperparameters.batch_size, 32)
         self.assertEqual(runner.call_args.kwargs["grid"], LAPTOP_GRID)
+
+    def test_remaining_laptop_trials_use_original_grid_and_shared_trainer(self):
+        for number in (2, 3, 4, 6, 7, 8):
+            with self.subTest(number=number), \
+                 patch("sys.argv", ["swin_tiny", "--laptop-trial", str(number)]), \
+                 patch("src.deep_classification.models.swin_tiny._loaders", return_value=(None, None)), \
+                 patch("src.deep_classification.models.swin_tiny.build_swin_tiny", return_value=None), \
+                 patch("src.deep_classification.models.swin_tiny.train_model") as trainer, \
+                 redirect_stdout(StringIO()):
+                main()
+            config = trainer.call_args.args[3]
+            self.assertEqual(config.protocol.epochs, 12)
+            self.assertEqual(config.trial_id, f"trial_{number:02d}")
+            self.assertEqual(config.output_dir.name, config.trial_id)
+            self.assertEqual(config.output_dir.parent.name, "laptop_remaining_search")
+            h = config.hyperparameters
+            self.assertEqual((h.lr, h.weight_decay, h.freeze_mode), INITIAL_GRID[number - 1])
+            self.assertEqual(h.batch_size, 32)
 
     def test_freeze_modes_and_frozen_eval(self):
         for mode in ("head_only", "last_stage", "full"):

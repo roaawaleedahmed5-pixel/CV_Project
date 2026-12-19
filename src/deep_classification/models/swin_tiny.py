@@ -74,6 +74,8 @@ def main():
     mode.add_argument("--grid", action="store_true", help="eight fresh initial trials")
     mode.add_argument("--laptop-grid", action="store_true",
                       help="two full-data, last-stage trials with a 12-epoch CPU budget")
+    mode.add_argument("--laptop-trial", type=int, choices=(2, 3, 4, 6, 7, 8), metavar="N",
+                      help="one remaining original-grid trial at 12 epochs (N: 2,3,4,6,7,8)")
     mode.add_argument("--smoke", action="store_true", help="four TRAIN and VAL images, one epoch")
     parser.add_argument("--raw-root", type=Path,
                         default=Path(os.environ.get("PET_RAW_ROOT", "data/raw")))
@@ -88,12 +90,18 @@ def main():
         parser.error("workers cannot be negative")
     root = args.output_root
     folder = ("initial_search" if args.grid else "laptop_search" if args.laptop_grid
-              else "smoke" if args.smoke else "single_trial")
-    config = TrainingConfig("swin_tiny", root / folder,
-                            trial_id="smoke" if args.smoke else "single",
-                            protocol=Protocol(epochs=12) if args.laptop_grid else Protocol())
-    config = replace(config, hyperparameters=replace(config.hyperparameters,
-                                                      batch_size=args.batch_size))
+              else "laptop_remaining_search" if args.laptop_trial else "smoke" if args.smoke
+              else "single_trial")
+    trial_id = f"trial_{args.laptop_trial:02d}" if args.laptop_trial else "smoke" if args.smoke else "single"
+    output = root / folder / trial_id if args.laptop_trial else root / folder
+    config = TrainingConfig("swin_tiny", output, trial_id=trial_id,
+                            protocol=Protocol(epochs=12) if args.laptop_grid or args.laptop_trial
+                            else Protocol())
+    h = replace(config.hyperparameters, batch_size=args.batch_size)
+    if args.laptop_trial:
+        lr, weight_decay, freeze_mode = INITIAL_GRID[args.laptop_trial - 1]
+        h = replace(h, lr=lr, weight_decay=weight_decay, freeze_mode=freeze_mode)
+    config = replace(config, hyperparameters=h)
     if args.smoke:
         config = replace(config, protocol=replace(config.protocol, epochs=1),
                          hyperparameters=replace(config.hyperparameters, batch_size=2))
