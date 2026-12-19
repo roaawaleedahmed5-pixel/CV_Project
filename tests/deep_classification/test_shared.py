@@ -9,7 +9,7 @@ from torch.utils.data import TensorDataset
 
 from src.deep_classification.shared.config import Hyperparameters, Protocol, TrainingConfig
 from src.deep_classification.shared.data import PetClassificationDataset
-from src.deep_classification.shared.search import INITIAL_GRID, LAPTOP_GRID, run_initial_search
+from src.deep_classification.shared.search import INITIAL_GRID, run_initial_search
 from src.deep_classification.shared.trainer import train_model
 from src.deep_classification.shared.transforms import val_transform
 from src.deep_classification.shared.utils import make_loader
@@ -81,18 +81,6 @@ class SharedTrainingTests(unittest.TestCase):
             self.assertTrue(all(row["completion_status"] == "completed" for row in result["trials"]))
             self.assertTrue((config.output_dir / "search_results.csv").is_file())
             self.assertTrue((config.output_dir / "best_trial.json").is_file())
-
-    def test_laptop_grid_is_two_full_data_last_stage_trials(self):
-        self.assertEqual(LAPTOP_GRID, ((1e-4, 1e-2, "last_stage"),
-                                       (3e-5, 1e-2, "last_stage")))
-        with tempfile.TemporaryDirectory() as temp:
-            config = TrainingConfig("tiny", Path(temp) / "laptop_search",
-                                    protocol=Protocol(num_classes=2, input_size=8, epochs=1),
-                                    hyperparameters=Hyperparameters(batch_size=2))
-            result = run_initial_search(lambda _: ConstantClassifier(), loaders, config,
-                                        grid=LAPTOP_GRID)
-            self.assertEqual(len(result["trials"]), 2)
-            self.assertEqual(result["winner"]["trial_id"], "trial_01")
 
     def test_failed_trial_is_logged_and_cannot_win(self):
         with tempfile.TemporaryDirectory() as temp:
