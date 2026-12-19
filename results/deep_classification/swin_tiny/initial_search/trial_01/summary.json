@@ -6,8 +6,8 @@
   "best_val_loss": 0.16735487075208727,
   "completed_epochs": 12,
   "early_stopped": false,
-  "training_duration_seconds": 8768.402340299974,
-  "checkpoint_path": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_01\\best_model.pt",
+  "training_duration_seconds": 26317.187112300016,
+  "checkpoint_path": "results\\deep_classification\\swin_tiny\\initial_search\\trial_01\\best_model.pt",
   "completion_status": "completed",
   "device": "cpu",
   "precision_used": "full"

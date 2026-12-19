@@ -2,7 +2,7 @@
   "trial_id": "trial_01",
   "config": {
     "model_name": "swin_tiny",
-    "output_dir": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_01",
+    "output_dir": "results\\deep_classification\\swin_tiny\\initial_search\\trial_01",
     "trial_id": "trial_01",
     "protocol": {
       "num_classes": 37,
@@ -32,5 +32,5 @@
     }
   },
   "best_val_accuracy": 0.9592391304347826,
-  "checkpoint_path": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_01\\best_model.pt"
+  "checkpoint_path": "results\\deep_classification\\swin_tiny\\initial_search\\trial_01\\best_model.pt"
 }

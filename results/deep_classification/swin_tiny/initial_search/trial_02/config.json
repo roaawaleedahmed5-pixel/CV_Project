@@ -1,6 +1,6 @@
 {
   "model_name": "swin_tiny",
-  "output_dir": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_02",
+  "output_dir": "results\\deep_classification\\swin_tiny\\initial_search\\trial_02",
   "trial_id": "trial_02",
   "protocol": {
     "num_classes": 37,
@@ -20,13 +20,13 @@
     "precision": "cuda_amp"
   },
   "hyperparameters": {
-    "lr": 3e-05,
+    "lr": 0.0001,
     "weight_decay": 0.01,
     "batch_size": 32,
     "dropout": 0.0,
     "label_smoothing": 0.0,
     "augmentation_strength": 1.0,
-    "freeze_mode": "last_stage"
+    "freeze_mode": "full"
   },
   "resolved_device": "cpu",
   "precision_used": "full"
