@@ -1,0 +1,36 @@
+{
+  "trial_id": "trial_01",
+  "config": {
+    "model_name": "swin_tiny",
+    "output_dir": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_01",
+    "trial_id": "trial_01",
+    "protocol": {
+      "num_classes": 37,
+      "input_size": 224,
+      "epochs": 12,
+      "patience": 7,
+      "seed": 42,
+      "optimizer": "AdamW",
+      "adamw_betas": [
+        0.9,
+        0.999
+      ],
+      "adamw_eps": 1e-08,
+      "scheduler": "CosineAnnealingLR",
+      "eta_min": 1e-06,
+      "loss": "CrossEntropyLoss",
+      "precision": "cuda_amp"
+    },
+    "hyperparameters": {
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "batch_size": 32,
+      "dropout": 0.0,
+      "label_smoothing": 0.0,
+      "augmentation_strength": 1.0,
+      "freeze_mode": "last_stage"
+    }
+  },
+  "best_val_accuracy": 0.9592391304347826,
+  "checkpoint_path": "results\\deep_classification\\swin_tiny\\laptop_search\\trial_01\\best_model.pt"
+}
