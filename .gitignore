@@ -46,3 +46,6 @@ __pycache__/
 # ResNet-50 unofficial diagnostic runs
 /results/deep_classification/resnet50/initial_search_interrupted/
 /results/deep_classification/resnet50/smoke/
+
+# Member 3 instance segmentation: smoke runs stay local
+/results/instance/runs/*_smoke/
