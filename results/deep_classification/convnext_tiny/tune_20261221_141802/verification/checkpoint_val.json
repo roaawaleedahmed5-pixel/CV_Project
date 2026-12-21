@@ -1,0 +1,12 @@
+{
+  "trial_id": "trial_04",
+  "split": "val",
+  "device": "cpu",
+  "precision": "float32",
+  "samples": 736,
+  "correct": 713,
+  "accuracy": 0.96875,
+  "macro_f1": 0.9686584362919235,
+  "gpu_training_val_accuracy": 0.96875,
+  "checkpoint_sha256": "cfb063274018f7dde1591791b0982370dac4c6410eac439044a61351863aa3c7"
+}

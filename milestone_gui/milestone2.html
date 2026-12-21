@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#443025">
+  <meta name="description" content="Explore the CSE480 classifier comparison, winner tuning, and pet segmentation results.">
+  <title>Pet Breed Study · Milestone 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="milestone2.css">
+  <script defer src="milestone2-data.js"></script>
+  <script defer src="milestone2.js"></script>
+</head>
+<body class="m2">
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar" aria-label="Milestone navigation">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Pet Breed Study</strong><small>CSE480 · Machine Vision</small></span></a>
+    <div class="nav-label">Milestone 2</div>
+    <nav aria-label="Milestone 2 sections">
+      <a href="#overview">Overview</a>
+      <a href="#classifiers">Classifier comparison</a>
+      <a href="#tuning">ConvNeXt tuning</a>
+      <a href="#examples">TEST predictions</a>
+      <a href="#segmentation">Segmentation</a>
+    </nav>
+    <div class="sidebar-foot"><span class="sidebar-rule"></span>Oxford-IIIT Pet<br><span>37 breeds · Fall 2026</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <strong>Milestone 2</strong>
+      <a class="top-link" href="index.html">← Milestone 1</a>
+    </header>
+    <main id="content" tabindex="-1">
+      <section id="overview" class="hero">
+        <div>
+          <div class="eyebrow">Milestone 2 · Oxford-IIIT Pet</div>
+          <h1>Breed recognition <em>&amp; pet masks</em></h1>
+          <p>Compare three fine-tuned classifiers, explore ConvNeXt’s tuning trials, and see where U-Net places the pet, background, and border.</p>
+          <div class="actions"><a class="button primary" href="#classifiers">Compare classifiers</a><a class="button" href="#segmentation">Explore masks</a></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-frame"><img src="assets/hero-beagle.jpg" alt="Beagle from the Oxford-IIIT Pet dataset"></div>
+          <div class="portrait-frame"><img src="assets/hero-bombay.jpg" alt="Bombay cat from the Oxford-IIIT Pet dataset"></div>
+        </div>
+      </section>
+      <div class="metrics" id="milestone2-metrics"></div>
+      <section class="m2-section" id="classifiers">
+        <div class="section-line"><h2>Classifier comparison</h2><span class="eyebrow">Table 2.1</span></div>
+        <p class="m2-intro">The team chose checkpoints on validation, then scored the three classifiers and the Milestone 1 reference on the same 3,669 TEST images.</p>
+        <div class="panel">
+          <div class="controls" id="classifier-controls" aria-label="Classifier comparison metric"></div>
+          <div class="bars" id="classifier-bars" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <div class="table-scroll" id="classifier-table"></div>
+          <p class="caption">Deep-model inference times use the same Ryzen 7 7730U CPU, batch size 16, and float32 forward pass. Training used different devices. The Milestone 1 timings were measured separately.</p>
+        </div>
+        <details class="panel"><summary>View the TEST confusion matrices</summary>
+          <a class="figure-link" href="assets/m2/classifier-confusions.svg"><img class="m2-wide-image" loading="lazy" src="assets/m2/classifier-confusions.svg" alt="Confusion matrices for the four classifiers compared in Table 2.1"></a>
+        </details>
+      </section>
+      <section class="m2-section" id="tuning">
+        <div class="section-line"><h2>ConvNeXt tuning</h2><span class="eyebrow">Table 2.4</span></div>
+        <p class="m2-intro">Five settings varied over 12 trials. Validation selected the checkpoint. The selected Trial 04 was then scored once on TEST.</p>
+        <div class="two wide-left">
+          <div class="panel">
+            <div class="controls"><label for="tuning-setting" class="control-label">Group trials by</label><select id="tuning-setting"></select></div>
+            <div id="tuning-groups" class="m2-groups" aria-live="polite"></div>
+          </div>
+          <div class="panel m2-selected">
+            <div class="eyebrow">Selected trial 04</div>
+            <h3 id="tuned-score"></h3>
+            <p id="tuned-detail"></p>
+            <p class="caption">Trial 06 tied on VAL. The shared rule retained the earlier trial.</p>
+          </div>
+        </div>
+        <details class="panel"><summary>See all 12 trial settings</summary><div class="table-scroll" id="tuning-table"></div></details>
+      </section>
+      <section class="m2-section" id="examples">
+        <div class="section-line"><h2>Explore TEST predictions</h2></div>
+        <p class="m2-intro">Choose a photo to compare each network’s prediction with its annotated breed.</p>
+        <div class="two wide-left panel">
+          <div><img id="test-photo" class="prediction-hero m2-photo" src="assets/m2/sample-1.webp" alt=""><p class="caption" id="test-photo-id"></p></div>
+          <div id="test-predictions" aria-live="polite"></div>
+        </div>
+        <div class="gallery m2-gallery" id="test-gallery" aria-label="Select a TEST photo"></div>
+      </section>
+      <section class="m2-section" id="segmentation">
+        <div class="section-line"><h2>Pet segmentation</h2><span class="eyebrow">Table 2.2</span></div>
+        <p class="m2-intro">The selected U-Net ResNet-18 assigns one of three classes to each pixel. IoU measures how closely each predicted region overlaps its annotated region.</p>
+        <div class="panel">
+          <div class="controls" id="segmentation-controls" aria-label="Segmentation split"></div>
+          <div class="bars" id="segmentation-bars" aria-live="polite"></div>
+        </div>
+        <div class="panel"><h3>Predicted and annotated masks</h3>
+          <a class="figure-link" href="assets/m2/semantic-predictions.webp"><img class="m2-wide-image" loading="lazy" src="assets/m2/semantic-predictions.webp" alt="U-Net segmentation masks shown beside their ground truth"></a>
+        </div>
+        <details class="panel"><summary>View U-Net learning curves</summary><img class="m2-wide-image" loading="lazy" src="assets/m2/semantic-curves.webp" alt="Training and validation curves for the selected semantic segmentation study"></details>
+        <div class="callout"><strong>Instance segmentation</strong><p>Mask R-CNN Table 2.3 and the paired pet-IoU comparison will appear when verified TEST results are available.</p></div>
+      </section>
+      <footer class="m2-footer">Dataset photos from <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet</a>.</footer>
+    </main>
+  </div>
+</body>
+</html>

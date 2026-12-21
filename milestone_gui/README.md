@@ -1,4 +1,4 @@
-# Milestone 1 visual walkthrough
+# Pet Breed Study visual walkthrough
 
 Open `index.html` in a browser. The walkthrough uses bundled photos, figures
 and result data. It works offline and can be moved or shared as a complete folder.
@@ -28,3 +28,15 @@ The bundled pet photographs are from the [Oxford-IIIT Pet dataset](https://www.r
 The dataset is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The original image copyrights remain with their owners. The walkthrough
 includes cropped, resized and filtered examples under the same licence.
+
+## Milestone 2
+
+Open `milestone2.html` directly or choose **Milestone 2** in the original walkthrough.
+The offline view includes the Table 2.1 comparison and confusion matrices, the
+12 ConvNeXt tuning trials, six illustrated official TEST predictions, and the
+verified U-Net results. The instance section tracks the pending Mask R-CNN TEST
+evaluation and paired comparison.
+
+Regenerate these assets from the repository root with
+`python milestone_gui/build_milestone2_assets.py`. The build uses the saved
+classifier and segmentation results, the original TEST photos, and Pillow.

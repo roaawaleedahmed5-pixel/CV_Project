@@ -1,0 +1,26 @@
+﻿.m2 .sidebar nav { overflow-y: auto; }
+.m2 .hero { min-height: 440px; }
+.m2 .hero-frame { width: min(83%, 440px); }
+.m2 .hero-frame img { object-position: center 37%; }
+.m2 .hero-art { padding-bottom: 10px; }
+.m2 .portrait-frame { width: min(36%, 175px); }
+.m2-section { margin-top: 43px; scroll-margin-top: 25px; }
+.m2-intro { max-width: 72ch; color: var(--muted); margin-bottom: 16px; }
+.m2 .m2-wide-image { display: block; width: min(100%, 940px); margin: 12px auto 0; border: 1px solid var(--border); border-radius: 10px; }
+.m2 .m2-group { padding: 11px 0; border-top: 1px solid var(--border); }
+.m2-group strong { display: inline-block; margin-right: .6rem; }
+.m2-group .m2-trials { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .35rem; }
+.m2-trials span { padding: .15rem .47rem; border-radius: 6px; background: #f6e9e0; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.m2-trials span.selected { background: var(--rose); font-weight: 700; }
+.m2-selected { background: #f4e0d6; }
+.m2-selected h3 { margin-top: .5rem; font: 2.1rem var(--serif); }
+.m2-photo { object-fit: contain; background: #f3e1d7; aspect-ratio: 1.4; }
+.m2-prediction { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: .35rem .65rem; border-bottom: 1px solid var(--border); padding: .5rem 0; }
+.m2-prediction:last-child { border-bottom: 0; }
+.m2-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.m2-footer { color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 35px; font-size: .85rem; }
+.m2 th[scope="row"] { background: transparent; }
+.m2 .bar-row { grid-template-columns: minmax(118px, 2fr) minmax(0, 5fr) 64px; }
+@media (max-width: 1050px) { .m2 .hero { min-height: 0; } .m2-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 780px) { .m2-section { scroll-margin-top: 96px; } .m2 .sidebar nav { overflow-x: auto; } }
+@media (max-width: 550px) { .m2-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m2 .bar-row { grid-template-columns: minmax(85px, 2fr) minmax(0, 4fr) 49px; } }

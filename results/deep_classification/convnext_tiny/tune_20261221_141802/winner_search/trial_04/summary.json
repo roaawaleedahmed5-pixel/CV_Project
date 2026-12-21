@@ -1,0 +1,14 @@
+{
+  "model": "convnext_tiny",
+  "trial_id": "trial_04",
+  "best_epoch": 10,
+  "best_val_accuracy": 0.96875,
+  "best_val_loss": 0.7788642437561698,
+  "completed_epochs": 12,
+  "early_stopped": false,
+  "training_duration_seconds": 648.9646159000113,
+  "checkpoint_path": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_04\\best_model.pt",
+  "completion_status": "completed",
+  "device": "cuda",
+  "precision_used": "cuda_amp"
+}

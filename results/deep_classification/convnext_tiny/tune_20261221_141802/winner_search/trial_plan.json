@@ -1,0 +1,414 @@
+{
+  "sampling_seed": 42,
+  "space": {
+    "lr": [
+      3e-05,
+      6e-05,
+      0.0001,
+      0.00015,
+      0.0002
+    ],
+    "weight_decay": [
+      0.001,
+      0.003,
+      0.01,
+      0.03
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "label_smoothing": [
+      0.0,
+      0.05,
+      0.1
+    ],
+    "augmentation_strength": [
+      0.75,
+      1.0,
+      1.25
+    ]
+  },
+  "excluded_initial_winner": {
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "dropout": 0.0,
+    "label_smoothing": 0.0,
+    "augmentation_strength": 1.0
+  },
+  "trials": [
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_01",
+      "trial_id": "trial_01",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 6e-05,
+        "weight_decay": 0.001,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.1,
+        "augmentation_strength": 0.75,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_02",
+      "trial_id": "trial_02",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.001,
+        "batch_size": 32,
+        "dropout": 0.2,
+        "label_smoothing": 0.1,
+        "augmentation_strength": 1.0,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_03",
+      "trial_id": "trial_03",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 0.0001,
+        "weight_decay": 0.01,
+        "batch_size": 32,
+        "dropout": 0.1,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 0.75,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_04",
+      "trial_id": "trial_04",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 0.0001,
+        "weight_decay": 0.003,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.1,
+        "augmentation_strength": 1.0,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_05",
+      "trial_id": "trial_05",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 0.0001,
+        "weight_decay": 0.001,
+        "batch_size": 32,
+        "dropout": 0.1,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 0.75,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_06",
+      "trial_id": "trial_06",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 6e-05,
+        "weight_decay": 0.003,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.1,
+        "augmentation_strength": 1.0,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_07",
+      "trial_id": "trial_07",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.03,
+        "batch_size": 32,
+        "dropout": 0.2,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 1.25,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_08",
+      "trial_id": "trial_08",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.03,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.1,
+        "augmentation_strength": 1.25,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_09",
+      "trial_id": "trial_09",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 0.0002,
+        "weight_decay": 0.001,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.0,
+        "augmentation_strength": 1.0,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_10",
+      "trial_id": "trial_10",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.003,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 1.25,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_11",
+      "trial_id": "trial_11",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.003,
+        "batch_size": 32,
+        "dropout": 0.0,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 0.75,
+        "freeze_mode": "full"
+      }
+    },
+    {
+      "model_name": "convnext_tiny",
+      "output_dir": "C:\\Computer Vision\\CV_Project\\results\\deep_classification\\convnext_tiny\\tune_20261221_141802\\winner_search\\trial_12",
+      "trial_id": "trial_12",
+      "protocol": {
+        "num_classes": 37,
+        "input_size": 224,
+        "epochs": 12,
+        "patience": 7,
+        "seed": 42,
+        "optimizer": "AdamW",
+        "adamw_betas": [
+          0.9,
+          0.999
+        ],
+        "adamw_eps": 1e-08,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-06,
+        "loss": "CrossEntropyLoss",
+        "precision": "cuda_amp"
+      },
+      "hyperparameters": {
+        "lr": 3e-05,
+        "weight_decay": 0.03,
+        "batch_size": 32,
+        "dropout": 0.1,
+        "label_smoothing": 0.05,
+        "augmentation_strength": 1.25,
+        "freeze_mode": "full"
+      }
+    }
+  ]
+}

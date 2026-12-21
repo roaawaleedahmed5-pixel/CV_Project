@@ -1,0 +1,7 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_memory_bytes": 8585216000,
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8"
+}
