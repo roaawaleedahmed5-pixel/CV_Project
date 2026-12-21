@@ -42,3 +42,6 @@ __pycache__/
 
 /results/semantic_round2/*.pt
 /results/semantic_round3/*.pt
+
+# Member 3 instance segmentation: smoke runs stay local
+/results/instance/runs/*_smoke/

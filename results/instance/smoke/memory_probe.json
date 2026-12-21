@@ -1,0 +1,150 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "total_mb": 4095,
+  "results": [
+    {
+      "min_size": 512,
+      "batch": 1,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 926,
+      "s_per_image": 0.18391875000088476
+    },
+    {
+      "min_size": 512,
+      "batch": 2,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 1434,
+      "s_per_image": 0.16977841248444747
+    },
+    {
+      "min_size": 512,
+      "batch": 4,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 2717,
+      "s_per_image": 0.7909385812490655
+    },
+    {
+      "min_size": 512,
+      "batch": 1,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 1017,
+      "s_per_image": 0.32748085001367144
+    },
+    {
+      "min_size": 512,
+      "batch": 2,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 1775,
+      "s_per_image": 0.1700596249938826
+    },
+    {
+      "min_size": 512,
+      "batch": 4,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 3299,
+      "s_per_image": 0.2132482125016395
+    },
+    {
+      "min_size": 640,
+      "batch": 1,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 1052,
+      "s_per_image": 0.21312552499875892
+    },
+    {
+      "min_size": 640,
+      "batch": 2,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 1956,
+      "s_per_image": 0.23526505000336329
+    },
+    {
+      "min_size": 640,
+      "batch": 4,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 3967,
+      "s_per_image": 1.859074125004554
+    },
+    {
+      "min_size": 640,
+      "batch": 1,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 1254,
+      "s_per_image": 0.4138299500045832
+    },
+    {
+      "min_size": 640,
+      "batch": 2,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 2409,
+      "s_per_image": 0.2259427000026335
+    },
+    {
+      "min_size": 640,
+      "batch": 4,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 4785,
+      "s_per_image": 1.346527018751658
+    },
+    {
+      "min_size": 800,
+      "batch": 1,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 1293,
+      "s_per_image": 0.2881166500301333
+    },
+    {
+      "min_size": 800,
+      "batch": 2,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 2786,
+      "s_per_image": 0.3650462250079727
+    },
+    {
+      "min_size": 800,
+      "batch": 4,
+      "amp": false,
+      "ok": true,
+      "peak_mb": 5918,
+      "s_per_image": 3.680069262496545
+    },
+    {
+      "min_size": 800,
+      "batch": 1,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 1607,
+      "s_per_image": 0.25497717499092687
+    },
+    {
+      "min_size": 800,
+      "batch": 2,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 3382,
+      "s_per_image": 0.244494325001142
+    },
+    {
+      "min_size": 800,
+      "batch": 4,
+      "amp": true,
+      "ok": true,
+      "peak_mb": 7097,
+      "s_per_image": 3.110371499999019
+    }
+  ]
+}
