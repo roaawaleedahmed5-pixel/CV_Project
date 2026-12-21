@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from torch.utils.data import TensorDataset
 
 from src.deep_classification.shared.config import Hyperparameters, Protocol, TrainingConfig
 from src.deep_classification.shared.data import PetClassificationDataset
-from src.deep_classification.shared.search import INITIAL_GRID, run_initial_search
+from src.deep_classification.shared.search import INITIAL_GRID, run_initial_search, run_winner_search
 from src.deep_classification.shared.trainer import train_model
 from src.deep_classification.shared.transforms import val_transform
 from src.deep_classification.shared.utils import make_loader
@@ -97,6 +98,31 @@ class SharedTrainingTests(unittest.TestCase):
             self.assertEqual(result["trials"][0]["completion_status"], "failed")
             self.assertEqual(result["winner"]["trial_id"], "trial_02")
             self.assertTrue((config.output_dir / "trial_01" / "summary.json").is_file())
+
+    def test_winner_search_persists_a_unique_five_field_plan_and_results(self):
+        with tempfile.TemporaryDirectory() as temp:
+            config = TrainingConfig("tiny", Path(temp) / "search",
+                                    protocol=Protocol(num_classes=2, input_size=8, epochs=1))
+            result = run_winner_search(lambda _: ConstantClassifier(), loaders, config)
+            root = config.output_dir
+            plan = json.loads((root / "trial_plan.json").read_text())
+            with (root / "search_results.csv").open(newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            fields = tuple(plan["space"])
+            settings = {tuple(float(row[field]) for field in fields) for row in rows}
+            self.assertEqual(len(fields), 5)
+            self.assertEqual(len(rows), 12)
+            self.assertEqual(len(settings), 12)
+            self.assertNotIn(tuple(plan["excluded_initial_winner"][field] for field in fields), settings)
+            self.assertTrue(all(len({row[field] for row in rows}) > 1 for field in fields))
+            for row, trial in zip(rows, plan["trials"]):
+                self.assertEqual(row["completion_status"], "completed")
+                self.assertEqual(row["trial_id"], trial["trial_id"])
+                self.assertEqual(row["freeze_mode"], "full")
+                self.assertEqual(row["batch_size"], "32")
+                for field in fields:
+                    self.assertEqual(float(row[field]), trial["hyperparameters"][field])
+            self.assertEqual(result["winner"]["trial_id"], "trial_01")
 
 
 if __name__ == "__main__":

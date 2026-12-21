@@ -1,4 +1,4 @@
-"""Run Member 5's ConvNeXt-Tiny smoke check and initial GPU grid from a repo checkout."""
+"""Run Member 5's ConvNeXt-Tiny smoke check and GPU search from a repo checkout."""
 
 import argparse
 import csv
@@ -83,13 +83,13 @@ def verify_smoke(project, raw, smoke_dir, torch):
     print("GPU smoke passed. The reloaded checkpoint reproduced its VAL accuracy.", flush=True)
 
 
-def archive_results(output):
-    grid = output / "initial_search"
+def archive_results(output, search_name="initial_search", count=8):
+    grid = output / search_name
     with (grid / "search_results.csv").open(encoding="utf-8", newline="") as stream:
         trials = list(csv.DictReader(stream))
-    expected = {f"trial_{index:02d}" for index in range(1, 9)}
+    expected = {f"trial_{index:02d}" for index in range(1, count + 1)}
     completed = {row["trial_id"] for row in trials if row["completion_status"] == "completed"}
-    if len(trials) != 8 or completed != expected:
+    if len(trials) != count or completed != expected:
         missing = ", ".join(sorted(expected - completed))
         raise RuntimeError(f"Incomplete trials: {missing}. See {grid / 'search_results.csv'}")
     winner = json.loads((grid / "best_trial.json").read_text(encoding="utf-8"))
@@ -133,6 +133,7 @@ def main():
                         default=Path(os.environ.get("PET_RAW_ROOT", "data/raw")))
     parser.add_argument("--output-root", type=Path,
                         default=Path("results/deep_classification/convnext_tiny"))
+    parser.add_argument("--tune", action="store_true", help="run the winner-only ConvNeXt random search")
     args = parser.parse_args()
 
     try:
@@ -146,7 +147,9 @@ def main():
     gpu = torch.cuda.get_device_properties(0)
     print(f"CUDA device: {gpu.name} ({gpu.total_memory / 2**30:.1f} GiB)", flush=True)
     raw = args.raw_root.resolve()
-    stamp = datetime.now(timezone.utc).strftime("run_%Y%m%d_%H%M%S")
+    search_name, count = ("winner_search", 12) if args.tune else ("initial_search", 8)
+    prefix = "tune" if args.tune else "run"
+    stamp = datetime.now(timezone.utc).strftime(f"{prefix}_%Y%m%d_%H%M%S")
     output = args.output_root.resolve() / stamp
 
     with project_source() as project:
@@ -163,29 +166,29 @@ def main():
 
         command = [sys.executable, "-u", "-m", "src.deep_classification.models.convnext_tiny",
                    "--require-cuda", "--raw-root", str(raw), "--output-root", str(output)]
-        subprocess.run(command + ["--smoke"], cwd=project, check=True)
+        subprocess.run(command + ["--tuning-smoke" if args.tune else "--smoke"], cwd=project, check=True)
         sys.path.insert(0, str(project))
         verify_smoke(project, raw, output / "smoke", torch)
         torch.cuda.empty_cache()
 
         # Use the team's existing search entry point and report epochs from its history files.
-        print("Starting the eight shared TRAIN/VAL trials at batch size 32.", flush=True)
-        log = output / "grid.log"
+        print(f"Starting {count} TRAIN/VAL trials at batch size 32.", flush=True)
+        log = output / ("tuning.log" if args.tune else "grid.log")
         seen = set()
         with log.open("w", encoding="utf-8") as stream:
-            with subprocess.Popen(command + ["--grid"], cwd=project, stdout=stream,
+            with subprocess.Popen(command + ["--tune" if args.tune else "--grid"], cwd=project, stdout=stream,
                                   stderr=subprocess.STDOUT) as runner:
                 try:
                     while runner.poll() is None:
-                        show_epochs(output / "initial_search", seen)
+                        show_epochs(output / search_name, seen)
                         time.sleep(5)
-                    show_epochs(output / "initial_search", seen)
+                    show_epochs(output / search_name, seen)
                 except BaseException:
                     runner.terminate()
                     raise
         if runner.returncode:
             raise RuntimeError(f"Grid stopped with exit code {runner.returncode}. See {log}")
-        archive_results(output)
+        archive_results(output, search_name, count)
 
 
 if __name__ == "__main__":

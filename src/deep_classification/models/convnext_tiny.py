@@ -10,7 +10,7 @@ from torchvision.models import ConvNeXt_Tiny_Weights, convnext_tiny
 
 from src.deep_classification.shared.config import Protocol, TrainingConfig
 from src.deep_classification.shared.data import PetClassificationDataset
-from src.deep_classification.shared.search import run_initial_search
+from src.deep_classification.shared.search import run_initial_search, run_winner_search, tuning_candidates
 from src.deep_classification.shared.trainer import train_model
 from src.deep_classification.shared.transforms import train_transform, val_transform
 from src.deep_classification.shared.utils import choose_device, make_loader, seed_everything
@@ -63,6 +63,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--grid", action="store_true", help="eight shared initial trials")
+    mode.add_argument("--tune", action="store_true", help="12 winner-only random trials")
+    mode.add_argument("--tuning-smoke", action="store_true", help="GPU check using the first tuning settings")
     mode.add_argument("--smoke", action="store_true", help="four images per split, one epoch")
     parser.add_argument("--raw-root", type=Path,
                         default=Path(os.environ.get("PET_RAW_ROOT", "data/raw")))
@@ -80,14 +82,14 @@ def main():
     if args.require_cuda and choose_device().type != "cuda":
         parser.error("CUDA is unavailable. Use a CUDA-enabled PyTorch environment.")
 
+    smoke = args.smoke or args.tuning_smoke
+    folder = "smoke" if smoke else "winner_search" if args.tune else "initial_search"
     config = TrainingConfig(
-        "convnext_tiny", args.output_root / ("smoke" if args.smoke else "initial_search"),
-        trial_id="smoke" if args.smoke else "initial_search",
-        protocol=Protocol(epochs=1 if args.smoke else 12),
+        "convnext_tiny", args.output_root / folder, trial_id=folder,
+        protocol=Protocol(epochs=1 if smoke else 12),
     )
-    config = replace(config, hyperparameters=replace(
-        config.hyperparameters, batch_size=2 if args.smoke else args.batch_size
-    ))
+    h = tuning_candidates(config.hyperparameters)[0] if args.tuning_smoke else config.hyperparameters
+    config = replace(config, hyperparameters=replace(h, batch_size=2 if smoke else args.batch_size))
 
     def model_factory(trial):
         h = trial.hyperparameters
@@ -95,7 +97,7 @@ def main():
 
     def loader_factory(trial):
         p, h = trial.protocol, trial.hyperparameters
-        limit = 4 if args.smoke else None
+        limit = 4 if smoke else None
         train = PetClassificationDataset(
             "train", args.raw_root, args.manifest_dir,
             train_transform(p.input_size, h.augmentation_strength), limit,
@@ -108,8 +110,9 @@ def main():
             make_loader(val, h.batch_size, False, p.seed, args.workers),
         )
 
-    if args.grid:
-        result = run_initial_search(model_factory, loader_factory, config)
+    if args.grid or args.tune:
+        search = run_winner_search if args.tune else run_initial_search
+        result = search(model_factory, loader_factory, config)
         if result["winner"] is None:
             raise SystemExit(f"No trials completed. See {config.output_dir / 'search_results.csv'}")
         print("Winner:", result["winner"])
