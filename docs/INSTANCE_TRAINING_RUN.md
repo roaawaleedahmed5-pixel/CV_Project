@@ -2,13 +2,13 @@
 
 You are helping run **Member 3's (Ainour's) Mask R-CNN experiments** for the team's CSE480 Milestone 2 project (Oxford-IIIT Pet). This laptop belongs to Member 2, who trained the team's U-Net. It probably already has the repository, the dataset and a CUDA PyTorch environment. **Reuse what exists. Install or download only what is missing.**
 
-The code is finished and tested on branch `milestone2/member3-maskrcnn`. Your job: set up, verify, train, select on VAL, push the results, then stop. **Do not redesign, tune or "improve" anything.** All experimental decisions were fixed in advance. Changing them would invalidate the experiment.
+The code is finished and tested on branch `milestone2/member3-maskrcnn`. Your job: set up, verify, train the two runs, push the results, then stop. **Selection and TEST are Ainour's decisions**: run them only when she sends the command. **Do not redesign, tune or "improve" anything.** All experimental decisions were fixed in advance. Changing them would invalidate the experiment.
 
 ## Hard rules
 
 1. **Do not edit any file under `src/` or `tests/`.** If a command fails, stop, show the full error, and help send it to Ainour.
 2. **Do not change any setting**: learning rates, epochs, batch size, image size, seed, workers. Use only the commands below. Out of memory → report it; never lower the batch size.
-3. **Never run `python -m src.instance.final_test` without Ainour's explicit approval** (step 10). TEST may be evaluated only once in the whole project.
+3. **Never run `python -m src.instance.select` or `python -m src.instance.final_test` unless Ainour sends that command** (steps 10 and 11). TEST may be evaluated only once in the whole project.
 4. **Do not delete** anything under `results/instance/` or `.cache/instance/`.
 5. **Git:** work only on `milestone2/member3-maskrcnn`. Commit only files under `results/instance/`. Never commit or push to `main`, never force-push, never merge. **Do not disturb Member 2's own work**: leave her existing branches, worktrees and uncommitted changes untouched (use a separate worktree, step 1).
 6. Keep the dataset and Python environment **outside OneDrive** (sync locks files during training).
@@ -119,7 +119,27 @@ git push origin milestone2/member3-maskrcnn
 
 The same interruption and divergence rules apply. If this run diverged, still commit and push whatever it wrote.
 
-## 9. Select on VAL, push, then STOP
+## 9. Hand over, then STOP
+
+Checkpoints are about 170 MB each. GitHub rejects files over 100 MB, and they are git-ignored on purpose. **Upload both best checkpoints to a OneDrive or Google Drive link for Ainour:**
+
+- `.cache\instance\runs\lr_0.0025\best.pt`
+- `.cache\instance\runs\lr_0.005\best.pt` (if that run produced one)
+
+Keep the originals on this laptop: the later TEST step needs them.
+
+Send Ainour a short report:
+1. the commit hash and the interpreter and versions used,
+2. GPU, driver and free disk space,
+3. the test result (step 4),
+4. the smoke.json values (step 6),
+5. each run's final console line and any interruption or resume,
+6. any warnings or errors,
+7. the checkpoint link.
+
+**Then stop.** Ainour reviews the VAL results and sends the next commands.
+
+## 10. Only when Ainour sends it: selection on VAL
 
 ```powershell
 & $py -m src.instance.select
@@ -128,23 +148,9 @@ git commit -m "Select Mask R-CNN setting on VAL"
 git push origin milestone2/member3-maskrcnn
 ```
 
-This applies the rule fixed in advance (highest VAL mask AP@[0.50:0.95]; ties keep the earlier epoch, then the smaller learning rate). It writes `selected.json`, `table_2_3.csv` and `val_curves.png`, and copies the chosen checkpoint to `.cache\instance\selected.pt`.
+This applies the rule fixed in advance (highest VAL mask AP@[0.50:0.95]; ties keep the earlier epoch, then the smaller learning rate). It writes `selected.json`, `table_2_3.csv` and `val_curves.png`, and copies the chosen checkpoint to `.cache\instance\selected.pt` with its SHA-256.
 
-Checkpoints are too large for GitHub. **Upload `.cache\instance\selected.pt` (about 170 MB) to a OneDrive or Google Drive link for Ainour.**
-
-Send Ainour a short report:
-1. commit hash and interpreter/versions used,
-2. GPU, driver and free disk space,
-3. the test result (step 4),
-4. the smoke.json values (step 6),
-5. each run's final console line and any interruption or resume,
-6. `selected.json` → `selected`,
-7. any warnings or errors,
-8. the checkpoint link.
-
-**Then stop and wait for Ainour's explicit approval before step 10.**
-
-## 10. Only after Ainour approves: the single TEST evaluation
+## 11. Only when Ainour sends it: the single TEST evaluation
 
 ```powershell
 & $py -m src.instance.final_test
