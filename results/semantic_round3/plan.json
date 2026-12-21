@@ -1,0 +1,91 @@
+{
+  "scope": "TRAIN/VAL only",
+  "reference": "0ebc173a116fe8f5649cb89f5a082dd5ba1664ded6ca9c7787d3b7c8a4460a7d",
+  "reference_val": {
+    "n": 736,
+    "loss": 0.18973429306693698,
+    "seconds": 1.4548112000338733,
+    "confusion": [
+      [
+        13900645,
+        71704,
+        728039
+      ],
+      [
+        140067,
+        26876448,
+        938517
+      ],
+      [
+        720148,
+        504875,
+        4354053
+      ]
+    ],
+    "mean_iou": 0.8120775189939474,
+    "pixel_accuracy": 0.9356611915256666,
+    "pet_iou": 0.8933230286769736,
+    "background_iou": 0.9419884492326774,
+    "border_iou": 0.6009210790721914,
+    "inference_s": 0.9639037997694686,
+    "ms_per_image": 1.3096519018606911
+  },
+  "seed": 42,
+  "batch": 16,
+  "epochs": 12,
+  "patience": 3,
+  "trials": {
+    "E": {
+      "depth": 34,
+      "lr": 0.0001,
+      "weighted": true,
+      "augment": true,
+      "full_res": true
+    },
+    "F": {
+      "depth": 50,
+      "lr": 0.0004,
+      "weighted": true,
+      "augment": true,
+      "encoder_lr": 5e-05
+    },
+    "G": {
+      "depth": 34,
+      "lr": 0.0001,
+      "weighted": true,
+      "augment": true,
+      "multiscale": true,
+      "border_power": 0.17
+    }
+  },
+  "weights": {
+    "E": [
+      1.1848744604454458,
+      1.0,
+      1.5077473596867128
+    ],
+    "F": [
+      1.1848744604454458,
+      1.0,
+      1.5077473596867128
+    ],
+    "G": [
+      1.1848744604454458,
+      1.0,
+      1.3220973419903297
+    ]
+  },
+  "selection": "highest VAL pooled mean IoU across D/E/F/G, earliest trial and epoch on ties",
+  "source_checks": {
+    "train": "334aaaefa7e1dd2d01d6f9fd9726bb036b3cda97daafbd512f0ffc004cc139b2",
+    "val": "9e03256040b53f55cbd7aaea97cecbc8d65956367be3c04e01c66f47d1f39dd1"
+  },
+  "optimizer": "AdamW weight decay .01, cosine decay to 5% per group",
+  "initialization": "ImageNet-1K V1 for ResNet-34, V2 for ResNet-50. Train all layers.",
+  "loss": "Weighted TRAIN cross-entropy, ordinary VAL cross-entropy",
+  "transforms": "As D. G uses random sampling window side 68-118% with reflection padding p=0.8",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "bfloat16": true,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

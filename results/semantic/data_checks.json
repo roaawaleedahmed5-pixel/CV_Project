@@ -1,0 +1,39 @@
+{
+  "classes": [
+    "pet",
+    "background",
+    "border"
+  ],
+  "size": 256,
+  "official_membership_and_disjoint": true,
+  "train": {
+    "images": 2944,
+    "pixels": [
+      57552069,
+      113435841,
+      21950074
+    ],
+    "sha256": "334aaaefa7e1dd2d01d6f9fd9726bb036b3cda97daafbd512f0ffc004cc139b2",
+    "manifest_sha256": "9e82b79ce15bf5ee13296965b57e3cc77c7703d2e2376b0446521142cc6e0b92"
+  },
+  "val": {
+    "images": 736,
+    "pixels": [
+      14700388,
+      27955032,
+      5579076
+    ],
+    "sha256": "9e03256040b53f55cbd7aaea97cecbc8d65956367be3c04e01c66f47d1f39dd1",
+    "manifest_sha256": "96701ac730d4746aae4db797617732e684699bf8524ae8b0bb410db874c1b382"
+  },
+  "test": {
+    "images": 3669,
+    "pixels": [
+      72112964,
+      138786902,
+      29551718
+    ],
+    "sha256": "5db0b1f2e6b9d79e358a496501538711956c68fa6f064ce3c029b85ae3f5c581",
+    "manifest_sha256": "ceb2b7fa337eff31d1e695d7cc73084801ea7eabe0d9611a1a5adf79196e0aa9"
+  }
+}

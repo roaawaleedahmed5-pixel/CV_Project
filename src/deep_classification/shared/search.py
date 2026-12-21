@@ -18,12 +18,6 @@ INITIAL_GRID = (
     (3e-5, 1e-3, "last_stage"),
     (3e-5, 1e-3, "full"),
 )
-# Full-data, last-stage fine-tuning that fits a roughly five-hour CPU budget.
-# Keep weight decay fixed so the two trials compare learning rates.
-LAPTOP_GRID = (
-    (1e-4, 1e-2, "last_stage"),
-    (3e-5, 1e-2, "last_stage"),
-)
 RESULT_COLUMNS = ["trial_id", "lr", "weight_decay", "freeze_mode", "batch_size",
                   "best_epoch", "best_val_accuracy", "training_duration_seconds",
                   "completion_status", "checkpoint_path"]

@@ -1,0 +1,9 @@
+trial_id,lr,weight_decay,freeze_mode,batch_size,best_epoch,best_val_accuracy,training_duration_seconds,completion_status,checkpoint_path
+trial_01,0.0001,0.01,last_stage,32,9,0.9592391304347826,26317.187112300016,completed,results\deep_classification\swin_tiny\initial_search\trial_01\best_model.pt
+trial_02,0.0001,0.01,full,32,11,0.9538043478260869,23929.871172500018,completed,results\deep_classification\swin_tiny\initial_search\trial_02\best_model.pt
+trial_03,0.0001,0.001,last_stage,32,9,0.9592391304347826,7528.064640099998,completed,results\deep_classification\swin_tiny\initial_search\trial_03\best_model.pt
+trial_04,0.0001,0.001,full,32,8,0.9510869565217391,16745.68114339991,completed,results\deep_classification\swin_tiny\initial_search\trial_04\best_model.pt
+trial_05,3e-05,0.01,last_stage,32,12,0.9524456521739131,7073.155670600012,completed,results\deep_classification\swin_tiny\initial_search\trial_05\best_model.pt
+trial_06,3e-05,0.01,full,32,11,0.9510869565217391,29443.97119359998,completed,results\deep_classification\swin_tiny\initial_search\trial_06\best_model.pt
+trial_07,3e-05,0.001,last_stage,32,12,0.9524456521739131,7434.665281200083,completed,results\deep_classification\swin_tiny\initial_search\trial_07\best_model.pt
+trial_08,3e-05,0.001,full,32,7,0.9483695652173914,95988.0685514001,completed,results\deep_classification\swin_tiny\initial_search\trial_08\best_model.pt
