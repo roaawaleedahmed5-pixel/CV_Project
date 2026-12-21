@@ -1,0 +1,36 @@
+{
+  "trial_id": "trial_03",
+  "config": {
+    "model_name": "resnet50",
+    "output_dir": "results\\deep_classification\\resnet50\\initial_search\\trial_03",
+    "trial_id": "trial_03",
+    "protocol": {
+      "num_classes": 37,
+      "input_size": 224,
+      "epochs": 12,
+      "patience": 7,
+      "seed": 42,
+      "optimizer": "AdamW",
+      "adamw_betas": [
+        0.9,
+        0.999
+      ],
+      "adamw_eps": 1e-08,
+      "scheduler": "CosineAnnealingLR",
+      "eta_min": 1e-06,
+      "loss": "CrossEntropyLoss",
+      "precision": "cuda_amp"
+    },
+    "hyperparameters": {
+      "lr": 0.0001,
+      "weight_decay": 0.001,
+      "batch_size": 32,
+      "dropout": 0.0,
+      "label_smoothing": 0.0,
+      "augmentation_strength": 1.0,
+      "freeze_mode": "last_stage"
+    }
+  },
+  "best_val_accuracy": 0.9551630434782609,
+  "checkpoint_path": "results\\deep_classification\\resnet50\\initial_search\\trial_03\\best_model.pt"
+}
