@@ -54,10 +54,10 @@ def extremes(records, table, rule, k=3):
                   (unet[n] == 0, f"U-Net  IoU {float(t['semantic_iou']):.2f}"),
                   (inst, f"Mask R-CNN  IoU {float(t['instance_iou']):.2f}  ({kept} det.)")]
         for c, (img, title) in enumerate(panels):
-            ax[row, c].imshow(img, cmap="gray" if c else None); ax[row, c].set_title(title, fontsize=9)
+            ax[row, c].imshow(img, cmap="gray" if c else None); ax[row, c].set_title(title, fontsize=11)
             ax[row, c].axis("off")
     fig.suptitle("TEST: largest per-image IoU differences (256x256 paired grid)", fontweight="bold")
-    fig.tight_layout(); fig.savefig(PAIRED / "extremes.png", dpi=90); plt.close(fig)
+    fig.tight_layout(); fig.savefig(PAIRED / "extremes.png", dpi=130); plt.close(fig)
     return chosen
 
 
@@ -90,10 +90,10 @@ def detections(records, ids, max_dets=2):
             a.imshow(img, cmap="gray" if c else None, vmin=0, vmax=1) if c else a.imshow(img)
             if box is not None:
                 a.add_patch(plt.Rectangle(box[:2], *(box[2:] - box[:2]), fill=False, color="red", lw=2))
-            a.set_title(title, fontsize=9); a.axis("off")
+            a.set_title(title, fontsize=11); a.axis("off")
     fig.suptitle("Mask R-CNN TEST output: each detection = box (red) + score + mask; detections >= 0.5 shown",
                  fontweight="bold")
-    fig.tight_layout(); fig.savefig(PAIRED / "detections.png", dpi=80); plt.close(fig)
+    fig.tight_layout(); fig.savefig(PAIRED / "detections.png", dpi=130); plt.close(fig)
 
 
 def main():
