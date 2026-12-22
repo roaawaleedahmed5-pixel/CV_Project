@@ -68,6 +68,12 @@ def coco_ap(images: list, annotations: list, detections: list) -> dict:
     return out
 
 
+def clip_boxes(boxes: np.ndarray, w: int, h: int) -> np.ndarray:
+    """Clip to the photo. Rescaling to original size can leave an edge at
+    e.g. 241.00001 for a 241-px-wide photo (float rounding)."""
+    return np.clip(boxes, 0, np.array([w, h, w, h], dtype=np.float32))
+
+
 @torch.no_grad()
 def run(model, dataset, device, export_dir: Path | None = None, export_score_floor: float = 0.5,
         warmup: int = 5, limit: int | None = None, log_every: int = 200) -> dict:
@@ -97,10 +103,11 @@ def run(model, dataset, device, export_dir: Path | None = None, export_score_flo
             detections += det_entries(i, output)
         if export_dir:
             keep = output["scores"] >= export_score_floor
+            h, w = photo.shape[1:]
             np.savez_compressed(
                 export_dir / f"{dataset.image_id(i)}.npz",
                 masks=output["masks"][keep][:, 0].numpy().astype(np.float32),
-                boxes=output["boxes"][keep].numpy().astype(np.float32),
+                boxes=clip_boxes(output["boxes"][keep].numpy().astype(np.float32), w, h),
                 scores=output["scores"][keep].numpy().astype(np.float32),
                 labels=output["labels"][keep].numpy())
         if log_every and (i + 1) % log_every == 0:

@@ -1,0 +1,28 @@
+{
+  "note": "Post-TEST format fix: boxes clipped to the photo (float rounding put edges up to max_shift_px outside). Masks, scores, labels untouched; AP unaffected (computed before export).",
+  "files_changed": 21,
+  "max_shift_px": 3.0517578125e-05,
+  "images": [
+    "Abyssinian_210",
+    "Abyssinian_90",
+    "Bengal_23",
+    "Birman_51",
+    "British_Shorthair_93",
+    "Maine_Coon_64",
+    "Persian_83",
+    "Siamese_50",
+    "Siamese_75",
+    "Sphynx_44",
+    "Sphynx_77",
+    "Sphynx_82",
+    "beagle_69",
+    "boxer_7",
+    "english_cocker_spaniel_199",
+    "german_shorthaired_81",
+    "pug_22",
+    "saint_bernard_53",
+    "samoyed_78",
+    "scottish_terrier_67",
+    "staffordshire_bull_terrier_5"
+  ]
+}

@@ -14,7 +14,15 @@ results/instance/
 ├── table_2_3.csv           every VAL (lr, epoch) tried; the chosen row is marked   (select.py)
 ├── selected.json           the frozen choice + checkpoint SHA-256                  (select.py)
 ├── val_curves.png          VAL mask AP and TRAIN loss of both runs                 (select.py)
-└── test.json               the single TEST evaluation (only after final_test.py)
+├── test.json               the single TEST evaluation (final_test.py, run once)
+└── paired/                 TEST comparison with Member 2's U-Net on the same 3,669 photos
+    ├── paired_iou.csv / paired_summary.json   pooled + mean per-image pet IoU   (src.semantic.paired)
+    ├── paired_per_image.csv                   every photo's IoU for both models
+    ├── paired_examples.png                    the 4 pre-registered example photos
+    ├── paired_stats.json                      wins, bootstrap 95% CI, Wilcoxon test
+    ├── extremes.png / detections.png          failure/success cases, instance output (src.instance.figures)
+    ├── member3_settings.json                  the settings the comparison checked
+    └── export_box_clip.json                   post-TEST format fix (box edges clipped by < 0.0001 px)
 ```
 
 ## Checkpoints are not in Git
