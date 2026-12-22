@@ -1,0 +1,5 @@
+measure,ResNet50_UNet,MaskRCNN,direction
+pooled_iou,0.8974460876866086,0.8835829999295929,higher better
+mean_image_iou,0.8835377864290485,0.8767351393901452,higher better
+median_image_iou,0.904035064534602,0.9001779992880028,higher better
+below_half,25,40,lower better

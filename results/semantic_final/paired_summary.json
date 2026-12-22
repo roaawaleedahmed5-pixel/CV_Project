@@ -1,0 +1,42 @@
+{
+  "images": 3669,
+  "models": {
+    "ResNet18": {
+      "intersection": 66428590,
+      "union": 78111938,
+      "pooled_iou": 0.8504281381419573,
+      "mean_image_iou": 0.8343780033027206,
+      "median_image_iou": 0.8664271047227926,
+      "below_half": 96
+    },
+    "ResNet50": {
+      "intersection": 68510976,
+      "union": 76339935,
+      "pooled_iou": 0.8974460876866086,
+      "mean_image_iou": 0.8835377864290485,
+      "median_image_iou": 0.904035064534602,
+      "below_half": 25
+    },
+    "MaskRCNN": {
+      "intersection": 68044050,
+      "union": 77009234,
+      "pooled_iou": 0.8835829999295929,
+      "mean_image_iou": 0.8767351393901452,
+      "median_image_iou": 0.9001779992880028,
+      "below_half": 40
+    }
+  },
+  "comparison": {
+    "direction": "Mask R-CNN minus ResNet-50 U-Net",
+    "instance_better": 1606,
+    "semantic_better": 2054,
+    "ties": 9,
+    "pooled_difference": -0.013863087757015724,
+    "pooled_difference_ci95": [
+      -0.016628614022982657,
+      -0.01121171800584133
+    ],
+    "resampling": "2000 paired image bootstrap draws, seed 42, pooled ratios per draw"
+  },
+  "source": "Member 3 frozen per-image overlap counts reused. Raw detector masks are not available locally."
+}

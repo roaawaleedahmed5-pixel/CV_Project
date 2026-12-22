@@ -1,0 +1,48 @@
+{
+  "model": "U-Net ResNet-50 trial F",
+  "checkpoint": "results\\semantic_round3\\F.pt",
+  "checkpoint_sha256": "7c747c6f03db145b21c939b8aa045e6cd5d1d7aea5d6f3c575504cce1bf2bcea",
+  "candidate_sha256": "ab9423eefa23372e00acae36be730d792f238c568850ed98edcf5dbf5a2927c0",
+  "selected_epoch": 12,
+  "selection": "Highest recorded VAL pooled mean IoU",
+  "validation_mean_iou": 0.8224818834073616,
+  "test_ids_sha256": "6f813b1715020600bd4fb76517b94691a512f83e1d2ce0604ba9cbc6605f427e",
+  "protocol": {
+    "status": "Option 1 chosen by Member 2 before semantic TEST. Member 3 confirmation and predictions pending.",
+    "split": "test",
+    "grid": [
+      256,
+      256
+    ],
+    "alignment": "full image, no crop or padding, Pillow nearest after binarization",
+    "ground_truth": "Oxford 1 only",
+    "border": "nonpet",
+    "semantic": "argmax class 0 only",
+    "label": 1,
+    "min_score": 0.5,
+    "min_probability": 0.5,
+    "multiple": "union",
+    "none": "empty",
+    "thresholds": "inclusive",
+    "aggregation": "sum intersections / sum unions, also report individual IoUs",
+    "empty_union": "undefined per-image IoU, omit from macro mean",
+    "example_indices_zero_based": [
+      0,
+      800,
+      1850,
+      2850
+    ]
+  },
+  "member3_checkpoint_sha256": "2df7c79dff0653e1cf1c35bdaa741a55ababcaf5a5700b2c599bb70ce33a47fc",
+  "member3_source_commit": "b242ff48ed273650c0cb932f1dce4dee96710afc",
+  "member3_counts_sha256": "39bbc8956e52f56743b256b252a2dd0ffc60de5e4bf6dae66970d29135850062",
+  "chronology": "F selected on TRAIN/VAL after original ResNet-18 TEST evaluation. F frozen before this TEST.",
+  "seed": 42,
+  "batch": 16,
+  "bfloat16": true,
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "python": "3.14.8",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "locked_utc": "2026-12-22T08:16:36.792187+00:00"
+}

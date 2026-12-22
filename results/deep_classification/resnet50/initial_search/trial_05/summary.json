@@ -1,0 +1,14 @@
+{
+  "model": "resnet50",
+  "trial_id": "trial_05",
+  "best_epoch": 6,
+  "best_val_accuracy": 0.9510869565217391,
+  "best_val_loss": 0.21576071433399036,
+  "completed_epochs": 12,
+  "early_stopped": false,
+  "training_duration_seconds": 390.43879660000675,
+  "checkpoint_path": "results\\deep_classification\\resnet50\\initial_search\\trial_05\\best_model.pt",
+  "completion_status": "completed",
+  "device": "cuda",
+  "precision_used": "cuda_amp"
+}

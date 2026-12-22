@@ -1,5 +1,7 @@
 # Member 2 · Oxford-IIIT Pet semantic segmentation
 
+**Final-model update.** Trial F has now completed TEST evaluation with 83.01% mean IoU and 89.74% pet IoU. See [the current final results and updated Member 3 comparison](MEMBER2_FINAL.md). The study record below preserves its original experiment chronology and scores.
+
 **Result.** The chosen U-Net achieved 77.69% TEST mean IoU. All ten VAL settings and the single TEST evaluation are complete. Member 3's detections and confirmation of the paired settings are still needed. No Mask R-CNN score has been estimated.
 
 [Table 2.2](../results/semantic/table_2_2.csv) · [Report section](../report/Member2_Semantic_Segmentation.pdf) · [Architecture](../results/semantic/architecture.png) · [Inputs](../results/semantic/overlays.png) · [Predictions](../results/semantic/predictions.png) · [Curves](../results/semantic/learning_curves.png) · [Cost and errors](../results/semantic/cost_confusion.png)

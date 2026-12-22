@@ -1,5 +1,7 @@
 # Member 2 · U-Net validation experiments E, F and G
 
+**Final-model update.** Trial F has now completed TEST evaluation with 83.01% mean IoU and 89.74% pet IoU. See [the current final results and updated Member 3 comparison](MEMBER2_FINAL.md). The study record below preserves its original experiment chronology and scores.
+
 [Report supplement](../report/Member2_Validation_EFG.pdf) · [Best epochs](../results/semantic_round3/validation.csv) · [Full log](../results/semantic_round3/epochs.csv) · [Curves](../results/semantic_round3/curves.png) · [Matched examples](../results/semantic_round3/val_examples.png) · [Selected architecture](../results/semantic_round3/architecture_F.png)
 
 **Trial F won at epoch 12.** Its validation mean IoU was 82.25% on the fixed 736 images, up 1.04 percentage points from trial D and 4.90 points from the initial 77.35% validation result using unrounded values. The 83% stretch goal was not reached.

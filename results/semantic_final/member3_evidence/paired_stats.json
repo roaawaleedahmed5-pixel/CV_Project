@@ -1,0 +1,25 @@
+{
+  "images": 3669,
+  "instance_better": 2980,
+  "unet_better": 681,
+  "ties": 8,
+  "pooled_diff": 0.0331548617876356,
+  "pooled_diff_ci95": [
+    0.029951410006332533,
+    0.03626954215910207
+  ],
+  "wilcoxon_p": 0.0,
+  "median_iou": {
+    "unet": 0.8664271047227926,
+    "maskrcnn": 0.9001779992880028
+  },
+  "images_below_0_5": {
+    "unet": 96,
+    "maskrcnn": 40
+  },
+  "maskrcnn_detections_kept": {
+    "zero": 2,
+    "one": 3525,
+    "two_plus": 142
+  }
+}

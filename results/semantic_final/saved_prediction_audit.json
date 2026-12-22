@@ -1,0 +1,27 @@
+{
+  "images": 3669,
+  "confusion": [
+    [
+      68510976,
+      337871,
+      3264117
+    ],
+    [
+      1024115,
+      134985015,
+      2777772
+    ],
+    [
+      3202856,
+      3374875,
+      22973987
+    ]
+  ],
+  "mean_iou": 0.8300547712505466,
+  "pixel_accuracy": 0.9418527182586578,
+  "pet_iou": 0.8974460876866086,
+  "background_iou": 0.9472656030701213,
+  "border_iou": 0.6454526229949102,
+  "prediction_sha256": "5f51c81eae46f5ca805f2a4dd050a3ba2b877fab5bc98ba81f73064e6cc7704b",
+  "comparison_rows_verified": true
+}

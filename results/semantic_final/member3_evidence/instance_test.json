@@ -1,0 +1,56 @@
+{
+  "selected": {
+    "model": "Mask R-CNN R50-FPN",
+    "split": "VAL",
+    "lr": 0.0025,
+    "epoch": 10,
+    "box_ap50": 0.9971313517106323,
+    "box_ap": 0.8207676713976247,
+    "mask_ap50": 0.9900178890246771,
+    "mask_ap": 0.7752902453248112,
+    "ms_per_image": 87.85981082218724,
+    "cumulative_train_s": 13681.496465400036,
+    "chosen": true
+  },
+  "checkpoint_sha256": "2df7c79dff0653e1cf1c35bdaa741a55ababcaf5a5700b2c599bb70ce33a47fc",
+  "test": {
+    "box_ap": 0.8122036606901931,
+    "box_ap50": 0.9887577317705456,
+    "mask_ap": 0.7643612848007382,
+    "mask_ap50": 0.9876929044089513,
+    "images_predicted": 3669,
+    "images_scored": 3662,
+    "ms_per_image": 286.86678856439704
+  },
+  "test_images": 3669,
+  "excluded_from_ap_empty_trimap": [
+    "Egyptian_Mau_20",
+    "Persian_259",
+    "japanese_chin_199",
+    "keeshond_7",
+    "saint_bernard_60",
+    "saint_bernard_78",
+    "wheaten_terrier_195"
+  ],
+  "export_dir": ".cache\\instance\\test_export",
+  "export_score_floor": 0.5,
+  "inference_settings": {
+    "nms_iou": 0.5,
+    "score_thresh": 0.05,
+    "detections_per_image": 100,
+    "min_size": 800,
+    "max_size": 1333
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_memory_mb": 4095,
+    "platform": "Windows-10-10.0.22631-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "pet_raw_root": "C:\\Users\\ainour\\Downloads\\oxford-iiit-pet"
+  }
+}

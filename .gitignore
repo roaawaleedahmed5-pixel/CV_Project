@@ -48,3 +48,7 @@ __pycache__/
 # Checkpoints (~170-350 MB) and prediction exports never go to GitHub; they live in .cache/ and on Drive
 /results/instance/**/*.pt
 /results/instance/**/*.npz
+
+# ResNet-50 unofficial diagnostic runs
+/results/deep_classification/resnet50/initial_search_interrupted/
+/results/deep_classification/resnet50/smoke/

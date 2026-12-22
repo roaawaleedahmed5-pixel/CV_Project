@@ -1,0 +1,14 @@
+{
+  "model": "swin_tiny",
+  "trial_id": "trial_07",
+  "best_epoch": 12,
+  "best_val_accuracy": 0.9524456521739131,
+  "best_val_loss": 0.16445606420545475,
+  "completed_epochs": 12,
+  "early_stopped": false,
+  "training_duration_seconds": 7434.665281200083,
+  "checkpoint_path": "results\\deep_classification\\swin_tiny\\initial_search\\trial_07\\best_model.pt",
+  "completion_status": "completed",
+  "device": "cpu",
+  "precision_used": "full"
+}
