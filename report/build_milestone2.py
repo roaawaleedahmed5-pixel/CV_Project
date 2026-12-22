@@ -205,7 +205,7 @@ def main():
     paragraph("CSE480 · OXFORD-IIIT PET", "M2Sub")
     paragraph("Breed classification<br/>and pet segmentation", "M2Title")
     paragraph("Milestone 2 report package", "M2Heading")
-    paragraph("Prepared for the team submission · Member 5 evaluation and integration")
+    paragraph("Team submission")
     story.append(Spacer(1, 12))
     story.append(table(("Result", "Official TEST outcome"), [
         ["Milestone 1 reference", "90.57% accuracy · frozen Swin-Tiny plus cosine 5-NN"],
@@ -235,7 +235,7 @@ def main():
     paragraph("The semantic model uses 256 × 256 RGB images and nearest-neighbour trimap resize. The fixed trimap mapping defines pet, background and border. Pixel-wise cross-entropy trains the encoder, decoder and head. Select the learning rate and epoch on pooled VAL mean IoU.")
     paragraph("Breed accuracy counts correct images. Macro-F1 averages the 37 per-breed F1 scores. Semantic IoU divides intersection by union for each class. Mean IoU averages pet, background and border. AP is reported for boxes and masks at IoU 0.50 and averaged over 0.50–0.95 for the instance model.")
     paragraph("Hardware and timing", "M2Sub")
-    paragraph("ResNet-50 and ConvNeXt-Tiny training used Member 1’s RTX 4060 laptop with CUDA AMP. Swin-Tiny training recorded CPU full precision. The semantic run used an RTX 4050 with bfloat16 AMP. The classifier TEST evaluator used a Ryzen 7 7730U CPU, float32, four threads and batch size 16. It times the forward pass separately from data loading and metrics.")
+    paragraph("ResNet-50 and ConvNeXt-Tiny training used an RTX 4060 Laptop GPU with CUDA AMP. Swin-Tiny training used CPU float32. The semantic run used an RTX 4050 with bfloat16 AMP. Classifier TEST inference used a Ryzen 7 7730U CPU, float32, four threads and batch size 16. Forward timing excludes loading, preprocessing and scoring.")
 
     section("Network architectures")
     for label, stages, detail in [
@@ -315,9 +315,9 @@ def main():
         for r in sem
     ], [75, 54, 48, 69, 56, 70, 55, 63]))
     caption("The selected checkpoint is epoch 3 at learning rate 0.0003. It achieved 77.69% mean IoU and 91.84% pixel accuracy on TEST. Border IoU was 55.83%, lower than pet and background IoU.")
-    paragraph(f"The U-Net has {number(experiment['params'])} trainable parameters. The selected checkpoint accumulated 54.31 seconds of training. Mean inference time was 1.34 ms/image on selected VAL and 1.62 ms/image on TEST on Member 2’s RTX 4050.")
+    paragraph(f"The U-Net has {number(experiment['params'])} trainable parameters. The selected checkpoint accumulated 54.31 seconds of training. Mean inference took 1.34 ms/image on VAL and 1.62 ms/image on TEST on an RTX 4050 Laptop GPU.")
     story.append(picture(SEM / "learning_curves.png", 472, 214))
-    caption("Figure 4. Member 2’s learning curves document both learning rates and the validation checkpoint choice.")
+    caption("Figure 4. The U-Net curves document both learning rates and the validation checkpoint choice.")
 
     section("Predictions and instance handoff")
     story.append(picture(SEM / "predictions.png", 488, 315))
@@ -388,18 +388,18 @@ def main():
                        "Cumulative training time (seconds)", "VAL mean IoU (%)", height=157))
     caption("Figure 11. U-Net reached its highest primary validation IoU early at the lower learning rate. The Mask R-CNN cost and accuracy points require the completed instance run.")
 
-    section("Discussion and Member 5 contribution")
+    section("Discussion and contributions")
     paragraph("ConvNeXt-Tiny improved over the frozen Swin cosine 5-NN baseline. Its tuned checkpoint gained eight correct TEST predictions over the initial model. That modest difference and the small gap between initial ConvNeXt and Swin should be interpreted in light of one fixed split and one seed. The same-device timing comparison helps separate inference cost from training hardware.")
-    paragraph("What Member 5 did", "M2Sub")
-    paragraph("Member 5 implemented the ConvNeXt-Tiny breed classifier, its freeze modes and GPU runner. Member 5 defined and tested the randomized five-setting search, prepared the one-command handoffs and verified the returned training plans and checkpoints. Member 1 provided the GPU and executed the ConvNeXt training runs.")
-    paragraph("Member 5 ran one official TEST pass per frozen classifier checkpoint. This included ResNet-50, Swin-Tiny, initial ConvNeXt-Tiny and the tuned ConvNeXt-Tiny. The evaluator checked checkpoint metadata and TEST manifest membership, recorded per-image predictions and generated confusion counts. Member 5 independently recomputed the accuracy and macro-F1 used in Tables 2.1 and 2.4.")
-    paragraph("Member 5 assembled the reproducible Table 2.1 notebook, wrote the classifier evaluation and cost discussion, and extended the offline GUI to show classifier comparisons, tuning, example TEST predictions, and semantic masks.")
-    story.append(table(("Owner", "Contribution"), [
-        ("Member 1", "Shared data handoff, ResNet-50 classifier, initial grid, and execution of Member 5’s GPU training."),
-        ("Member 2", "U-Net semantic segmentation, Table 2.2, validation variants and saved TEST masks for the paired comparison."),
-        ("Member 3", "Mask R-CNN model, trimap targets, evaluation implementation and smoke evidence. Official results pending."),
-        ("Member 4", "Swin-Tiny classifier and shared deep-classifier training protocol."),
-        ("Member 5", "ConvNeXt model and tuning, official classifier evaluation, Tables 2.1 and 2.4, demo and integration."),
+    paragraph("Classifier evaluation and reproducibility", "M2Sub")
+    paragraph("We implemented ConvNeXt-Tiny, its freeze modes and GPU runner, and verified the five-setting random search against its saved plan. The CNN workstream provided the GPU and ran the ConvNeXt training.")
+    paragraph("We evaluated each frozen classifier checkpoint once on the official TEST split. The evaluator checked checkpoint metadata and manifest membership, saved per-image predictions and generated confusion counts. We recomputed the accuracy and macro-F1 for Tables 2.1 and 2.4.")
+    paragraph("The demonstration notebook reconstructs Table 2.1 from saved confusion counts. The offline GUI presents the classifier results, tuning trials, example TEST predictions and semantic masks.")
+    story.append(table(("Workstream", "Contribution"), [
+        ("CNN and shared data", "Dataset handoff, ResNet-50 initial grid and execution of ConvNeXt GPU training."),
+        ("Semantic segmentation", "U-Net, Table 2.2, validation variants and saved TEST masks."),
+        ("Instance segmentation", "Mask R-CNN, trimap targets, evaluator and smoke evidence. Official results pending."),
+        ("Transformer classifier", "Swin-Tiny and the shared classifier training protocol."),
+        ("ConvNeXt and evaluation", "ConvNeXt, tuning, official classifier evaluation, Tables 2.1 and 2.4, demo and integration."),
     ], [85,405]))
     caption("Contribution statements follow the team plan and available run evidence. The release checklist tracks the remaining instance and report requirements.")
 

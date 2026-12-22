@@ -87,6 +87,7 @@ To run the repository checks from its root:
 - [Integrated report PDF](report/CSE480_Milestone_2_Report.pdf) and [release checklist](docs/MILESTONE2_RELEASE_CHECKLIST.md).
 - [Classifier comparison](docs/MILESTONE2_CLASSIFIER_COMPARISON.md) and [Member 5 evaluation](docs/MILESTONE2_MEMBER5_CONVNEXT.md).
 - [Table 2.1 demonstration notebook](notebooks/09_milestone2_table_2_1_demo.ipynb) and [offline Milestone 2 walkthrough](milestone_gui/milestone2.html).
+- [Discussion preparation guide](docs/CSE480_Milestone_2_Discussion_Guide.pdf).
 - Build the report from saved evidence with `python report/build_milestone2.py` and ReportLab installed.
 
 The checklist records the official instance results and paired comparison still needed for the team release.
