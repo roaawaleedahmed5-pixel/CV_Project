@@ -1,4 +1,6 @@
-﻿# Member 2 · Follow-up validation study
+# Member 2 · Follow-up validation study
+
+**Final-model update.** Trial F has now completed TEST evaluation with 83.01% mean IoU and 89.74% pet IoU. See [the current final results and updated Member 3 comparison](MEMBER2_FINAL.md). The study record below preserves its original experiment chronology and scores.
 
 [Report supplement](../report/Member2_Validation_Supplement.pdf) · [Best checkpoints](../results/semantic_round2/validation.csv) · [Every epoch](../results/semantic_round2/epochs.csv) · [Architecture](../results/semantic_round2/architecture.png) · [Masks](../results/semantic_round2/val_examples.png)
 

@@ -1,0 +1,81 @@
+{
+  "n": 3669,
+  "rule": {
+    "status": "Option 1 chosen by Member 2 before semantic TEST. Member 3 confirmation and predictions pending.",
+    "split": "test",
+    "grid": [
+      256,
+      256
+    ],
+    "alignment": "full image, no crop or padding, Pillow nearest after binarization",
+    "ground_truth": "Oxford 1 only",
+    "border": "nonpet",
+    "semantic": "argmax class 0 only",
+    "label": 1,
+    "min_score": 0.5,
+    "min_probability": 0.5,
+    "multiple": "union",
+    "none": "empty",
+    "thresholds": "inclusive",
+    "aggregation": "sum intersections / sum unions, also report individual IoUs",
+    "empty_union": "undefined per-image IoU, omit from macro mean",
+    "example_indices_zero_based": [
+      0,
+      800,
+      1850,
+      2850
+    ]
+  },
+  "instance_settings": {
+    "confirmed": true,
+    "protocol": {
+      "status": "Option 1 chosen by Member 2 before semantic TEST. Member 3 confirmation and predictions pending.",
+      "split": "test",
+      "grid": [
+        256,
+        256
+      ],
+      "alignment": "full image, no crop or padding, Pillow nearest after binarization",
+      "ground_truth": "Oxford 1 only",
+      "border": "nonpet",
+      "semantic": "argmax class 0 only",
+      "label": 1,
+      "min_score": 0.5,
+      "min_probability": 0.5,
+      "multiple": "union",
+      "none": "empty",
+      "thresholds": "inclusive",
+      "aggregation": "sum intersections / sum unions, also report individual IoUs",
+      "empty_union": "undefined per-image IoU, omit from macro mean",
+      "example_indices_zero_based": [
+        0,
+        800,
+        1850,
+        2850
+      ]
+    },
+    "test_ids_sha256": "6f813b1715020600bd4fb76517b94691a512f83e1d2ce0604ba9cbc6605f427e",
+    "checkpoint_sha256": "2df7c79dff0653e1cf1c35bdaa741a55ababcaf5a5700b2c599bb70ce33a47fc",
+    "target_border": "nonpet",
+    "nms_iou": 0.5,
+    "score_floor": 0.5,
+    "detections_per_image": 100,
+    "image_transform": "original photo; model-internal resize short side 800 (long <= 1333), ImageNet normalisation; no flip at test",
+    "mask_transform": "28x28 mask head pasted into the box at original photo size (torchvision paste_masks_in_image); probabilities saved, not thresholded"
+  },
+  "status": "paired",
+  "semantic": {
+    "intersection": 66428590,
+    "union": 78111938,
+    "pooled_iou": 0.8504281381419573,
+    "mean_image_iou": 0.8343780033027206,
+    "defined_images": 3669
+  },
+  "instance": {
+    "intersection": 68044050,
+    "union": 77009234,
+    "pooled_iou": 0.8835829999295929,
+    "mean_image_iou": 0.8767351393901452,
+    "defined_images": 3669
+  }
+}

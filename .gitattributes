@@ -7,3 +7,7 @@
 
 # Preserve the byte hashes in the semantic selection record.
 /results/semantic/*.json -text whitespace=cr-at-eol
+
+# Preserve final evaluation metadata and the fingerprinted detector evidence.
+/results/semantic_final/**/*.json -text whitespace=cr-at-eol
+/results/semantic_final/member3_evidence/*.csv -text whitespace=cr-at-eol

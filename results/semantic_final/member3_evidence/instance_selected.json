@@ -1,0 +1,32 @@
+{
+  "rule": "highest VAL mask AP@[0.50:0.95]; ties: earlier epoch, then smaller LR",
+  "selected": {
+    "model": "Mask R-CNN R50-FPN",
+    "split": "VAL",
+    "lr": 0.0025,
+    "epoch": 10,
+    "box_ap50": 0.9971313517106323,
+    "box_ap": 0.8207676713976247,
+    "mask_ap50": 0.9900178890246771,
+    "mask_ap": 0.7752902453248112,
+    "ms_per_image": 87.85981082218724,
+    "cumulative_train_s": 13681.496465400036,
+    "chosen": true
+  },
+  "checkpoint": ".cache\\instance\\selected.pt",
+  "checkpoint_sha256": "2df7c79dff0653e1cf1c35bdaa741a55ababcaf5a5700b2c599bb70ce33a47fc",
+  "runs": {
+    "lr_0.0025": {
+      "lr": 0.0025,
+      "epochs": 10,
+      "best_epoch": 10,
+      "total_train_seconds": 13681.496465400036
+    },
+    "lr_0.005": {
+      "lr": 0.005,
+      "epochs": 10,
+      "best_epoch": 10,
+      "total_train_seconds": 12853.810968299978
+    }
+  }
+}
