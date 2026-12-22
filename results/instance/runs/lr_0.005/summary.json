@@ -1,0 +1,28 @@
+{
+  "run": "lr_0.005",
+  "lr": 0.005,
+  "epochs_run": 10,
+  "best_epoch": 10,
+  "best": {
+    "epoch": 10,
+    "lr_end": 0.005000000000000004,
+    "train_seconds": 1274.7422845999827,
+    "loss_classifier": 0.012178614702953153,
+    "loss_box_reg": 0.022227934058286488,
+    "loss_mask": 0.1113657356931532,
+    "loss_objectness": 0.0013769751111168968,
+    "loss_rpn_box_reg": 0.011404514298994611,
+    "total_loss": 0.15855377386450434,
+    "val_box_ap": 0.8035088510234284,
+    "val_box_ap50": 0.9870522868748584,
+    "val_mask_ap": 0.7695877048137834,
+    "val_mask_ap50": 0.9884807582795627,
+    "val_ms_per_image": 88.18851671219893,
+    "val_images_scored": 735,
+    "best_so_far": true
+  },
+  "total_train_seconds": 12853.810968299978,
+  "best_checkpoint": ".cache\\instance\\runs\\lr_0.005\\best.pt",
+  "best_checkpoint_sha256": "5703580f284299d777e5be51f1aae36bc963a626de53d55b8898411931af67be",
+  "smoke": false
+}

@@ -45,3 +45,6 @@ __pycache__/
 
 # Member 3 instance segmentation: smoke runs stay local
 /results/instance/runs/*_smoke/
+# Checkpoints (~170-350 MB) and prediction exports never go to GitHub; they live in .cache/ and on Drive
+/results/instance/**/*.pt
+/results/instance/**/*.npz

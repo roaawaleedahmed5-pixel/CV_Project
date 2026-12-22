@@ -1,0 +1,29 @@
+{
+  "note": "Smoke test only: 4 TRAIN photos, not an experiment or accuracy estimate.",
+  "steps": 60,
+  "batch": 2,
+  "lr": 0.0025,
+  "warmup_steps": 15,
+  "min_size": 800,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "parameters": {
+    "total": 43922395,
+    "trainable": 43699995,
+    "frozen": 222400,
+    "new_heads": 273164
+  },
+  "losses_finite": true,
+  "total_loss_first5": 2.8128129959106447,
+  "total_loss_last5": 0.25464225113391875,
+  "loss_decreased": true,
+  "prediction_shapes_ok": true,
+  "detections_per_photo": [
+    12,
+    17,
+    0
+  ],
+  "blank_photo_detections_above_0_5": 0,
+  "reload_weights_identical": true,
+  "reload_same_detection_counts": true,
+  "reload_max_mask_probability_diff": 0.0
+}

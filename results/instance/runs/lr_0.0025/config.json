@@ -1,0 +1,52 @@
+{
+  "run": "lr_0.0025",
+  "args": {
+    "lr": 0.0025,
+    "epochs": 10,
+    "batch": 2,
+    "min_size": 800,
+    "warmup_iters": 500,
+    "workers": 2,
+    "seed": 42,
+    "resume": false,
+    "smoke": false,
+    "stop_after": null
+  },
+  "optimizer": "SGD momentum 0.9, weight decay 1e-4",
+  "schedule": "linear warm-up over 500 iterations from 0.1%, then constant",
+  "selection": "highest VAL mask AP@[0.50:0.95]; ties keep the earlier epoch",
+  "augmentation": "horizontal flip p=0.5 (photo, mask, box together); TRAIN only",
+  "target": "pet = trimap 1; background 2 and border 3 = non-pet; empty-trimap images excluded",
+  "resolution": "original photos; model resizes short side to 800 (long side <= 1333)",
+  "train_images": 2938,
+  "val_images": 735,
+  "excluded_train": [
+    "Egyptian_Mau_162",
+    "Egyptian_Mau_165",
+    "Egyptian_Mau_196",
+    "leonberger_18",
+    "miniature_pinscher_14",
+    "saint_bernard_108"
+  ],
+  "excluded_val": [
+    "saint_bernard_15"
+  ],
+  "parameters": {
+    "total": 43922395,
+    "trainable": 43699995,
+    "frozen": 222400,
+    "new_heads": 273164
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_memory_mb": 8187,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "pet_raw_root": "C:\\Computer Vision\\CV_Project\\data\\raw"
+  }
+}
