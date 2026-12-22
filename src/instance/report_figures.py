@@ -191,51 +191,60 @@ def cost(hist, chosen):
 
 
 # ---------------------------------------------------------------- paired comparison
+FINAL = RESULTS / "paired_final"
+
+
 def paired():
-    rows = read_csv(RESULTS / "paired" / "paired_per_image.csv")
-    s = np.array([float(r["semantic_iou"]) for r in rows]); i = np.array([float(r["instance_iou"]) for r in rows])
+    """Per-photo IoU: Mask R-CNN against Member 2's FINAL U-Net (ResNet-50, trial F)."""
+    rows = read_csv(FINAL / "per_image.csv")
+    s = np.array([float(r["unet_r50_iou"]) for r in rows]); i = np.array([float(r["maskrcnn_iou"]) for r in rows])
     d = i - s
     fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 5.0), gridspec_kw=dict(width_ratios=[1, 1.15]))
     a.scatter(s, i, s=7, c=BLUE, alpha=0.30, lw=0)
     a.plot([0, 1], [0, 1], color=INK2, lw=1, ls="--")
     a.set_xlim(0, 1.0); a.set_ylim(0, 1.0); a.set_aspect("equal")
-    a.set_xlabel("U-Net pet IoU (per TEST photo)"); a.set_ylabel("Mask R-CNN pet IoU (same photo)")
+    a.set_xlabel("final U-Net (ResNet-50) pet IoU, per TEST photo"); a.set_ylabel("Mask R-CNN pet IoU, same photo")
     a.set_title(f"Each dot = one of {len(rows):,} TEST photos")
-    a.text(0.04, 0.95, f"above the line:\nMask R-CNN better\n{(d > 0).sum():,} photos", va="top", fontsize=11)
-    a.text(0.96, 0.05, f"below the line:\nU-Net better\n{(d < 0).sum():,} photos", ha="right", fontsize=11)
+    a.text(0.04, 0.95, f"above the line:\nMask R-CNN better\n{(d > 1e-12).sum():,} photos", va="top", fontsize=11)
+    a.text(0.96, 0.05, f"below the line:\nU-Net better\n{(d < -1e-12).sum():,} photos", ha="right", fontsize=11)
 
     bins = np.linspace(-1, 1, 81)
     b.hist(d, bins=bins, color=BLUE, ec="white", lw=0.6)
     b.axvline(0, color=INK2, lw=1, ls="--")
     b.axvline(np.median(d), color=INK, lw=1.4)
-    b.text(np.median(d) + 0.02, b.get_ylim()[1] * 0.92, f"median +{np.median(d):.3f}", fontsize=11)
+    b.text(np.median(d) + 0.02, b.get_ylim()[1] * 0.92, f"median {np.median(d):+.3f}", fontsize=11)
     b.set_xlim(-0.6, 0.6); b.set_yscale("log")
-    b.set_xlabel("Mask R-CNN IoU − U-Net IoU (per photo)"); b.set_ylabel("photos (log scale)")
+    b.set_xlabel("Mask R-CNN IoU − final U-Net IoU (per photo)"); b.set_ylabel("photos (log scale)")
     b.set_title("Distribution of the per-photo difference")
     fig.tight_layout(); fig.savefig(OUT / "M3_paired.png", bbox_inches="tight"); plt.close(fig)
 
 
 # ---------------------------------------------------------------- at a glance
 def glance(test):
-    summary = json.loads((RESULTS / "paired" / "paired_summary.json").read_text())
-    unet_test = json.loads((SEMANTIC / "test.json").read_text(encoding="utf-8-sig"))
-    unet_sel = json.loads((SEMANTIC / "selected.json").read_text(encoding="utf-8-sig"))
-    selected = json.loads((RESULTS / "selected.json").read_text())
-    names = ["U-Net\n(ResNet-18)", "Mask R-CNN\n(R50-FPN)"]
-    panels = [("TEST pet IoU (%)", [100 * summary["semantic"]["pooled_iou"], 100 * summary["instance"]["pooled_iou"]],
+    """Original U-Net, final U-Net and Mask R-CNN: accuracy and cost as small multiples."""
+    summary = json.loads((FINAL / "summary.json").read_text())["models"]
+    r18_test = json.loads((SEMANTIC / "test.json").read_text(encoding="utf-8-sig"))
+    r18_sel = json.loads((SEMANTIC / "selected.json").read_text(encoding="utf-8-sig"))
+    r50_test = json.loads((RESULTS.parent / "semantic_final" / "test.json").read_text(encoding="utf-8-sig"))
+    r50_row = next(r for r in read_csv(RESULTS.parent / "semantic_round3" / "validation.csv") if r["trial"] == "F")
+    selected = json.loads((RESULTS / "selected.json").read_text())["selected"]
+    names = ["U-Net R18\n(original)", "U-Net R50\n(final)", "Mask R-CNN\n(R50-FPN)"]
+    colors = [GREY, ORANGE, BLUE]
+    panels = [("TEST pet IoU (%)", [100 * summary[k]["pooled_iou"] for k in ("unet_r18", "unet_r50", "maskrcnn")],
                "{:.2f}", "higher is better", False),
-              ("Parameters (millions)", [12.511715, 43.922395], "{:.1f} M", "lower is cheaper", False),
-              ("Training to selected epoch (min)", [unet_sel["train_s"] / 60, selected["selected"]["cumulative_train_s"] / 60],
-               "{:.1f}", "log scale", True),
-              ("Inference (ms / photo)", [unet_test["ms_per_image"], selected["selected"]["ms_per_image"]],
+              ("Parameters (millions)", [12.511715, int(r50_row["parameters"]) / 1e6, 43.922395], "{:.1f}",
+               "lower is cheaper", False),
+              ("Training to selected epoch (min)", [r18_sel["train_s"] / 60, float(r50_row["train_s"]) / 60,
+                                                   selected["cumulative_train_s"] / 60], "{:.1f}", "log scale", True),
+              ("Inference (ms / photo)", [r18_test["ms_per_image"], r50_test["ms_per_image"], selected["ms_per_image"]],
                "{:.1f}", "log scale", True)]
-    fig, axes = plt.subplots(1, 4, figsize=(12, 4.2))
+    fig, axes = plt.subplots(1, 4, figsize=(13, 4.3))
     for ax, (title, vals, fmt, note, log) in zip(axes, panels):
-        bars = ax.bar([0, 1], vals, color=[ORANGE, BLUE], width=0.6, ec="white", lw=2)
+        bars = ax.bar([0, 1, 2], vals, color=colors, width=0.66, ec="white", lw=2)
         for bar, v in zip(bars, vals):
             ax.text(bar.get_x() + bar.get_width() / 2, v * 1.12 if log else v + (2 if "IoU" in title else max(vals) * 0.02),
-                    fmt.format(v), ha="center", va="bottom", fontsize=11.5, fontweight="bold")
-        ax.set_xticks([0, 1], names, fontsize=10.5); ax.set_title(title, fontsize=11.5)
+                    fmt.format(v), ha="center", va="bottom", fontsize=10.5, fontweight="bold")
+        ax.set_xticks([0, 1, 2], names, fontsize=9.2); ax.set_title(title, fontsize=11.5)
         ax.grid(axis="x", visible=False)
         if log:
             ax.set_yscale("log"); ax.set_ylim(min(vals) / 3, max(vals) * 6)
@@ -243,10 +252,11 @@ def glance(test):
             ax.set_ylim(0, 100)
         else:
             ax.set_ylim(0, max(vals) * 1.2)
-        ax.text(0.5, -0.26, note, transform=ax.transAxes, ha="center", fontsize=10, color=INK2)
+        ax.text(0.5, -0.27, note, transform=ax.transAxes, ha="center", fontsize=10, color=INK2)
     fig.text(0.01, -0.09, "IoU pooled over the same 3,669 TEST photos (256 × 256 grid, border = non-pet). "
-             "U-Net timings: RTX 4050 Laptop, batched, bf16.\nMask R-CNN: RTX 4060 Laptop, one photo at a time, fp32 "
-             "(VAL timing).", fontsize=9.5, color=INK2)
+             "U-Net timings: RTX 4050 Laptop, batched, bf16 (TEST).\nMask R-CNN: RTX 4060 Laptop, one photo at a time, "
+             "fp32, including post-processing (VAL). Grey = the original U-Net, kept as a historical baseline.",
+             fontsize=9.5, color=INK2)
     fig.tight_layout(); fig.savefig(OUT / "M3_glance.png", bbox_inches="tight"); plt.close(fig)
 
 

@@ -1,0 +1,89 @@
+{
+  "images": 3669,
+  "protocol": {
+    "status": "Option 1 chosen by Member 2 before semantic TEST. Member 3 confirmation and predictions pending.",
+    "split": "test",
+    "grid": [
+      256,
+      256
+    ],
+    "alignment": "full image, no crop or padding, Pillow nearest after binarization",
+    "ground_truth": "Oxford 1 only",
+    "border": "nonpet",
+    "semantic": "argmax class 0 only",
+    "label": 1,
+    "min_score": 0.5,
+    "min_probability": 0.5,
+    "multiple": "union",
+    "none": "empty",
+    "thresholds": "inclusive",
+    "aggregation": "sum intersections / sum unions, also report individual IoUs",
+    "empty_union": "undefined per-image IoU, omit from macro mean",
+    "example_indices_zero_based": [
+      0,
+      800,
+      1850,
+      2850
+    ]
+  },
+  "final_unet_checkpoint_sha256": "7c747c6f03db145b21c939b8aa045e6cd5d1d7aea5d6f3c575504cce1bf2bcea",
+  "models": {
+    "unet_r18": {
+      "intersection": 66428590,
+      "union": 78111938,
+      "pooled_iou": 0.8504281381419573,
+      "mean_image_iou": 0.8343780033027206,
+      "median_image_iou": 0.8664271047227926,
+      "below_half": 96
+    },
+    "unet_r50": {
+      "intersection": 68510976,
+      "union": 76339935,
+      "pooled_iou": 0.8974460876866086,
+      "mean_image_iou": 0.8835377864290485,
+      "median_image_iou": 0.904035064534602,
+      "below_half": 25
+    },
+    "maskrcnn": {
+      "intersection": 68044050,
+      "union": 77009234,
+      "pooled_iou": 0.8835829999295929,
+      "mean_image_iou": 0.8767351393901452,
+      "median_image_iou": 0.9001779992880028,
+      "below_half": 40
+    }
+  },
+  "maskrcnn_vs_final_unet": {
+    "direction": "maskrcnn minus unet_r50",
+    "pooled_difference": -0.013863087757015724,
+    "pooled_difference_ci95": [
+      -0.016628614022982657,
+      -0.01121171800584133
+    ],
+    "first_better": 1606,
+    "second_better": 2054,
+    "ties": 9,
+    "median_difference": -0.002974939153483902,
+    "wilcoxon_p": 1.4086624050563565e-11,
+    "resampling": "2000 paired photo resamples, seed 42"
+  },
+  "maskrcnn_vs_original_unet": {
+    "direction": "maskrcnn minus unet_r18",
+    "pooled_difference": 0.0331548617876356,
+    "pooled_difference_ci95": [
+      0.0299286424876725,
+      0.036333484371636963
+    ],
+    "first_better": 2980,
+    "second_better": 681,
+    "ties": 8,
+    "median_difference": 0.026594217506307194,
+    "wilcoxon_p": 0.0,
+    "resampling": "2000 paired photo resamples, seed 42"
+  },
+  "maskrcnn_detections_kept": {
+    "zero": 2,
+    "one": 3525,
+    "two_plus": 142
+  }
+}

@@ -36,7 +36,11 @@ def load():
     d = dict(sel=j(RESULTS / "selected.json"), test=j(RESULTS / "test.json"),
              paired=j(RESULTS / "paired" / "paired_summary.json"), stats=j(RESULTS / "paired" / "paired_stats.json"),
              clip=j(RESULTS / "paired" / "export_box_clip.json"),
-             unet_test=j(SEM / "test.json"), unet_sel=j(SEM / "selected.json"))
+             unet_test=j(SEM / "test.json"), unet_sel=j(SEM / "selected.json"),
+             final=j(RESULTS / "paired_final" / "summary.json"),
+             r50_test=j(SEM.parent / "semantic_final" / "test.json"))
+    with open(SEM.parent / "semantic_round3" / "validation.csv", encoding="utf-8-sig") as f:
+        d["r50"] = next(r for r in csv.DictReader(f) if r["trial"] == "F")
     with open(RESULTS / "table_2_3.csv", encoding="utf-8") as f:
         d["table"] = list(csv.DictReader(f))
     d["config"] = {lr: j(RESULTS / "runs" / f"lr_{lr}" / "config.json") for lr in ("0.0025", "0.005")}
@@ -223,6 +227,10 @@ def build(d):
     env_train = cfg["environment"]; env_test = d["test"]["environment"]
     diff = inst["pooled_iou"] - sem["pooled_iou"]
     ci = stats["pooled_diff_ci95"]
+    fin = d["final"]; fm = fin["models"]; vs_f = fin["maskrcnn_vs_final_unet"]
+    f_iou, m_iou, r_iou = fm["unet_r50"]["pooled_iou"], fm["maskrcnn"]["pooled_iou"], fm["unet_r18"]["pooled_iou"]
+    fci = vs_f["pooled_difference_ci95"]; r50 = d["r50"]
+    f_params, f_train_s, f_ms = int(r50["parameters"]), float(r50["train_s"]), d["r50_test"]["ms_per_image"]
 
     # ---------------- title
     t = doc.add_paragraph(style="Title"); run(t, "Member 3: Instance Segmentation")
@@ -233,8 +241,8 @@ def build(d):
     # ---------------- 1 summary
     heading(doc, "1. Summary", 1)
     tiles(doc, [(f"{test['mask_ap']:.3f}", "TEST mask AP@[.50:.95]"), (f"{test['mask_ap50']:.3f}", "TEST mask AP50"),
-                (f"{test['box_ap']:.3f}", "TEST box AP@[.50:.95]"), (pct(inst["pooled_iou"]), "TEST pet IoU (U-Net: "
-                                                                    + pct(sem["pooled_iou"]) + ")")])
+                (f"{test['box_ap']:.3f}", "TEST box AP@[.50:.95]"),
+                (pct(m_iou), "TEST pet IoU (final U-Net: " + pct(f_iou) + ")")])
     para(doc, f"A COCO-pretrained Mask R-CNN was fine-tuned to detect and segment each pet as a single class "
               f"(background + pet). Two learning rates were trained for 10 epochs each, and the setting was chosen on "
               f"VAL only: **learning rate {sel['lr']:g}, epoch {sel['epoch']}**, with VAL mask AP@[.50:.95] "
@@ -242,12 +250,15 @@ def build(d):
               f"**mask AP {test['mask_ap']:.3f}** and **box AP {test['box_ap']:.3f}**, with AP50 of "
               f"{test['mask_ap50']:.3f} (masks) and {test['box_ap50']:.3f} (boxes). The TEST score is only "
               f"{100 * (sel['mask_ap'] - test['mask_ap']):.1f} points below VAL, so the VAL choice was not optimistic.")
-    para(doc, f"**Main finding.** On the same TEST photos and the same answer key, the instance model's masks overlap "
-              f"the pet better than the U-Net's: pooled pet IoU **{pct(inst['pooled_iou'])} against "
-              f"{pct(sem['pooled_iou'])}** (+{100 * diff:.2f} points, paired bootstrap 95% interval "
-              f"+{100 * ci[0]:.1f} to +{100 * ci[1]:.1f}). Mask R-CNN is better on {stats['instance_better']:,} of "
-              f"{stats['images']:,} photos. The gain costs about 3.5× the parameters and roughly 50× the inference "
-              f"time per photo: the U-Net remains the efficient choice, while Mask R-CNN is the more accurate one.")
+    para(doc, f"**Main finding.** On the same TEST photos and the same answer key, Member 2's **final U-Net "
+              f"(ResNet-50) segments the pet slightly better than Mask R-CNN: pooled pet IoU {pct(f_iou)} against "
+              f"{pct(m_iou)}** ({100 * vs_f['pooled_difference']:+.2f} points for Mask R-CNN, paired bootstrap 95% "
+              f"interval {100 * fci[0]:+.1f} to {100 * fci[1]:+.1f}). The U-Net is better on "
+              f"{vs_f['second_better']:,} photos and Mask R-CNN on {vs_f['first_better']:,}; the typical per-photo "
+              f"difference is tiny (median {100 * vs_f['median_difference']:+.1f} points), and the two models fail "
+              f"on different photos. The U-Net is also far cheaper (about {sel['ms_per_image'] / f_ms:.0f}× faster per photo). Mask R-CNN does beat "
+              f"the original ResNet-18 U-Net ({pct(r_iou)}) by {100 * (m_iou - r_iou):.1f} points, and it is the "
+              f"only one of the models that separates animals and gives a box and a confidence for each.")
 
     # ---------------- 2 data
     heading(doc, "2. Data and splits", 1)
@@ -431,60 +442,79 @@ def build(d):
               f"shows one, a close-up whose cat fills the whole frame.")
 
     heading(doc, "6.5 Paired comparison with the semantic model", 2)
-    para(doc, "Both models were compared on the **same 3,669 TEST photos** with the protocol Member 2 fixed before "
-              "either TEST run: ground truth = trimap value 1 only (border = non-pet); Mask R-CNN detections with "
-              "score ≥ 0.50 are binarised at 0.50 and merged into one pet mask (an empty mask if none qualify); both "
-              "predictions are compared on the full-image 256 × 256 grid (nearest-neighbour resizing). The U-Net is "
-              "Member 2's official ResNet-18 checkpoint (TEST pet IoU 85.04%).")
-    table_title(doc, "Table M3-4", "Pet-class IoU on the same TEST photos. Pooled: all intersections over all unions.")
-    table(doc, ["Measure", "U-Net (ResNet-18)", "Mask R-CNN (R50-FPN)", "Difference"],
-          [["Pooled pet IoU", pct(sem["pooled_iou"]), pct(inst["pooled_iou"]), f"+{100 * diff:.2f} pts"],
-           ["Mean per-photo IoU", pct(sem["mean_image_iou"]), pct(inst["mean_image_iou"]),
-            f"+{100 * (inst['mean_image_iou'] - sem['mean_image_iou']):.2f} pts"],
-           ["Median per-photo IoU", pct(stats["median_iou"]["unet"], 1), pct(stats["median_iou"]["maskrcnn"], 1),
-            f"+{100 * (stats['median_iou']['maskrcnn'] - stats['median_iou']['unet']):.1f} pts"],
-           ["Photos where the model is better", f"{stats['unet_better']:,}", f"{stats['instance_better']:,}",
-            f"{stats['ties']} ties"],
-           ["Photos with IoU below 0.5", f"{stats['images_below_0_5']['unet']}", f"{stats['images_below_0_5']['maskrcnn']}", ""],
-           ["Pooled difference, 95% bootstrap interval", "", "", f"+{100 * ci[0]:.1f} to +{100 * ci[1]:.1f} pts"],
-           ["Wilcoxon signed-rank test (per photo)", "", "", "p < 1e-10"]],
-          [6.2, 3.2, 3.6, 3.4], align=[L, R, R, R], fills={0: SEL_FILL}, bold_rows=(0,))
-    para(doc, "")
-    para(doc, f"**Mask R-CNN is the more accurate segmenter of the pet**, by {100 * diff:.1f} points of pooled IoU. "
-              f"The bootstrap interval (2,000 resamples of photos, both models resampled together) stays well above "
-              f"zero, and the per-photo differences favour Mask R-CNN on four photos out of five, so the gap is not "
-              f"an artefact of a few images.")
+    para(doc, "All three models were compared on the **same 3,669 TEST photos** with the protocol Member 2 fixed before "
+              "any semantic TEST run: ground truth = trimap value 1 only (border = non-pet); Mask R-CNN detections "
+              "with score ≥ 0.50 are binarised at 0.50 and merged into one pet mask (an empty mask if none qualify); "
+              "every prediction is compared on the full-image 256 × 256 grid (nearest-neighbour resizing). The main "
+              "comparison is with Member 2's **final U-Net (ResNet-50, trial F)**; the original ResNet-18 U-Net is "
+              "kept as a historical baseline. The per-photo counts were recomputed from the raw predictions of all "
+              "three models and reproduce both members' published numbers exactly "
+              "(src/instance/paired_final.py).")
+    table_title(doc, "Table M3-4", "Pet-class IoU on the same TEST photos. Pooled: all intersections over all "
+                                   "unions. Differences are Mask R-CNN minus the final U-Net.")
+    m18, m50, mm = fm["unet_r18"], fm["unet_r50"], fm["maskrcnn"]
+    table(doc, ["Measure", "U-Net R18 (original)", "U-Net R50 (final)", "Mask R-CNN", "Mask R-CNN − final"],
+          [["Pooled pet IoU", pct(m18["pooled_iou"]), pct(m50["pooled_iou"]), pct(mm["pooled_iou"]),
+            f"{100 * vs_f['pooled_difference']:+.2f} pts"],
+           ["Mean per-photo IoU", pct(m18["mean_image_iou"]), pct(m50["mean_image_iou"]), pct(mm["mean_image_iou"]),
+            f"{100 * (mm['mean_image_iou'] - m50['mean_image_iou']):+.2f} pts"],
+           ["Median per-photo IoU", pct(m18["median_image_iou"], 1), pct(m50["median_image_iou"], 1),
+            pct(mm["median_image_iou"], 1), f"{100 * (mm['median_image_iou'] - m50['median_image_iou']):+.1f} pts"],
+           ["Photos with IoU below 0.5", f"{m18['below_half']}", f"{m50['below_half']}", f"{mm['below_half']}", ""],
+           ["Photos where Mask R-CNN is better", f"{fin['maskrcnn_vs_original_unet']['second_better']:,} vs "
+            f"{fin['maskrcnn_vs_original_unet']['first_better']:,}", "", "",
+            f"{vs_f['first_better']:,} vs {vs_f['second_better']:,} ({vs_f['ties']} ties)"],
+           ["Pooled difference, 95% bootstrap interval", "", "", "", f"{100 * fci[0]:+.1f} to {100 * fci[1]:+.1f} pts"],
+           ["Wilcoxon signed-rank test (per photo)", "", "", "", f"p = {vs_f['wilcoxon_p']:.0e}"]],
+          [5.4, 2.6, 2.6, 2.4, 3.4], align=[L, R, R, R, R], fills={0: SEL_FILL}, bold_rows=(0,), font=9)
+    p = para(doc, after=10)
+    run(p, "Row 5, first column: photos where the original U-Net is better vs where Mask R-CNN is better.",
+        italic=True, size=8.5, color=INK2)
+    para(doc, f"**The final U-Net is the more accurate pet segmenter, by a small but reliable margin.** The bootstrap "
+              f"interval (2,000 resamples of photos, all models resampled together) excludes zero, and the U-Net "
+              f"has fewer badly segmented photos ({m50['below_half']} vs {mm['below_half']} below IoU 0.5). The "
+              f"typical photo, however, differs by only {abs(100 * vs_f['median_difference']):.1f} points: the two "
+              f"models agree closely on most photos, and the gap comes from a minority where one of them fails. "
+              f"Against the original ResNet-18 U-Net, Mask R-CNN was clearly better (+{100 * (m_iou - r_iou):.1f} "
+              f"points, better on {fin['maskrcnn_vs_original_unet']['first_better']:,} photos); Member 2's later "
+              f"changes (ResNet-50 encoder, class-weighted loss, augmentation, a lower learning rate for the encoder) moved the U-Net "
+              f"past it.")
     figure(doc, FIG / "M3_paired.png", 16.6, "Figure M3-6",
-           "Left: per-photo pet IoU of the two models; dots above the diagonal are photos where Mask R-CNN is better. "
-           "Right: distribution of the per-photo difference (log count). Source: results/instance/report/M3_paired.png.")
-    para(doc, "Most photos sit just above the diagonal: on ordinary photos both models are good and Mask R-CNN "
-              "traces the outline slightly more precisely, as it predicts at the original resolution while the U-Net "
-              "works at 256 × 256. The long right tail is where the U-Net fails badly and Mask R-CNN does not; the "
-              "much shorter left tail holds the rarer Mask R-CNN failures.")
-    figure(doc, RESULTS / "paired" / "paired_examples.png", 13.5, "Figure M3-7",
-           "The four TEST photos fixed before evaluation (indices 0, 800, 1850, 2850): photo, ground truth, U-Net and "
-           "Mask R-CNN on the shared 256 × 256 grid. Source: results/instance/paired/paired_examples.png.")
-    para(doc, "On typical photos the two masks are close. Mask R-CNN gives smoother, more complete silhouettes "
-              "(the Ragdoll's body, the spaniel's ears), while the U-Net adds small fragments and slightly ragged "
-              "edges. Neither recovers the thin cat tail in the first row, which is a few pixels wide on this grid.")
-    figure(doc, RESULTS / "paired" / "extremes.png", 13.0, "Figure M3-8",
-           "The three TEST photos with the largest advantage for each model. Source: results/instance/paired/extremes.png.")
-    para(doc, "**The two models fail in opposite ways.** The U-Net labels each pixel from its neighbourhood, so it "
-              "marks pet-like texture as pet: the wooden floor, the tree stump, the garden path (bottom three rows). "
-              "Mask R-CNN first decides where the object is, so its errors are object-level: it misses a cat whose "
-              "face fills the whole frame and a small dog half hidden in water, and it detects a person as a second "
-              "pet (top three rows). Object-level reasoning removes most texture confusions, which is where the "
-              "average gain comes from.")
+           "Left: per-photo pet IoU of the final U-Net and Mask R-CNN; dots above the diagonal are photos where "
+           "Mask R-CNN is better. Right: distribution of the per-photo difference (log count). Source: "
+           "results/instance/report/M3_paired.png.")
+    para(doc, "Most photos sit on or just around the diagonal: both models are good on ordinary photos. The "
+              "distribution is centred just below zero and is slightly heavier on the left: the U-Net's advantage "
+              "comes from many small wins in outline detail plus the rare photos where Mask R-CNN detects nothing, "
+              "while Mask R-CNN's wins are concentrated on photos where the U-Net is confused by the background.")
+    figure(doc, RESULTS / "paired_final" / "examples.png", 13.5, "Figure M3-7",
+           "The four TEST photos fixed before evaluation (indices 0, 800, 1850, 2850): photo, ground truth, final "
+           "U-Net and Mask R-CNN on the shared 256 × 256 grid. Source: results/instance/paired_final/examples.png.")
+    para(doc, "On typical photos both masks are close to the ground truth. The final U-Net recovers fine "
+              "structures that Mask R-CNN loses, most visibly the thin tail in the first row: Mask R-CNN predicts "
+              "each mask as a 28 × 28 grid stretched over the box, so details a few pixels wide disappear and "
+              "edges become blocky (the Ragdoll's right side). Mask R-CNN gives the smoother silhouette on the "
+              "Pomeranian.")
+    figure(doc, RESULTS / "paired_final" / "extremes.png", 13.0, "Figure M3-8",
+           "The three TEST photos with the largest advantage for each model, final U-Net vs Mask R-CNN. Source: "
+           "results/instance/paired_final/extremes.png.")
+    para(doc, "**The two models fail in opposite ways.** Mask R-CNN first decides where the object is, so its "
+              "failures are object-level and all-or-nothing: a cat whose face fills the whole frame and a small dog "
+              "half hidden in water are not detected at all (IoU 0), and in the bulldog photo a second detection "
+              "covers the clothes. The U-Net labels every pixel from its neighbourhood, so its failures are "
+              "texture-level: it marks a person and a pillow as pet next to a black cat, cuts off the part of a "
+              "setter whose spotted fur blends into the blanket, and fragments a small dog among rocks. Mask R-CNN "
+              "never leaves the pet in pieces, but when it misses, it misses the whole animal.")
     figure(doc, FIG / "M3_glance.png", 16.6, "Figure M3-9",
-           "Accuracy and cost side by side. Each panel has its own axis; training time and inference are on log "
-           "scales. Source: results/instance/report/M3_glance.png.")
-    para(doc, f"The accuracy gain is expensive. The U-Net has 12.5 M parameters, reached its selected epoch in "
-              f"{d['unet_sel']['train_s']:.0f} s and predicts in {d['unet_test']['ms_per_image']:.1f} ms per photo; "
-              f"Mask R-CNN has 43.9 M parameters, needed {sel['cumulative_train_s'] / 3600:.1f} h and takes "
-              f"{sel['ms_per_image']:.0f} ms per photo. The timings are not like for like (different laptop GPUs; "
-              f"the U-Net is timed in batches with bfloat16, Mask R-CNN one photo at a time in fp32, including "
-              f"post-processing), but the gap of more than an order of magnitude is far larger than these "
-              f"differences. Mask R-CNN also returns more: separate objects, boxes and confidence scores.")
+           "Accuracy and cost of the three models side by side. Each panel has its own axis; training time and "
+           "inference are on log scales. Source: results/instance/report/M3_glance.png.")
+    para(doc, f"The final U-Net is both more accurate and much cheaper: {f_params / 1e6:.1f} M parameters against "
+              f"43.9 M, {f_train_s / 60:.1f} minutes to its selected epoch against {sel['cumulative_train_s'] / 3600:.1f} "
+              f"hours, and {f_ms:.1f} ms per photo against {sel['ms_per_image']:.0f} ms. The timings are not like for "
+              f"like (different laptop GPUs; the U-Net is timed in batches with bfloat16, Mask R-CNN one photo at a "
+              f"time in fp32, including post-processing), but the gap of more than an order of magnitude is far "
+              f"larger than these differences. What Mask R-CNN buys with its cost is a different output: separate "
+              f"animals, each with a box and a confidence score.")
 
     # ---------------- 7 discussion
     heading(doc, "7. Discussion", 1)
@@ -493,28 +523,34 @@ def build(d):
                 "after one epoch, because COCO already contains cats and dogs.")
     bullet(doc, "**Matching the training target to the answer key** (border = non-pet), which avoids the 69% ceiling.")
     bullet(doc, "**Warm-up and a non-finite-loss guard,** which made training stable at both learning rates.")
-    bullet(doc, "**Object-level prediction,** which removes the U-Net's texture false positives (Figure M3-8).")
+    bullet(doc, "**Object-level prediction,** which avoids the U-Net's texture confusions (Figure M3-8) and never "
+                "leaves the pet in fragments.")
     heading(doc, "What did not, and why", 2)
-    bullet(doc, "**Duplicate partial detections** on 142 TEST photos lower AP, because the second detection of the "
-                "same animal counts as a false positive.")
-    bullet(doc, "**Frame-filling close-ups and small, occluded pets** can be missed entirely, giving IoU 0 where the "
-                "U-Net still gets most pixels right.")
-    bullet(doc, "**Non-pet objects** such as a person are sometimes detected as pets; merging then lowers IoU.")
+    bullet(doc, "**Fine detail.** The 28 × 28 mask head cannot represent structures a few pixels wide, such as tails, "
+                "so outlines are coarser than the final U-Net's.")
+    bullet(doc, "**Missed animals.** Frame-filling close-ups and small, occluded pets can be missed entirely, giving "
+                "IoU 0 where the U-Net still gets most pixels right.")
+    bullet(doc, "**Duplicate and spurious detections.** A second, partial detection of the same pet on 142 TEST "
+                "photos lowers AP; detections of clothes or people lower the merged IoU.")
     bullet(doc, "**The higher learning rate** gave no benefit: it trained less steadily and ended slightly lower.")
     heading(doc, "Accuracy versus cost", 2)
-    para(doc, "Mask R-CNN gives +3.3 points of pet IoU for about 3.5× the parameters, more than 200× the training "
-              "time and about 50× the inference time of the official U-Net. When only a pet/not-pet mask is needed "
-              "at scale, the U-Net is the better trade-off; when separate animals, boxes or confidence scores are "
-              "needed, or the highest mask quality matters, Mask R-CNN is worth its cost.")
+    para(doc, f"Against the final U-Net, Mask R-CNN is {abs(100 * vs_f['pooled_difference']):.1f} points less accurate "
+              f"on pet IoU while costing about {43.922395 / (f_params / 1e6):.1f}× the parameters, "
+              f"{sel['cumulative_train_s'] / f_train_s:.0f}× the training time and {sel['ms_per_image'] / f_ms:.0f}× "
+              f"the inference time. For a pet/not-pet mask, the final U-Net is the better choice on every count. "
+              f"Mask R-CNN is the right tool only when its extra output is needed: separate animals, boxes or "
+              f"confidence scores.")
     heading(doc, "Limitations", 2)
     bullet(doc, "**One animal per photo.** The trimap has a single pet label, so two animals in one photo form one "
                 "target mask and cannot be separated. Splitting masks into connected pieces is not a fix: 321 of "
                 "2,938 single-pet TRAIN masks already fall into two or more sizeable pieces. A correct second "
                 "detection is therefore counted as a false positive by AP, while the merged paired IoU is unaffected.")
-    bullet(doc, "**Fair-comparison caveats.** The comparison uses the official U-Net checkpoint. Member 2's later "
-                "ResNet-50 U-Net (trial F) reached a higher VAL pet IoU (89.99%) but has no TEST result, so the "
-                "gap to the best possible U-Net may be smaller. The models also differ in input resolution (800 px "
-                "vs 256 × 256) and pretraining (COCO detection vs ImageNet classification).")
+    bullet(doc, "**Comparison chronology.** The final U-Net was chosen on VAL only, but its TEST run took place after "
+                "the original ResNet-18 TEST result was known, and Member 2's follow-up studies began after it. "
+                "The comparison protocol itself was fixed before any TEST run and was not changed.")
+    bullet(doc, "**Different inputs and pretraining.** The models differ in input resolution (800 px vs 256 × 256) and "
+                "pretraining (COCO detection vs ImageNet classification); the paired IoU is computed on the U-Net's "
+                "256 × 256 grid, which the U-Net predicts natively.")
     bullet(doc, "**One seed, two settings.** Each learning rate was trained once; the 0.006 VAL gap between them is "
                 "within run-to-run noise.")
     bullet(doc, "**Hardware.** Training ran on an RTX 4060 Laptop and TEST on an RTX 3050 Laptop; timings are reported "
@@ -544,7 +580,9 @@ def build(d):
            ["results/instance/table_2_3.csv", "Table 2.3 (every VAL setting and the TEST row)"],
            ["results/instance/runs/lr_*/", "config, per-epoch history, summary with checkpoint SHA-256, curves"],
            ["results/instance/selected.json, test.json", "frozen choice; the single TEST evaluation"],
-           ["results/instance/paired/", "paired IoU per photo, summary, statistics, example figures"],
+           ["results/instance/paired_final/", "comparison with the final U-Net: per-photo IoU of all three models, "
+                                              "summary and statistics, example figures"],
+           ["results/instance/paired/", "comparison with the original U-Net (historical) and detection figure"],
            ["results/instance/report/", "the M3 figures of this section"],
            ["tests/test_instance_*.py", "unit tests for targets, model and evaluator"]],
           [6.6, 9.8])

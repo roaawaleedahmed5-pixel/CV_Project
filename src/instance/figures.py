@@ -96,6 +96,48 @@ def detections(records, ids, max_dets=2):
     fig.tight_layout(); fig.savefig(PAIRED / "detections.png", dpi=130); plt.close(fig)
 
 
+def final_gallery(records, rule, chosen, path, title):
+    """Photo | ground truth | final U-Net (ResNet-50) | Mask R-CNN, on the paired 256 grid."""
+    from .paired_final import OUT as FINAL_OUT, load_semantic
+    _, _, r50, _ = load_semantic()
+    with (FINAL_OUT / "per_image.csv").open() as f:
+        table = {r["image_id"]: r for r in csv.DictReader(f)}
+    by_id = {r["image_id"]: (n, r) for n, r in enumerate(records)}
+    fig, ax = plt.subplots(len(chosen), 4, figsize=(12, 3.05 * len(chosen)))
+    for row, (label, key) in enumerate(chosen):
+        n, rec = by_id[key]
+        with Image.open(RAW / rec["trimap_relative_path"]) as m:
+            gt, size = resize_mask(m) == 0, m.size
+        photo = Image.fromarray(load_rgb(RAW / rec["image_relative_path"])).resize(tuple(rule["grid"]))
+        with np.load(EXPORT / f"{key}.npz") as a:
+            inst, kept = merge(a, rule, size)
+        t = table[key]
+        panels = [(photo, f"{key}" + (f"\n({label})" if label else "")), (gt, "ground truth"),
+                  (r50[n] == 0, f"U-Net ResNet-50  IoU {float(t['unet_r50_iou']):.2f}"),
+                  (inst, f"Mask R-CNN  IoU {float(t['maskrcnn_iou']):.2f}")]
+        for c, (img, ttl) in enumerate(panels):
+            ax[row, c].imshow(img, cmap="gray" if c else None); ax[row, c].set_title(ttl, fontsize=11)
+            ax[row, c].axis("off")
+    fig.suptitle(title, fontweight="bold", fontsize=13)
+    fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
+
+
+def final_figures(records, rule, k=3):
+    from .paired_final import OUT as FINAL_OUT
+    with (FINAL_OUT / "per_image.csv").open() as f:
+        table = {r["image_id"]: r for r in csv.DictReader(f)}
+    ids = [r["image_id"] for r in records]
+    fixed = [("", ids[i]) for i in rule["example_indices_zero_based"]]
+    final_gallery(records, rule, fixed, FINAL_OUT / "examples.png",
+                  "The four TEST photos fixed before evaluation (256 × 256 paired grid)")
+    gap = {i: float(table[i]["maskrcnn_iou"]) - float(table[i]["unet_r50_iou"]) for i in ids}
+    order = sorted(ids, key=gap.get)
+    chosen = [("U-Net better", i) for i in order[:k]] + [("Mask R-CNN better", i) for i in order[::-1][:k]]
+    final_gallery(records, rule, chosen, FINAL_OUT / "extremes.png",
+                  "TEST: largest per-photo differences, final U-Net vs Mask R-CNN")
+    return chosen
+
+
 def main():
     records = rows("test")
     table = load_table()
@@ -106,7 +148,8 @@ def main():
     typical = sorted(table, key=lambda k: abs(float(table[k]["instance_iou"]) - 0.90))[:1]
     picks = typical + multi[:2] + [chosen[0][1]]
     detections(records, picks)
-    print("extremes:", chosen, "\ndetections:", picks)
+    final = final_figures(records, rule)
+    print("extremes (vs ResNet-18):", chosen, "\ndetections:", picks, "\nextremes (vs final ResNet-50):", final)
 
 
 if __name__ == "__main__":

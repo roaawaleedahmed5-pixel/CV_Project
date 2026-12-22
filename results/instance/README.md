@@ -15,7 +15,12 @@ results/instance/
 ├── selected.json           the frozen choice + checkpoint SHA-256                  (select.py)
 ├── val_curves.png          VAL mask AP and TRAIN loss of both runs                 (select.py)
 ├── test.json               the single TEST evaluation (final_test.py, run once)
-└── paired/                 TEST comparison with Member 2's U-Net on the same 3,669 photos
+├── report/                 M3_*.png figures of the report section   (report_figures.py)
+├── paired_final/           MAIN comparison: Mask R-CNN vs Member 2's FINAL U-Net (ResNet-50, trial F)
+│   ├── per_image.csv                          every photo's intersection, union, IoU for all 3 models (paired_final.py)
+│   ├── summary.json                           pooled/mean/median IoU, wins, bootstrap 95% CI, Wilcoxon
+│   └── examples.png / extremes.png            fixed example photos; largest wins each way (figures.py)
+└── paired/                 historical: comparison with the ORIGINAL U-Net (ResNet-18)
     ├── paired_iou.csv / paired_summary.json   pooled + mean per-image pet IoU   (src.semantic.paired)
     ├── paired_per_image.csv                   every photo's IoU for both models
     ├── paired_examples.png                    the 4 pre-registered example photos
