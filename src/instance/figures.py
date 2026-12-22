@@ -61,24 +61,39 @@ def extremes(records, table, rule, k=3):
     return chosen
 
 
-def detections(records, table, ids):
+def detections(records, ids, max_dets=2):
+    """Each detection on its own panel (mask + box, IoU vs the answer key), then the merged mask."""
     by_id = {r["image_id"]: r for r in records}
-    fig, ax = plt.subplots(1, len(ids), figsize=(4.5 * len(ids), 4.5))
-    colors = plt.cm.tab10.colors
-    for a, key in zip(np.atleast_1d(ax), ids):
-        photo = load_rgb(RAW / by_id[key]["image_relative_path"]).astype(float) / 255
+    cols = 3 + max_dets
+    fig, ax = plt.subplots(len(ids), cols, figsize=(3.6 * cols, 3.3 * len(ids)))
+    for row, key in enumerate(ids):
+        rec = by_id[key]
+        photo = load_rgb(RAW / rec["image_relative_path"])
+        with Image.open(RAW / rec["trimap_relative_path"]) as m:
+            gt = np.asarray(m) == 1
         with np.load(EXPORT / f"{key}.npz") as d:
-            masks, boxes, scores = d["masks"], d["boxes"], d["scores"]
-        for j, (m, b, s) in enumerate(zip(masks, boxes, scores)):
-            col = np.array(colors[j % 10])
-            photo[m >= 0.5] = 0.55 * photo[m >= 0.5] + 0.45 * col
-            a.add_patch(plt.Rectangle(b[:2], *(b[2:] - b[:2]), fill=False, color=col, lw=2))
-            a.text(b[0], b[1], f"pet {s:.2f}", color="white", fontsize=8, backgroundcolor=col)
-        a.imshow(photo); a.axis("off")
-        a.set_title(f"{key}: {len(scores)} detection(s) >= 0.5\npaired IoU {float(table[key]['instance_iou']):.2f}",
-                    fontsize=9)
-    fig.suptitle("Mask R-CNN TEST output: one box + score + mask per detected animal", fontweight="bold")
-    fig.tight_layout(); fig.savefig(PAIRED / "detections.png", dpi=90); plt.close(fig)
+            masks, boxes, scores = d["masks"] >= 0.5, d["boxes"], d["scores"]
+
+        def iou(p):
+            union = (p | gt).sum()
+            return (p & gt).sum() / union if union else float("nan")
+        panels = [(photo, f"{key}", None), (gt, "answer key (pet = white)", None)]
+        for j in range(max_dets):
+            if j < len(scores):
+                panels.append((masks[j], f"detection {j + 1}: score {scores[j]:.2f}\nIoU {iou(masks[j]):.2f}", boxes[j]))
+            else:
+                panels.append((np.zeros_like(gt), f"detection {j + 1}: none", None))
+        merged = masks.any(0) if len(scores) else np.zeros_like(gt)
+        panels.append((merged, f"merged (scored in paired test)\nIoU {iou(merged):.2f}", None))
+        for c, (img, title, box) in enumerate(panels):
+            a = ax[row, c]
+            a.imshow(img, cmap="gray" if c else None, vmin=0, vmax=1) if c else a.imshow(img)
+            if box is not None:
+                a.add_patch(plt.Rectangle(box[:2], *(box[2:] - box[:2]), fill=False, color="red", lw=2))
+            a.set_title(title, fontsize=9); a.axis("off")
+    fig.suptitle("Mask R-CNN TEST output: each detection = box (red) + score + mask; detections >= 0.5 shown",
+                 fontweight="bold")
+    fig.tight_layout(); fig.savefig(PAIRED / "detections.png", dpi=80); plt.close(fig)
 
 
 def main():
@@ -90,7 +105,7 @@ def main():
                    key=lambda k: -float(table[k]["instance_iou"]))
     typical = sorted(table, key=lambda k: abs(float(table[k]["instance_iou"]) - 0.90))[:1]
     picks = typical + multi[:2] + [chosen[0][1]]
-    detections(records, table, picks)
+    detections(records, picks)
     print("extremes:", chosen, "\ndetections:", picks)
 
 
