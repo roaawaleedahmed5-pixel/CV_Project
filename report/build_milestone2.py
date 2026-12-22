@@ -221,7 +221,7 @@ def main():
     paragraph("Submission companion files include a short Table 2.1 reproduction notebook and an offline visual walkthrough.")
 
     section("Data and experimental protocol")
-    paragraph("We reused the Milestone 1 Oxford-IIIT Pet split manifests and image IDs. The dataset contains 37 breeds. The TRAIN and VAL subsets come from the official training list, while the official TEST list remained fixed.")
+    paragraph("The Milestone 2 experiments reused the Oxford-IIIT Pet split manifests and image IDs established in Milestone 1. The dataset contains 37 breeds. The TRAIN and VAL subsets come from the official training list, while the official TEST list remained fixed.")
     story.append(table(("Split", "Images", "Use"), [
         ("TRAIN", "2,944", "Fit neural-network parameters and apply training augmentation"),
         ("VAL", "736", "Select hyperparameters and the epoch checkpoint"),
@@ -391,8 +391,8 @@ def main():
     section("Discussion and contributions")
     paragraph("ConvNeXt-Tiny improved over the frozen Swin cosine 5-NN baseline. Its tuned checkpoint gained eight correct TEST predictions over the initial model. That modest difference and the small gap between initial ConvNeXt and Swin should be interpreted in light of one fixed split and one seed. The same-device timing comparison helps separate inference cost from training hardware.")
     paragraph("Classifier evaluation and reproducibility", "M2Sub")
-    paragraph("We implemented ConvNeXt-Tiny, its freeze modes and GPU runner, and verified the five-setting random search against its saved plan. The CNN workstream provided the GPU and ran the ConvNeXt training.")
-    paragraph("We evaluated each frozen classifier checkpoint once on the official TEST split. The evaluator checked checkpoint metadata and manifest membership, saved per-image predictions and generated confusion counts. We recomputed the accuracy and macro-F1 for Tables 2.1 and 2.4.")
+    paragraph("The ConvNeXt-Tiny implementation included configurable freeze modes and a GPU training runner. The five-setting random search was verified against its saved trial plan. ConvNeXt-Tiny training ran on the GPU provided by the CNN workstream.")
+    paragraph("Each frozen classifier checkpoint was evaluated once on the official TEST split. The evaluator checked checkpoint metadata and manifest membership, saved per-image predictions, and generated confusion counts. Accuracy and macro-F1 were independently recomputed from those counts for Tables 2.1 and 2.4.")
     paragraph("The demonstration notebook reconstructs Table 2.1 from saved confusion counts. The offline GUI presents the classifier results, tuning trials, example TEST predictions and semantic masks.")
     story.append(table(("Workstream", "Contribution"), [
         ("CNN and shared data", "Dataset handoff, ResNet-50 initial grid and execution of ConvNeXt GPU training."),
