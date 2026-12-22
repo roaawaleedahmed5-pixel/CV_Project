@@ -42,3 +42,7 @@ __pycache__/
 
 /results/semantic_round2/*.pt
 /results/semantic_round3/*.pt
+
+# ResNet-50 unofficial diagnostic runs
+/results/deep_classification/resnet50/initial_search_interrupted/
+/results/deep_classification/resnet50/smoke/

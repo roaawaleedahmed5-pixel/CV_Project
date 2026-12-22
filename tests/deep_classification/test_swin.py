@@ -8,7 +8,7 @@ import torch
 from torch import nn
 
 from src.deep_classification.models.swin_tiny import build_swin_tiny, main
-from src.deep_classification.shared.search import LAPTOP_GRID
+from src.deep_classification.shared.search import INITIAL_GRID
 
 
 class FakeSwin(nn.Module):
@@ -34,8 +34,8 @@ class Scale(nn.Module):
 
 
 class SwinFreezeTests(unittest.TestCase):
-    def test_laptop_cli_uses_twelve_epochs_and_two_trials(self):
-        with patch("sys.argv", ["swin_tiny", "--laptop-grid"]), \
+    def test_grid_cli_uses_twelve_epochs_and_eight_trials(self):
+        with patch("sys.argv", ["swin_tiny", "--grid"]), \
              patch("src.deep_classification.models.swin_tiny.run_initial_search") as runner, \
              redirect_stdout(StringIO()):
             main()
@@ -43,7 +43,9 @@ class SwinFreezeTests(unittest.TestCase):
         self.assertEqual(config.protocol.epochs, 12)
         self.assertEqual(config.protocol.patience, 7)
         self.assertEqual(config.hyperparameters.batch_size, 32)
-        self.assertEqual(runner.call_args.kwargs["grid"], LAPTOP_GRID)
+        self.assertEqual(config.output_dir.name, "initial_search")
+        self.assertEqual(runner.call_args.kwargs, {})
+        self.assertEqual(len(INITIAL_GRID), 8)
 
     def test_freeze_modes_and_frozen_eval(self):
         for mode in ("head_only", "last_stage", "full"):

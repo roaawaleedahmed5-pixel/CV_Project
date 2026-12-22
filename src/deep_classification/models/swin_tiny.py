@@ -11,7 +11,7 @@ from torchvision.models import Swin_T_Weights, swin_t
 
 from src.deep_classification.shared.config import Protocol, TrainingConfig
 from src.deep_classification.shared.data import PetClassificationDataset
-from src.deep_classification.shared.search import INITIAL_GRID, LAPTOP_GRID, run_initial_search
+from src.deep_classification.shared.search import run_initial_search
 from src.deep_classification.shared.trainer import train_model
 from src.deep_classification.shared.transforms import train_transform, val_transform
 from src.deep_classification.shared.utils import make_loader, seed_everything
@@ -70,10 +70,8 @@ def _loaders(config: TrainingConfig, raw_root: Path, manifest_dir: Path,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--single", action="store_true", help="one default 30-epoch trial")
-    mode.add_argument("--grid", action="store_true", help="eight fresh initial trials")
-    mode.add_argument("--laptop-grid", action="store_true",
-                      help="two full-data, last-stage trials with a 12-epoch CPU budget")
+    mode.add_argument("--single", action="store_true", help="one default 12-epoch trial")
+    mode.add_argument("--grid", action="store_true", help="eight fresh initial trials, 12 epochs each")
     mode.add_argument("--smoke", action="store_true", help="four TRAIN and VAL images, one epoch")
     parser.add_argument("--raw-root", type=Path,
                         default=Path(os.environ.get("PET_RAW_ROOT", "data/raw")))
@@ -87,11 +85,10 @@ def main():
     if args.workers < 0:
         parser.error("workers cannot be negative")
     root = args.output_root
-    folder = ("initial_search" if args.grid else "laptop_search" if args.laptop_grid
-              else "smoke" if args.smoke else "single_trial")
+    folder = "initial_search" if args.grid else "smoke" if args.smoke else "single_trial"
     config = TrainingConfig("swin_tiny", root / folder,
                             trial_id="smoke" if args.smoke else "single",
-                            protocol=Protocol(epochs=12) if args.laptop_grid else Protocol())
+                            protocol=Protocol(epochs=12))
     config = replace(config, hyperparameters=replace(config.hyperparameters,
                                                       batch_size=args.batch_size))
     if args.smoke:
@@ -102,9 +99,8 @@ def main():
     model_factory = lambda c: build_swin_tiny(c.protocol.num_classes,
                                               c.hyperparameters.freeze_mode,
                                               c.hyperparameters.dropout)
-    if args.grid or args.laptop_grid:
-        result = run_initial_search(model_factory, loader_factory, config,
-                                    grid=LAPTOP_GRID if args.laptop_grid else INITIAL_GRID)
+    if args.grid:
+        result = run_initial_search(model_factory, loader_factory, config)
         print("Winner:", result["winner"])
     else:
         seed_everything(config.protocol.seed)
